@@ -1,126 +1,139 @@
 {{--
-    /mission-vision page: Our Mission, Our Vision, Our Educational Philosophy.
-    Text: resources/data/mission-vision.php (same text as the homepage section).
-    Master Poppins font, blue #0045B5 / white / yellow.
+    /mission-vision page. Content + photos: resources/data/mission-vision.php (SCHOOL_DETAILS.md sections 3-5).
+    Design v3 (2026-12-14): full-bleed photo Vision, bento-grid Mission, dark "pillars" Core Values, motto closing.
+    Anchors: #our-vision, #our-mission, #our-values. Master Poppins font, blue #00327b / white / yellow.
 --}}
 @php
     $mv = include resource_path('data/mission-vision.php');
-    [$mission, $vision, $philosophy] = [$mv['mission'], $mv['vision'], $mv['philosophy']];
+    [$vision, $mission, $values] = [$mv['vision'], $mv['mission'], $mv['values']];
+    $photo = fn ($p) => file_exists(public_path($p)) ? asset($p) : null;
+    // bento tile colours for the 8 mission points
+    $tile = [
+        ['bg-white text-slate-700 ring-1 ring-brand/10', 'bg-brand text-yellow-400', 'text-brand/10'],
+        ['bg-brand text-white', 'bg-yellow-400 text-brand', 'text-white/10'],
+        ['bg-yellow-400 text-brand', 'bg-brand text-yellow-400', 'text-brand/10'],
+        ['bg-white text-slate-700 ring-1 ring-brand/10', 'bg-brand text-yellow-400', 'text-brand/10'],
+    ];
 @endphp
 
-{{-- Intro + quick jump cards --}}
+{{-- Intro + anchor pills --}}
 <section class="w-full bg-white py-12 md:py-16">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
-        <div class="text-center">
-            <p class="text-sm font-semibold uppercase tracking-[0.2em] text-yellow-500">What Guides Us</p>
-            <h1 class="mt-2 text-3xl font-bold text-[#0045B5] md:text-4xl">Mission, Vision &amp; Philosophy</h1>
-            <span class="mx-auto mt-3 block h-1 w-16 rounded-full bg-yellow-400"></span>
-            <p class="mx-auto mt-4 max-w-3xl text-slate-600">
-                Everything we do at Sudarshan Central School begins with a simple belief: every child deserves the
-                opportunity to learn, and every lesson should help a child grow.
-            </p>
-        </div>
-
-        <div class="mt-10 grid gap-4 sm:grid-cols-3">
-            @foreach ([[$mission, '#our-mission'], [$vision, '#our-vision'], [$philosophy, '#our-philosophy']] as [$c, $href])
-                <a href="{{ $href }}"
-                    class="group flex items-center gap-4 rounded-xl border border-slate-200 bg-[#F5F8FD] p-4 transition hover:-translate-y-1 hover:border-[#0045B5] hover:shadow-lg">
-                    <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#0045B5] text-lg text-yellow-400 transition group-hover:bg-yellow-400 group-hover:text-[#0045B5]">
-                        <i class="fas {{ $c['icon'] }}"></i>
-                    </span>
-                    <span class="font-semibold text-[#0045B5]">{{ $c['title'] }}</span>
-                    <i class="fas fa-arrow-down ml-auto text-sm text-slate-400 group-hover:text-[#0045B5]"></i>
+    <div class="mx-auto max-w-4xl px-4 text-center sm:px-6">
+        <p class="inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-yellow-600">
+            <span class="h-0.5 w-8 bg-yellow-400"></span>What Guides Us<span class="h-0.5 w-8 bg-yellow-400"></span>
+        </p>
+        <h1 class="mt-3 text-3xl font-black tracking-tight text-brand md:text-5xl">Vision, Mission &amp; Core Values</h1>
+        <p class="mx-auto mt-4 max-w-2xl leading-8 text-slate-600">
+            Every child is unique and possesses unlimited potential. These three ideas shape everything we do at
+            Sudarshan Central School, Patna City.
+        </p>
+        <div class="mt-7 flex flex-wrap justify-center gap-3">
+            @foreach ([['#our-vision', $vision], ['#our-mission', $mission], ['#our-values', $values]] as [$href, $c])
+                <a href="{{ $href }}" class="group inline-flex items-center gap-2.5 rounded-full bg-[#F5F8FD] px-5 py-2.5 text-sm font-bold text-brand ring-1 ring-brand/10 transition hover:bg-brand hover:text-white">
+                    <i class="fas {{ $c['icon'] }} text-yellow-500"></i>{{ $c['title'] }}
                 </a>
             @endforeach
         </div>
     </div>
 </section>
 
-{{-- Our Mission: photo left, text right --}}
-<section id="our-mission" class="w-full scroll-mt-28 bg-[#F5F8FD] py-12 md:py-16">
-    <div class="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-10">
-        <div class="relative">
-            <div class="relative aspect-[4/3] overflow-hidden rounded-2xl shadow-xl">
-                <img src="{{ asset($mission['photo']) }}" alt="Smart class at Sudarshan Central School" loading="lazy"
-                    class="absolute inset-0 h-full w-full object-cover" style="object-position: {{ $mission['pos'] }}">
-            </div>
-            <span class="absolute -bottom-5 -right-3 flex h-16 w-16 items-center justify-center rounded-2xl bg-yellow-400 text-2xl text-[#0045B5] shadow-lg sm:-right-5">
-                <i class="fas {{ $mission['icon'] }}"></i>
+{{-- 1. VISION: full-bleed photo with glass statement --}}
+<section id="our-vision" class="relative w-full scroll-mt-24 overflow-hidden bg-brand-dark">
+    @if ($src = $photo($vision['photo']))
+        <img src="{{ $src }}" alt="Students and teachers of Sudarshan Central School, Patna City" loading="lazy"
+            class="absolute inset-0 h-full w-full object-cover" style="object-position: {{ $vision['pos'] }}">
+    @endif
+    <div class="absolute inset-0 bg-gradient-to-r from-brand-dark/95 via-brand-dark/75 to-brand-dark/30"></div>
+
+    <div class="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-28">
+        <div class="max-w-2xl">
+            <span class="inline-flex items-center gap-2 rounded-full bg-yellow-400 px-4 py-1.5 text-xs font-extrabold uppercase tracking-[0.2em] text-brand">
+                <i class="fas {{ $vision['icon'] }}"></i> {{ $vision['title'] }}
             </span>
-        </div>
-        <div>
-            <p class="text-sm font-semibold uppercase tracking-[0.2em] text-yellow-500">Why We Teach</p>
-            <h2 class="mt-1 text-2xl font-bold text-[#0045B5] md:text-3xl">{{ $mission['title'] }}</h2>
-            <p class="mt-4 border-l-4 border-yellow-400 pl-4 text-lg font-medium leading-relaxed text-slate-800">
-                {{ $mission['statement'] }}
+            <p class="mt-6 text-3xl font-black leading-[1.15] tracking-tight text-white md:text-5xl">
+                {{ $vision['statement'] }}
             </p>
-            <p class="mt-5 font-semibold text-[#0045B5]">{{ $mission['label'] }}</p>
-            <ul class="mt-3 space-y-3">
-                @foreach ($mission['points'] as [$icon, $point])
-                    <li class="flex items-start gap-3 rounded-lg bg-white p-3 shadow-sm">
-                        <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#0045B5]/10 text-sm text-[#0045B5]">
-                            <i class="fas {{ $icon }}"></i>
-                        </span>
-                        <span class="pt-1 text-slate-700">{{ $point }}</span>
-                    </li>
-                @endforeach
-            </ul>
+            <div class="mt-8 flex gap-4 rounded-2xl bg-white/10 p-5 ring-1 ring-white/20 backdrop-blur">
+                <span class="mt-1 h-auto w-1 shrink-0 rounded-full bg-yellow-400"></span>
+                <p class="leading-8 text-blue-50">{{ $vision['text'] }}</p>
+            </div>
         </div>
     </div>
 </section>
 
-{{-- Our Vision: blue band, text left, photo right --}}
-<section id="our-vision" class="w-full scroll-mt-28 bg-[#0045B5] py-12 text-white md:py-16">
-    <div class="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-10">
-        <div class="order-2 lg:order-1">
-            <p class="text-sm font-semibold uppercase tracking-[0.2em] text-yellow-400">Where We Are Heading</p>
-            <h2 class="mt-1 text-2xl font-bold md:text-3xl">{{ $vision['title'] }}</h2>
-            <blockquote class="mt-5 rounded-2xl bg-white/10 p-6 ring-1 ring-white/15">
-                <i class="fas fa-quote-left text-2xl text-yellow-400"></i>
-                <p class="mt-3 text-xl font-semibold leading-relaxed md:text-2xl">{{ $vision['statement'] }}</p>
-            </blockquote>
-            <p class="mt-5 leading-relaxed text-white/85">{{ $vision['text'] }}</p>
-        </div>
-        <div class="relative order-1 lg:order-2">
-            <div class="relative aspect-[4/3] overflow-hidden rounded-2xl shadow-2xl ring-4 ring-white/15">
-                <img src="{{ asset($vision['photo']) }}" alt="Students reading in the library" loading="lazy"
-                    class="absolute inset-0 h-full w-full object-cover" style="object-position: {{ $vision['pos'] }}">
-            </div>
-            <span class="absolute -bottom-5 -left-3 flex h-16 w-16 items-center justify-center rounded-2xl bg-yellow-400 text-2xl text-[#0045B5] shadow-lg sm:-left-5">
-                <i class="fas {{ $vision['icon'] }}"></i>
+{{-- 2. MISSION: bento grid --}}
+<section id="our-mission" class="w-full scroll-mt-24 bg-[#F5F8FD] py-14 md:py-24">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="max-w-2xl">
+            <span class="inline-flex items-center gap-2 rounded-full bg-brand px-4 py-1.5 text-xs font-extrabold uppercase tracking-[0.2em] text-white">
+                <i class="fas {{ $mission['icon'] }} text-yellow-400"></i> {{ $mission['title'] }}
             </span>
+            <h2 class="mt-5 text-3xl font-black leading-tight tracking-tight text-brand md:text-4xl">{{ $mission['label'] }}</h2>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {{-- Photo tile --}}
+            <div class="relative min-h-[20rem] overflow-hidden rounded-[2rem] shadow-xl sm:col-span-2 lg:row-span-2">
+                @if ($src = $photo($mission['photo']))
+                    <img src="{{ $src }}" alt="Science exhibition at Sudarshan Central School" loading="lazy"
+                        class="absolute inset-0 h-full w-full object-cover" style="object-position: {{ $mission['pos'] }}">
+                @endif
+                <span class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand/30 to-transparent"></span>
+                <div class="absolute inset-x-0 bottom-0 p-7">
+                    <i class="fas fa-quote-left text-2xl text-yellow-400"></i>
+                    <p class="mt-3 text-xl font-bold leading-snug text-white md:text-2xl">{{ $mission['statement'] }}</p>
+                </div>
+            </div>
+
+            {{-- Point tiles --}}
+            @foreach ($mission['points'] as $i => [$icon, $point])
+                @php [$box, $ico, $num] = $tile[($i + intdiv($i, 4)) % 4]; @endphp
+                <div class="group relative flex flex-col justify-between overflow-hidden rounded-[2rem] p-6 shadow-sm transition duration-300 hover:-translate-y-1.5 hover:shadow-xl {{ $box }}">
+                    <span class="absolute -right-1 -top-3 text-7xl font-black leading-none {{ $num }}">{{ sprintf('%02d', $i + 1) }}</span>
+                    <span class="relative flex h-12 w-12 items-center justify-center rounded-2xl text-lg {{ $ico }}"><i class="fas {{ $icon }}"></i></span>
+                    <p class="relative mt-8 text-[15px] font-semibold leading-relaxed">{{ $point }}</p>
+                </div>
+            @endforeach
         </div>
     </div>
 </section>
 
-{{-- Our Educational Philosophy: photo + 3 cards --}}
-<section id="our-philosophy" class="w-full scroll-mt-28 bg-white py-12 md:py-16">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
-        <div class="text-center">
-            <p class="text-sm font-semibold uppercase tracking-[0.2em] text-yellow-500">How We Teach</p>
-            <h2 class="mt-1 text-2xl font-bold text-[#0045B5] md:text-3xl">{{ $philosophy['title'] }}</h2>
-            <span class="mx-auto mt-3 block h-1 w-16 rounded-full bg-yellow-400"></span>
+{{-- 3. CORE VALUES: pillars --}}
+<section id="our-values" class="relative w-full scroll-mt-24 overflow-hidden bg-brand-dark py-14 md:py-24">
+    <span class="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-yellow-400/10 blur-3xl"></span>
+    <div class="relative mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="grid items-end gap-6 lg:grid-cols-2">
+            <div>
+                <span class="inline-flex items-center gap-2 rounded-full bg-yellow-400 px-4 py-1.5 text-xs font-extrabold uppercase tracking-[0.2em] text-brand">
+                    <i class="fas {{ $values['icon'] }}"></i> {{ $values['title'] }}
+                </span>
+                <h2 class="mt-5 text-3xl font-black leading-tight tracking-tight text-white md:text-4xl">{{ $values['intro'] }}</h2>
+            </div>
+            @if ($src = $photo($values['photo']))
+                <img src="{{ $src }}" alt="Students with award trophies" loading="lazy"
+                    class="aspect-[16/7] w-full rounded-[2rem] object-cover ring-4 ring-white/10" style="object-position: {{ $values['pos'] }}">
+            @endif
         </div>
 
-        <div class="mt-10 grid items-stretch gap-6 lg:grid-cols-5">
-            <div class="relative min-h-[260px] overflow-hidden rounded-2xl shadow-xl lg:col-span-2">
-                <img src="{{ asset($philosophy['photo']) }}" alt="Students at an art and craft activity" loading="lazy"
-                    class="absolute inset-0 h-full w-full object-cover" style="object-position: {{ $philosophy['pos'] }}">
-                <span class="absolute inset-0 bg-gradient-to-t from-[#0045B5]/80 via-transparent to-transparent"></span>
-                <p class="absolute inset-x-0 bottom-0 p-5 text-lg font-semibold text-white">
-                    Every child deserves the opportunity to learn.
-                </p>
-            </div>
-            <div class="grid gap-4 lg:col-span-3">
-                @foreach ($philosophy['points'] as [$icon, $point])
-                    <div class="flex items-start gap-4 rounded-xl border border-slate-200 bg-[#F5F8FD] p-5 transition hover:border-[#0045B5] hover:shadow-md">
-                        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#0045B5] text-yellow-400">
-                            <i class="fas {{ $icon }}"></i>
-                        </span>
-                        <p class="pt-1 leading-relaxed text-slate-700">{{ $point }}</p>
-                    </div>
-                @endforeach
-            </div>
+        <div class="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-[2rem] bg-white/15 ring-1 ring-white/15 md:grid-cols-4 lg:grid-cols-7">
+            @foreach ($values['points'] as $i => [$icon, $name, $text])
+                <div class="group relative flex flex-col bg-brand-dark p-5 pb-6 transition duration-300 hover:bg-brand {{ $loop->last && count($values['points']) % 2 ? 'col-span-2 md:col-span-1' : '' }}">
+                    <span class="text-4xl font-black leading-none text-white/10 transition group-hover:text-yellow-400">{{ sprintf('%02d', $i + 1) }}</span>
+                    <span class="mt-6 flex h-12 w-12 items-center justify-center rounded-2xl bg-yellow-400 text-lg text-brand transition group-hover:scale-110"><i class="fas {{ $icon }}"></i></span>
+                    <h3 class="mt-4 text-lg font-extrabold text-white">{{ $name }}</h3>
+                    <p class="mt-2 text-sm leading-relaxed text-blue-200">{{ $text }}</p>
+                </div>
+            @endforeach
         </div>
+    </div>
+</section>
+
+{{-- Closing motto --}}
+<section class="w-full bg-yellow-400 py-10">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-5 px-4 text-center sm:px-6 md:flex-row md:text-left">
+        <p class="text-2xl font-black tracking-tight text-brand md:text-3xl">"Learn Today, Lead Tomorrow!"</p>
+        <a href="{{ url('/contact') }}" class="inline-flex items-center gap-3 rounded-full bg-brand px-7 py-3.5 text-sm font-extrabold uppercase tracking-wider text-white transition hover:bg-brand-dark">
+            Admission Enquiry <i class="fas fa-arrow-right text-xs"></i>
+        </a>
     </div>
 </section>

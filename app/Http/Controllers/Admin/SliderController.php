@@ -4,22 +4,27 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Slider;
+use App\Support\ImageOptimizer;
 use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\File;
 
 class SliderController extends Controller
 {
+    private const VIDEO_EXTENSIONS = ['mp4', 'webm', 'ogg', 'mov', 'm4v'];
+
     public function index()
     {
         $sliders = Slider::all();
         return view('admin.slider.index', compact('sliders'));
     }
-    
+
     public function fetch_slider_img()
     {
         $sliders = Slider::all();
-         return response()->json([
+        return response()->json([
             'success' => true,
-            'data' => $sliders
+            'data' => $sliders,
         ]);
     }
 
@@ -31,24 +36,20 @@ class SliderController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'slider_img'  => 'required|image',
-            'title'       => 'required|string|max:255',
-            'description' => 'required|string',
+            'slider_img'  => ['required', 'file', 'mimes:mp4,webm,ogg,mov,m4v,jpg,jpeg,png,webp', 'max:51200'],
+            'title'       => 'nullable|string|max:255',
+            'description' => 'nullable|string',
         ]);
 
         if ($request->hasFile('slider_img')) {
-            $image = $request->file('slider_img');
-            $name = time() . '_' . $image->getClientOriginalName();
-            $image->move(public_path('image/Home Page/'), $name);
-
             Slider::create([
-                'slider_img'  => 'image/Home Page/' . basename(\App\Support\ImageOptimizer::shrink(public_path('image/Home Page/' . $name), 1920, 82, true)) /* shrunk; path without the site address (2026-12-11) */,
-                'title'       => $request->title,
-                'description' => $request->description,
+                'slider_img'  => $this->saveMedia($request->file('slider_img')),
+                'title'       => $request->input('title') ?: 'Hero Media',
+                'description' => $request->input('description') ?: '',
             ]);
         }
 
-        return redirect()->route('admin.slider.index')->with('success', 'Slider uploaded successfully.');
+        return redirect()->route('admin.slider.index')->with('success', 'Hero media uploaded successfully.');
     }
 
     public function edit($id)
@@ -62,39 +63,61 @@ class SliderController extends Controller
         $slider = Slider::findOrFail($id);
 
         $request->validate([
-            'title' => 'required|string|max:255',
-            'description' => 'required|string',
-            'slider_img' => 'nullable|image',
+            'title'       => 'nullable|string|max:255',
+            'description' => 'nullable|string',
+            'slider_img'  => ['nullable', 'file', 'mimes:mp4,webm,ogg,mov,m4v,jpg,jpeg,png,webp', 'max:51200'],
         ]);
 
         if ($request->hasFile('slider_img')) {
-            $image = $request->file('slider_img');
-            $name = time() . '_' . $image->getClientOriginalName();
-            $image->move(public_path('image/Home Page/'), $name);
-            $slider->slider_img = 'image/Home Page/' . basename(\App\Support\ImageOptimizer::shrink(public_path('image/Home Page/' . $name), 1920, 82, true)) /* shrunk; path without the site address (2026-12-11) */;
+            $this->deleteOldFile($slider->slider_img);
+            $slider->slider_img = $this->saveMedia($request->file('slider_img'));
         }
 
-        $slider->title = $request->title;
-        $slider->description = $request->description;
+        $slider->title = $request->input('title') ?: 'Hero Media';
+        $slider->description = $request->input('description') ?: '';
         $slider->save();
 
-        return redirect()->route('admin.slider.index')->with('success', 'Slider updated successfully!');
+        return redirect()->route('admin.slider.index')->with('success', 'Hero media updated successfully!');
     }
-
-
 
     public function destroy(Slider $slider)
     {
-        $path = parse_url($slider->slider_img, PHP_URL_PATH);
-        $filePath = public_path($path);
-
-        if (file_exists($filePath)) {
-            unlink($filePath);
-        }
-
+        $this->deleteOldFile($slider->slider_img);
         $slider->delete();
 
-        return redirect()->route('admin.slider.index')->with('success', 'Image deleted.');
+        return redirect()->route('admin.slider.index')->with('success', 'Hero media deleted.');
+    }
+
+    private function saveMedia(UploadedFile $file): string
+    {
+        $ext = strtolower($file->getClientOriginalExtension());
+        $safeName = time() . '_' . preg_replace('/[^A-Za-z0-9._-]/', '_', $file->getClientOriginalName());
+
+        if (in_array($ext, self::VIDEO_EXTENSIONS, true)) {
+            File::ensureDirectoryExists(public_path('video'));
+            $file->move(public_path('video'), $safeName);
+            return 'video/' . $safeName;
+        }
+
+        File::ensureDirectoryExists(public_path('image/Home Page'));
+        $file->move(public_path('image/Home Page'), $safeName);
+
+        return 'image/Home Page/' . basename(
+            ImageOptimizer::shrink(public_path('image/Home Page/' . $safeName), 1920, 82, true)
+        );
+    }
+
+    private function deleteOldFile(?string $relativePath): void
+    {
+        if (! $relativePath) {
+            return;
+        }
+
+        $path = ltrim((string) parse_url($relativePath, PHP_URL_PATH), '/');
+        $fullPath = public_path($path);
+
+        if ($path && is_file($fullPath)) {
+            @unlink($fullPath);
+        }
     }
 }
-

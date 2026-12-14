@@ -1,4 +1,4 @@
-<section class="bg-white text-[#0045B5]">
+<section class="bg-white text-brand">
     <div class="max-w-6xl mx-auto px-4 py-12">
 
         <!-- Section Heading -->
@@ -20,7 +20,7 @@
             <div class="overflow-x-auto max-w-7xl">
                 <table class="min-w-full bg-white border border-gray-300">
                     <thead>
-                        <tr class="bg-[#0045B5] text-white text-left text-sm">
+                        <tr class="bg-brand text-white text-left text-sm">
                             <th class="py-3 px-4 font-semibold">SL NO.</th>
                             <th class="py-3 px-4 font-semibold">INFORMATION</th>
                             <th class="py-3 px-4 font-semibold">DETAILS</th>
@@ -60,7 +60,7 @@
                         <tr class="border-t border-gray-200">
                             <td class="px-4 py-3">7</td>
                             <td class="px-4 py-3">SCHOOL EMAIL ID*</td>
-                            <td class="px-4 py-3 text-green-700">principalscskankarbagh@gmail.com</td>
+                            <td class="px-4 py-3 text-green-700">{{ config('school.email') }}</td>
                         </tr>
                         <tr class="border-t border-gray-200">
                             <td class="px-4 py-3">8</td>
@@ -82,7 +82,7 @@
             <div class="overflow-x-auto max-w-7xl">
                 <table class="min-w-full bg-white border border-gray-300">
                     <thead>
-                        <tr class="bg-[#0045B5] text-white text-left text-sm">
+                        <tr class="bg-brand text-white text-left text-sm">
                             <th class="py-3 px-4 font-semibold">S.N.</th>
                             <th class="py-3 px-4 font-semibold">DOCUMENTS/INFORMATION</th>
                             <th class="py-3 px-4 font-semibold">DOCUMENTS</th>
@@ -208,7 +208,7 @@
             <div class="overflow-x-auto max-w-7xl">
                 <table class="min-w-full bg-white border border-gray-300">
                     <thead>
-                        <tr class="bg-[#0045B5] text-white text-left text-sm">
+                        <tr class="bg-brand text-white text-left text-sm">
                             <th class="py-3 px-4 font-semibold">S.N.</th>
                             <th class="py-3 px-4 font-semibold">DOCUMENTS/INFORMATION</th>
                             <th class="py-3 px-4 font-semibold">DOCUMENTS</th>
@@ -288,7 +288,7 @@
             <div class="overflow-x-auto max-w-7xl">
                 <table class="min-w-full bg-white border border-gray-300">
                     <thead>
-                        <tr class="bg-[#0045B5] text-white text-left text-sm">
+                        <tr class="bg-brand text-white text-left text-sm">
                             <th class="py-3 px-4 font-semibold">S.N.</th>
                             <th class="py-3 px-4 font-semibold">INFORMATION</th>
                             <th class="py-3 px-4 font-semibold">DETAILS</th>
@@ -353,7 +353,7 @@
             <div class="overflow-x-auto max-w-7xl">
                 <table class="min-w-full bg-white border border-gray-300">
                     <thead>
-                        <tr class="bg-[#0045B5] text-white text-left text-sm">
+                        <tr class="bg-brand text-white text-left text-sm">
                             <th class="py-3 px-4 font-semibold">SL N0.</th>
                             <th class="py-3 px-4 font-semibold">YEAR</th>
                             <th class="py-3 px-4 font-semibold">NO. OF REGISTERED STUDENTS</th>
@@ -430,7 +430,7 @@
             <div class="overflow-x-auto max-w-7xl">
                 <table class="min-w-full bg-white border border-gray-300">
                     <thead>
-                        <tr class="bg-[#0045B5] text-white text-left text-sm">
+                        <tr class="bg-brand text-white text-left text-sm">
                             <th class="py-3 px-4 font-semibold">SL N0.</th>
                             <th class="py-3 px-4 font-semibold">YEAR</th>
                             <th class="py-3 px-4 font-semibold">NO. OF REGISTERED STUDENTS</th>
@@ -509,7 +509,7 @@
             <div class="overflow-x-auto max-w-7xl">
                 <table class="min-w-full bg-white border border-gray-300">
                     <thead>
-                        <tr class="bg-[#0045B5] text-white text-left text-sm">
+                        <tr class="bg-brand text-white text-left text-sm">
                             <th class="py-3 px-4 font-semibold">S.N.</th>
                             <th class="py-3 px-4 font-semibold">INFORMATION</th>
                             <th class="py-3 px-4 font-semibold">DETAILS</th>

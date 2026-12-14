@@ -1,4 +1,4 @@
-<section class="bg-white text-[#0045B5] py-16">
+<section class="bg-white text-brand py-16">
     <div class="max-w-6xl mx-auto px-4">
 
         <!-- Section Heading -->
@@ -33,17 +33,17 @@
                         The Award is comprised of three levels and four sections:
                     </p>
                     <li class="flex items-start gap-2">
-                        <i class="fas fa-circle-check text-[#0045B5] text-lg"></i>
+                        <i class="fas fa-circle-check text-brand text-lg"></i>
                         <p class="mt-0.5 text-justify"><strong class="uppercase">Bronze:</strong> For those over 14
                             years old</p>
                     </li>
                     <li class="flex items-start gap-2">
-                        <i class="fas fa-circle-check text-[#0045B5] text-lg"></i>
+                        <i class="fas fa-circle-check text-brand text-lg"></i>
                         <p class="mt-0.5 text-justify"><strong class="uppercase">Silver:</strong> For those over 15
                             years old</p>
                     </li>
                     <li class="flex items-start gap-2">
-                        <i class="fas fa-circle-check text-[#0045B5] text-lg"></i>
+                        <i class="fas fa-circle-check text-brand text-lg"></i>
                         <p class="mt-0.5 text-justify"><strong class="uppercase">Gold:</strong> For those over 16
                             years old.</p>
                     </li>
@@ -54,43 +54,43 @@
                         Benefit of The Award Program:
                     </p>
                     <li class="flex items-start gap-2">
-                        <i class="fas fa-circle-check text-[#0045B5] text-lg"></i>
+                        <i class="fas fa-circle-check text-brand text-lg"></i>
                         <p class="mt-0.5 text-justify">Young people choose their own path through the framework, building their own individual programmes. In doing so, they discover new things about themselves and develop the skills, behaviour and attitudes needed to be good citizens. A the top CBSE affiliated schools in Patna, Bihar, we include this program as part of their student development initiatives.
 </p>
                     </li>
                     <li class="flex items-start gap-2">
-                        <i class="fas fa-circle-check text-[#0045B5] text-lg"></i>
+                        <i class="fas fa-circle-check text-brand text-lg"></i>
                         <p class="mt-0.5 text-justify">When they earn their Award, they receive internationally
                             acclaimed recognition of their achievements.</p>
                     </li>
                     <li class="flex items-start gap-2">
-                        <i class="fas fa-circle-check text-[#0045B5] text-lg"></i>
+                        <i class="fas fa-circle-check text-brand text-lg"></i>
                         <p class="mt-0.5 text-justify">The demands on the young people for admission into top colleges and universities, both within India and abroad, require them to be able to think critically, think conceptually, and develop research and analytical skills. SCS, the Top CBSE school in Patna, guide students to participate in programs that nurture these essential abilities.
 </p>
                     </li>
                     <li class="flex items-start gap-2">
-                        <i class="fas fa-circle-check text-[#0045B5] text-lg"></i>
+                        <i class="fas fa-circle-check text-brand text-lg"></i>
                         <p class="mt-0.5 text-justify">
                            The Award experience stimulates the abilities of Confidence; Resilience and determination; Relationships and leadership; Creativity and adaptability; Planning and problem solving; and Communication.
 
                         </p>
                     </li>
                     <li class="flex items-start gap-2">
-                        <i class="fas fa-circle-check text-[#0045B5] text-lg"></i>
+                        <i class="fas fa-circle-check text-brand text-lg"></i>
                         <p class="mt-0.5 text-justify">
                            A first-class academic education is essential, but it’s only half the story of what a young person needs to equip themselves for life. Not only do they need a good formal education, they need a great non-formal education too. Non-formal education is what goes on outside the classroom – sport and physical recreation, community service, adventurous activity and the development of life skills. Our school in Patna with best sports infrastructure provides the ideal environment to promote both academic and non-academic learning.
 
                         </p>
                     </li>
                     <li class="flex items-start gap-2">
-                        <i class="fas fa-circle-check text-[#0045B5] text-lg"></i>
+                        <i class="fas fa-circle-check text-brand text-lg"></i>
                         <p class="mt-0.5 text-justify">
                            Non-formal education helps young people to develop the qualities of perseverance, grit, curiosity, optimism and self-control. They are known as ‘character’ and the ‘development of character’ is the business of International Award for Young People India.
 
                         </p>
                     </li>
                     <li class="flex items-start gap-2">
-                        <i class="fas fa-circle-check text-[#0045B5] text-lg"></i>
+                        <i class="fas fa-circle-check text-brand text-lg"></i>
                         <p class="mt-0.5 text-justify">
                            We help equip young people for life. The Award also provides a framework for schools and youth organizations when planning their non-formal education activities. As the best CBSE affiliated schools in Patna, Bihar, we actively adopt this framework to encourage students’ overall growth and participation.
 

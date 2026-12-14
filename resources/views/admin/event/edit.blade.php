@@ -35,10 +35,10 @@
                 <textarea name="description" id="description" rows="4" required class="block w-full border border-gray-300 rounded-md p-2 focus:ring-2 focus:ring-pink-300 focus:outline-none">{{ old('description', $slider->description) }}</textarea>
             </div>
 
-              <!-- Title -->
+              <!-- Published On -->
             <div>
-                <label for="published_on" class="block text-gray-700 font-medium mb-2">published On</label>
-                <input type="date" name="published_on" id="published_on" value="{{ old('title', $slider->published_on) }}" required class="block w-full border border-gray-300 rounded-md p-2 focus:ring-2 focus:ring-pink-300 focus:outline-none">
+                <label for="published_on" class="block text-gray-700 font-medium mb-2">Published On</label>
+                <input type="date" name="published_on" id="published_on" value="{{ old('published_on', $slider->published_on) }}" required class="block w-full border border-gray-300 rounded-md p-2 focus:ring-2 focus:ring-pink-300 focus:outline-none">
             </div>
 
             <!-- Buttons -->

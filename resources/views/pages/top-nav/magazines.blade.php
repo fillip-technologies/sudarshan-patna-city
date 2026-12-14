@@ -20,7 +20,7 @@
             @if(!empty($mag->email))
                 <p class="text-sm text-gray-700 mt-2">
                     Contact:
-                    <a href="mailto:{{ $mag->email }}" class="text-[#0045B5] hover:underline">
+                    <a href="mailto:{{ $mag->email }}" class="text-brand hover:underline">
                         {{ $mag->email }}
                     </a>
                 </p>

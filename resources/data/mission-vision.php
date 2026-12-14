@@ -1,44 +1,52 @@
 <?php
 
 /*
- | Mission, Vision & Educational Philosophy: the school's own text.
- | Used by the homepage section (components/home/mission-vision.blade.php)
- | and the page /mission-vision (components/about/mission-vision-corevalues.blade.php).
+ | Vision, Mission & Core Values: Sudarshan Central School, Patna City (SCHOOL_DETAILS.md, sections 3-5).
+ | Used by the page /mission-vision (components/about/mission-vision-corevalues.blade.php).
+ | Photos: public/sudharsan-city-image/
  */
 
 return [
-    'mission' => [
-        'title' => 'Our Mission',
-        'icon' => 'fa-bullseye',
-        'photo' => 'facilities/smart-class.jpg',
-        'pos' => '50% 50%',
-        'statement' => 'Our mission is to provide quality education in an environment that promotes knowledge, discipline, creativity and respect for others.',
-        'label' => 'We strive to:',
-        'points' => [
-            ['fa-book-open-reader', 'Provide meaningful learning opportunities to every child.'],
-            ['fa-lightbulb', 'Encourage curiosity, independent thinking and problem-solving.'],
-            ['fa-comments', 'Strengthen communication skills and confidence.'],
-            ['fa-hand-holding-heart', 'Develop honesty, empathy, responsibility and respect.'],
-            ['fa-child-reaching', 'Support the academic, physical, social and emotional development of students.'],
-        ],
-    ],
     'vision' => [
         'title' => 'Our Vision',
         'icon' => 'fa-eye',
-        'photo' => 'facilities/library-1.jpg',
-        'pos' => '50% 40%',
-        'statement' => 'To nurture knowledgeable, confident and value-driven individuals who contribute positively to society.',
-        'text' => 'We envision a learning community where every child is encouraged to discover their abilities, explore new ideas and develop the confidence to pursue their aspirations.',
+        'photo' => 'sudharsan-city-image/school-assembly-group.jpg',
+        'pos' => '50% 50%',
+        'statement' => 'To become a centre of excellence in education where every child is empowered with knowledge, confidence, creativity and strong moral values.',
+        'text' => 'We envision a generation of responsible, independent and compassionate individuals who contribute positively to society and the nation.',
     ],
-    'philosophy' => [
-        'title' => 'Our Educational Philosophy',
-        'icon' => 'fa-lightbulb',
-        'photo' => 'facilities/painting.jpg',
-        'pos' => '50% 35%',
+    'mission' => [
+        'title' => 'Our Mission',
+        'icon' => 'fa-bullseye',
+        'photo' => 'sudharsan-city-image/science-exhibition.jpg',
+        'pos' => '50% 50%',
+        'statement' => 'Quality education, strong values and equal opportunity for every child to discover their potential.',
+        'label' => 'Our mission is to:',
         'points' => [
-            ['fa-seedling', 'At Sudarshan Central School, we believe that every child deserves the opportunity to learn, and every lesson should help a child grow.'],
-            ['fa-shapes', 'Our educational approach combines academic learning with practical experiences, creative expression, physical activities and moral values.'],
-            ['fa-hand', 'We encourage students to ask questions, explore their interests, communicate confidently and learn through participation.'],
+            ['fa-chalkboard-user', 'Provide quality education through effective and innovative teaching methods.'],
+            ['fa-brain', 'Develop strong academic foundations and critical-thinking abilities.'],
+            ['fa-lightbulb', 'Encourage creativity, curiosity and independent learning.'],
+            ['fa-hand-holding-heart', 'Promote discipline, honesty, respect and responsibility.'],
+            ['fa-scale-balanced', 'Provide equal opportunities for every child to discover their potential.'],
+            ['fa-futbol', 'Encourage participation in sports, cultural and extracurricular activities.'],
+            ['fa-people-roof', 'Build a strong partnership between parents, teachers and students.'],
+            ['fa-mountain', 'Prepare students to face future challenges with confidence.'],
+        ],
+    ],
+    'values' => [
+        'title' => 'Our Core Values',
+        'icon' => 'fa-gem',
+        'photo' => 'sudharsan-city-image/award-winners-students.jpg',
+        'pos' => '50% 40%',
+        'intro' => 'At Sudarshan Central School, we believe in:',
+        'points' => [
+            ['fa-clock', 'Discipline', 'Developing responsible habits and self-control.'],
+            ['fa-trophy', 'Excellence', 'Encouraging every child to achieve their best.'],
+            ['fa-scale-balanced', 'Integrity', 'Promoting honesty and strong moral character.'],
+            ['fa-handshake', 'Respect', 'Valuing every individual and their uniqueness.'],
+            ['fa-palette', 'Creativity', 'Inspiring innovative thinking and new ideas.'],
+            ['fa-heart', 'Compassion', 'Developing kindness and a spirit of helping others.'],
+            ['fa-people-group', 'Teamwork', 'Learning to cooperate, support and grow together.'],
         ],
     ],
 ];

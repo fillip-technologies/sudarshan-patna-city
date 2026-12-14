@@ -1,199 +1,198 @@
 {{--
-    About page (/about-school). Content: the school's own text (About Us, Our History, Purpose and Inspiration).
-    Photos: public/facilities/campus-2.jpg (About Us), public/facilities/campus-1.jpg (page banner, set in
-    pages/about/about-school.blade.php), public/home/acharyaji.jpg (Purpose and Inspiration).
-    Font: the layout's master Poppins only. Colours: blue #0045B5, white, yellow.
-    The old content (another school's text and photos) was removed.
+    About page (/about-school). Content: SCHOOL_DETAILS.md. Photos: public/sudharsan-city-image/.
+    Design v2 (2026-12-14): editorial / magazine style: photo collage, big outlined numbers,
+    numbered lists, scroll photo strip and a full-bleed closing message. Master Poppins font.
 --}}
 @php
-    $learning = [
-        ['Classrooms', 'fa-chalkboard-user', url('smart-classes')],
-        ['Laboratories', 'fa-flask', url('laboratory')],
-        ['Library', 'fa-book-open', url('library')],
-        ['Computer Facilities', 'fa-desktop', url('computer-lab')],
-        ['Activity-based Learning', 'fa-puzzle-piece', url('classroom-activity')],
+    $photo = fn ($p) => file_exists(public_path($p)) ? asset($p) : null;
+    $focus = ['Concept-based learning', 'Regular tests and assessments', 'Activity-based teaching', 'Communication and language development', 'Science and mathematics learning', 'Computer education', 'Personality development'];
+    $activities = ['Annual Sports Gala', 'Science Exhibition', 'Cultural Celebrations', 'Dance and Music', 'Art and Drawing Competitions', 'Yoga and Karate', 'Festival Celebrations', 'Public Speaking and Speech', 'Social Awareness Activities', 'Special Days and Theme-Based Activities'];
+    $why = [
+        ['Quality Education', 'A strong focus on quality education and a solid academic foundation.'],
+        ['Discipline & Values', 'Strong emphasis on discipline and values in everyday school life.'],
+        ['Supportive Environment', 'A supportive and encouraging learning environment for every child.'],
+        ['Academic & Personal Growth', 'Focus on both academic and personal development.'],
+        ['Sports & Extracurriculars', 'Sports and extracurricular opportunities for all-round growth.'],
+        ['Cultural & Creative', 'Cultural and creative learning experiences throughout the year.'],
+        ['Dedicated Teachers', 'Dedicated and supportive teaching staff who guide each student.'],
+        ['Every Child Matters', 'Equal importance given to every child\'s growth.'],
     ];
-    $facts = [
-        ['fa-calendar-check', '1 November 2002', 'Established'],
-        ['fa-award', '24 Years', 'of Service'],
-        ['fa-book', 'CBSE', 'Curriculum'],
-        ['fa-hands-holding-child', 'Acharya Sudarshan', 'Foundation'],
+    $strip = [
+        ['sudharsan-city-image/science-exhibition.jpg', 'Science Exhibition'],
+        ['sudharsan-city-image/cultural-dance-performance.jpg', 'Cultural Dance'],
+        ['sudharsan-city-image/rangoli-competition-1.jpg', 'Rangoli Competition'],
+        ['sudharsan-city-image/sports-badminton.jpg', 'Badminton'],
+        ['sudharsan-city-image/independence-day-dance.jpg', 'Independence Day'],
+        ['sudharsan-city-image/diwali-celebration.jpg', 'Diwali Celebration'],
+        ['sudharsan-city-image/science-lab-practical-2.jpg', 'Lab Practical'],
+        ['sudharsan-city-image/dandiya-celebration-group.jpg', 'Dandiya Celebration'],
     ];
+    $heroImgs = ['sudharsan-city-image/campus-playground.jpg', 'sudharsan-city-image/science-exhibition.jpg', 'sudharsan-city-image/award-winners-students.jpg'];
 @endphp
 
-{{-- 1. ABOUT US --}}
-<section class="w-full bg-white py-14 md:py-20">
-    <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
-
-        <div class="relative mx-auto w-full max-w-md lg:max-w-none">
-            <div class="absolute -left-3 -top-3 h-24 w-24 bg-yellow-400 sm:-left-4 sm:-top-4"></div>
-            <div class="absolute -bottom-3 -right-3 h-24 w-24 bg-[#0045B5] sm:-bottom-4 sm:-right-4"></div>
-            <img src="{{ asset('facilities/campus-2.jpg') }}" alt="Sudarshan Central School campus"
-                class="relative aspect-[4/5] w-full object-cover shadow-lg">
-            <div class="absolute bottom-5 left-5 bg-[#0045B5] px-4 py-3 text-white shadow-lg">
-                <p class="text-2xl font-bold leading-none text-yellow-300">2002</p>
-                <p class="mt-1 text-xs font-medium uppercase tracking-wider">Since</p>
+{{-- 1. INTRO: headline + photo collage --}}
+<section class="w-full overflow-hidden bg-[#FBFAF5] py-14 md:py-24">
+    <div class="mx-auto grid max-w-6xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-2">
+        <div>
+            <p class="text-xs font-bold uppercase tracking-[0.3em] text-yellow-600">About Us &mdash; Est. 2001</p>
+            <h2 class="mt-4 text-4xl font-black leading-[1.05] tracking-tight text-brand md:text-6xl">
+                Education that goes <span class="relative inline-block"><span class="relative z-10">beyond</span><span class="absolute inset-x-0 bottom-1 z-0 h-3 bg-yellow-300 md:h-4"></span></span> textbooks.
+            </h2>
+            <div class="mt-7 max-w-xl space-y-4 text-base leading-8 text-slate-600">
+                <p>Welcome to Sudarshan Central School, Patna City. We believe that every child is unique and possesses unlimited potential.</p>
+                <p>We focus on building a strong foundation of knowledge, discipline, confidence, creativity and good values, and encourage students to explore their interests, discover their talents and become responsible individuals.</p>
             </div>
+            <p class="mt-6 text-lg font-bold text-brand">Education is not just about academic success; it is about preparing children for life.</p>
         </div>
 
-        <div>
-            <p class="text-sm font-semibold uppercase tracking-[0.2em] text-yellow-500">About Us</p>
-            <h2 class="mt-2 border-l-4 border-yellow-400 pl-4 text-3xl font-bold text-[#0045B5] md:text-4xl">
-                Sudarshan Central School
-            </h2>
-
-            <div class="mt-6 space-y-4 text-base md:text-justify leading-8 text-slate-700">
-                <p>
-                    Sudarshan Central School is committed to providing a supportive and engaging learning environment
-                    where every child gets the opportunity to learn, participate and grow.
-                </p>
-                <p>
-                    Managed by <strong class="font-semibold text-[#0045B5]">Acharya Sudarshan Foundation</strong>, the
-                    school combines the CBSE curriculum with classroom learning, practical exploration, co-curricular
-                    activities and value-based education. Our classrooms, laboratories, library, computer facilities and
-                    activity-based learning opportunities help students develop academic understanding alongside
-                    essential life skills.
-                </p>
-                <p>
-                    We believe that every child has unique potential. Through the guidance of our teachers and the
-                    cooperation of parents, we work towards building a strong foundation for lifelong learning.
-                </p>
-            </div>
-
-            <div class="mt-6 flex flex-wrap gap-2">
-                @foreach ($learning as [$label, $icon, $href])
-                    <a href="{{ $href }}"
-                        class="inline-flex items-center gap-2 rounded-full border border-[#0045B5]/20 bg-[#F5F8FD] px-3 py-1.5 text-sm font-medium text-[#0045B5] transition hover:border-[#0045B5] hover:bg-[#0045B5] hover:text-white">
-                        <i class="fas {{ $icon }} text-xs text-yellow-500"></i> {{ $label }}
-                    </a>
-                @endforeach
+        {{-- collage --}}
+        <div class="relative mx-auto h-[26rem] w-full max-w-lg sm:h-[32rem]">
+            @if ($a = $photo($heroImgs[0]))
+                <img src="{{ $a }}" alt="School ground and building" class="absolute left-0 top-0 h-[62%] w-[68%] rounded-[2rem] object-cover shadow-xl">
+            @endif
+            @if ($b = $photo($heroImgs[1]))
+                <img src="{{ $b }}" alt="Science exhibition" class="absolute right-0 top-[18%] h-[44%] w-[44%] rounded-[2rem] border-8 border-[#FBFAF5] object-cover shadow-xl">
+            @endif
+            @if ($c = $photo($heroImgs[2]))
+                <img src="{{ $c }}" alt="Students with award trophies" class="absolute bottom-0 left-[14%] h-[44%] w-[58%] rounded-[2rem] border-8 border-[#FBFAF5] object-cover shadow-xl">
+            @endif
+            <div class="absolute bottom-[6%] right-0 flex h-28 w-28 flex-col items-center justify-center rounded-full bg-yellow-400 text-center text-brand shadow-xl">
+                <span class="text-3xl font-black leading-none">25</span>
+                <span class="text-[10px] font-bold uppercase leading-tight tracking-wider">Years of<br>Journey</span>
             </div>
         </div>
     </div>
 </section>
 
-{{-- KEY FACTS --}}
-<section class="w-full bg-[#0045B5] py-8">
-    <div class="mx-auto grid max-w-6xl grid-cols-2 gap-6 px-4 sm:px-6 md:grid-cols-4">
-        @foreach ($facts as [$icon, $big, $small])
-            <div class="flex items-center gap-3 text-white">
-                <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white/10 text-xl text-yellow-300">
-                    <i class="fas {{ $icon }}"></i>
-                </span>
-                <div class="min-w-0">
-                    <p class="text-base font-bold leading-tight md:text-lg">{{ $big }}</p>
-                    <p class="text-sm text-blue-100">{{ $small }}</p>
-                </div>
+{{-- MOTTO BAND --}}
+<section class="w-full overflow-hidden bg-brand py-5">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-10 gap-y-2 px-4 text-center text-white">
+        <span class="text-lg font-extrabold md:text-2xl">"Learn Today, Lead Tomorrow!"</span>
+        <span class="hidden text-yellow-400 md:inline"><i class="fas fa-star"></i></span>
+        <span class="text-sm font-medium text-blue-100 md:text-base">Nurturing Young Minds, Building Bright Futures</span>
+    </div>
+</section>
+
+{{-- 2. HISTORY: giant year + text --}}
+<section class="w-full bg-white py-14 md:py-24">
+    <div class="mx-auto grid max-w-6xl items-center gap-8 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+        <div class="relative text-center lg:text-left">
+            <p class="select-none text-[7rem] font-black leading-none text-transparent sm:text-[10rem] lg:text-[11rem]" style="-webkit-text-stroke: 2px #00327b;">2001</p>
+            <p class="-mt-2 text-sm font-bold uppercase tracking-[0.3em] text-yellow-600">1st January &middot; Established</p>
+        </div>
+        <div>
+            <p class="text-xs font-bold uppercase tracking-[0.3em] text-yellow-600">Our History</p>
+            <h2 class="mt-3 text-3xl font-black tracking-tight text-brand md:text-4xl">Our Journey</h2>
+            <div class="mt-6 space-y-4 leading-8 text-slate-600">
+                <p>Sudarshan Central School, Patna City, was established on <strong class="text-brand">1st January 2001</strong> with a vision to provide quality education and create opportunities for children to achieve their dreams.</p>
+                <p>Since its establishment, our school has remained committed to educational excellence, discipline, innovation and the holistic development of every student.</p>
+                <p>Over the years, we have encouraged students to participate in academic, cultural, creative and sporting activities, creating an environment where learning becomes enjoyable and meaningful.</p>
             </div>
+            <p class="mt-6 border-t-2 border-brand pt-5 text-lg font-bold italic leading-relaxed text-brand">
+                Our journey is driven by the trust of parents, dedication of teachers and achievements of our students.
+            </p>
+        </div>
+    </div>
+</section>
+
+{{-- 3. ACADEMIC FOCUS: numbered list --}}
+<section class="w-full bg-[#F5F8FD] py-14 md:py-24">
+    <div class="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+        <div>
+            <p class="text-xs font-bold uppercase tracking-[0.3em] text-yellow-600">Academic Excellence</p>
+            <h2 class="mt-3 text-3xl font-black leading-tight tracking-tight text-brand md:text-4xl">A strong academic foundation is the key to a successful future.</h2>
+            <p class="mt-5 leading-8 text-slate-600">Our approach focuses on conceptual understanding, regular assessments, interactive classroom teaching and individual attention. We encourage students to ask questions, think independently, participate actively and develop a lifelong love for learning.</p>
+        </div>
+        <ol class="divide-y divide-brand/10 border-y border-brand/10">
+            @foreach ($focus as $i => $item)
+                <li class="group flex items-center gap-5 py-4 transition hover:pl-3">
+                    <span class="w-10 text-2xl font-black text-brand/20 transition group-hover:text-yellow-500">{{ sprintf('%02d', $i + 1) }}</span>
+                    <span class="text-base font-semibold text-brand md:text-lg">{{ $item }}</span>
+                </li>
+            @endforeach
+        </ol>
+    </div>
+</section>
+
+{{-- 4. BEYOND THE CLASSROOM: photo strip + tags --}}
+<section class="w-full overflow-hidden bg-white py-14 md:py-24">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <p class="text-xs font-bold uppercase tracking-[0.3em] text-yellow-600">Beyond Classroom Learning</p>
+        <div class="mt-3 grid gap-4 lg:grid-cols-2 lg:gap-16">
+            <h2 class="text-3xl font-black leading-tight tracking-tight text-brand md:text-4xl">True education happens inside and outside the classroom.</h2>
+            <p class="leading-8 text-slate-600">We regularly encourage students to take part in activities that help them discover their talents and develop confidence.</p>
+        </div>
+    </div>
+
+    <div class="mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 sm:px-6 lg:pl-[max(1.5rem,calc((100vw-72rem)/2+1.5rem))]">
+        @foreach ($strip as $n => [$p, $cap])
+            @if ($src = $photo($p))
+                <figure class="group relative h-80 w-64 shrink-0 snap-start overflow-hidden rounded-[1.75rem] sm:h-96 sm:w-72 {{ $n % 2 ? 'mt-8' : '' }}">
+                    <img src="{{ $src }}" alt="{{ $cap }}" loading="lazy" class="h-full w-full object-cover transition duration-700 group-hover:scale-110">
+                    <figcaption class="absolute inset-x-3 bottom-3 rounded-xl bg-white/90 px-3 py-2 text-xs font-bold uppercase tracking-wider text-brand backdrop-blur">{{ $cap }}</figcaption>
+                </figure>
+            @endif
+        @endforeach
+    </div>
+
+    <div class="mx-auto mt-6 flex max-w-6xl flex-wrap gap-2.5 px-4 sm:px-6">
+        @foreach ($activities as $label)
+            <span class="rounded-full border-2 border-brand/15 px-4 py-2 text-sm font-semibold text-brand transition hover:border-brand hover:bg-brand hover:text-white">{{ $label }}</span>
         @endforeach
     </div>
 </section>
 
-{{-- 2. OUR HISTORY --}}
-<section class="w-full bg-[#F5F8FD] py-14 md:py-20">
-    <div class="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[1.25fr_0.75fr] lg:gap-14">
-
-        <div>
-            <p class="text-sm font-semibold uppercase tracking-[0.2em] text-yellow-500">Our History</p>
-            <h2 class="mt-2 border-l-4 border-yellow-400 pl-4 text-3xl font-bold text-[#0045B5] md:text-4xl">
-                Our Journey of Knowledge and Education
-            </h2>
-
-            <div class="mt-6 space-y-4 text-base md:text-justify leading-8 text-slate-700">
-                <p>
-                    Sudarshan Central School was established on <strong class="font-semibold text-[#0045B5]">1 November
-                    2002</strong> under the guidance of Acharya Sudarshan Foundation, with a strong belief that no child
-                    should ever be deprived of education because of financial limitations. With this purpose, the school
-                    was established to provide quality, value-based education in an environment that nurtures knowledge,
-                    confidence, and character.
-                </p>
-                <p>
-                    Inspired by the ideals of <strong class="font-semibold text-[#0045B5]">Acharya Shri Sudarshan Ji
-                    Maharaj</strong>, the school began its journey with the aim of spreading knowledge and providing
-                    children with opportunities to learn, grow and build a better future.
-                </p>
-                <p>
-                    Over 24 years of excellence, the institution has continued to work towards its educational mission,
-                    nurturing young learners through academic learning, discipline, cultural values and co-curricular
-                    experiences.
-                </p>
-            </div>
+{{-- 5. TEACHERS + PARENTS --}}
+<section class="w-full bg-brand-dark py-14 text-white md:py-24">
+    <div class="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 md:grid-cols-2 md:gap-0">
+        <div class="md:pr-14">
+            <p class="text-xs font-bold uppercase tracking-[0.3em] text-yellow-400">Our Teachers</p>
+            <h3 class="mt-3 text-3xl font-black tracking-tight">Our Strength</h3>
+            <p class="mt-5 leading-8 text-blue-100">Our teachers are the foundation of our educational journey. A teacher is not just an instructor but also a mentor, guide and inspiration.</p>
+            <p class="mt-3 leading-8 text-blue-100">Our teaching team works towards a friendly, disciplined and encouraging atmosphere where every student feels valued, supported and motivated.</p>
         </div>
-
-        {{-- Milestones. The school's detailed history and milestones can be added to this list. --}}
-        <div class="self-start rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 sm:p-8">
-            <div class="flex items-center gap-4 border-b border-slate-100 pb-6">
-                <p class="text-5xl font-bold leading-none text-[#0045B5]">24</p>
-                <div>
-                    <p class="font-semibold text-[#0045B5]">Years of Service</p>
-                    <p class="text-sm text-slate-500">2002 to today</p>
-                </div>
-            </div>
-
-            <ol class="relative mt-6 space-y-6 border-l-2 border-[#0045B5]/15 pl-6">
-                <li class="relative">
-                    <span class="absolute -left-[33px] top-1 h-4 w-4 rounded-full border-4 border-white bg-yellow-400 ring-2 ring-yellow-400"></span>
-                    <p class="text-sm font-bold text-[#0045B5]">1 November 2002</p>
-                    <p class="text-sm leading-6 text-slate-600">The school is founded under the guidance of Acharya Sudarshan Foundation.</p>
-                </li>
-                <li class="relative">
-                    <span class="absolute -left-[33px] top-1 h-4 w-4 rounded-full border-4 border-white bg-[#0045B5] ring-2 ring-[#0045B5]"></span>
-                    <p class="text-sm font-bold text-[#0045B5]">Our inspiration</p>
-                    <p class="text-sm leading-6 text-slate-600">The ideals of Acharya Shri Sudarshan Ji Maharaj guide our work.</p>
-                </li>
-                <li class="relative">
-                    <span class="absolute -left-[33px] top-1 h-4 w-4 rounded-full border-4 border-white bg-yellow-400 ring-2 ring-yellow-400"></span>
-                    <p class="text-sm font-bold text-[#0045B5]">Today</p>
-                    <p class="text-sm leading-6 text-slate-600">24 years of nurturing young learners in Kankarbagh, Patna.</p>
-                </li>
-            </ol>
+        <div class="border-white/15 md:border-l md:pl-14">
+            <p class="text-xs font-bold uppercase tracking-[0.3em] text-yellow-400">Parent-School Partnership</p>
+            <h3 class="mt-3 text-3xl font-black tracking-tight">Together, for every child</h3>
+            <p class="mt-5 leading-8 text-blue-100">The successful development of a child requires a strong partnership between parents and the school.</p>
+            <p class="mt-3 leading-8 text-blue-100">Through regular parent-teacher meetings, academic discussions and communication, we keep parents informed about their children's progress. Together, we work towards a brighter future for every child.</p>
         </div>
     </div>
 </section>
 
-{{-- 3. PURPOSE AND INSPIRATION --}}
-<section class="w-full bg-white py-14 md:py-20">
-    <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-[0.7fr_1.3fr] lg:gap-14">
+{{-- 6. WHY CHOOSE US --}}
+<section class="w-full bg-[#FBFAF5] py-14 md:py-24">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <p class="text-xs font-bold uppercase tracking-[0.3em] text-yellow-600">Why Choose Us</p>
+        <h2 class="mt-3 max-w-2xl text-3xl font-black leading-tight tracking-tight text-brand md:text-4xl">Why choose Sudarshan Central School?</h2>
 
-        <figure class="mx-auto w-full max-w-sm">
-            <div class="border-x-4 border-yellow-400 bg-[#0045B5] py-2">
-                <img src="{{ asset('home/acharyaji.jpg') }}" alt="Acharyashri Sudarshan"
-                    class="aspect-[4/5] w-full object-cover object-top">
-            </div>
-            <figcaption class="mt-3 text-center">
-                <p class="font-semibold text-[#0045B5]">Acharyashri Sudarshan</p>
-                <p class="text-sm text-slate-500">Our inspiration</p>
-            </figcaption>
-        </figure>
-
-        <div>
-            <p class="text-sm font-semibold uppercase tracking-[0.2em] text-yellow-500">Purpose and Inspiration</p>
-            <h2 class="mt-2 border-l-4 border-yellow-400 pl-4 text-3xl font-bold text-[#0045B5] md:text-4xl">
-                Purpose and Inspiration Behind Establishing the School
-            </h2>
-
-            <div class="mt-6 space-y-4 text-base md:text-justify leading-8 text-slate-700">
-                <p>
-                    The inspiration behind establishing Sudarshan Central School under the guidance of Acharya Sudarshan
-                    Foundation was a strong belief that no child should ever be deprived of education because of
-                    financial limitations. The vision was to bridge the gap between the desire for quality education and
-                    the ability to afford it, especially for middle-class and economically modest families.
-                </p>
-                <p>
-                    We believe that every child deserves an equal opportunity to learn, grow, and achieve their dreams,
-                    regardless of their family's financial background. With this purpose, the school was established to
-                    provide quality, value-based education in an environment that nurtures knowledge, confidence, and
-                    character.
-                </p>
-            </div>
-
-            <blockquote class="mt-6 border-l-4 border-yellow-400 bg-[#0045B5] px-6 py-5 text-white">
-                <i class="fas fa-quote-left text-2xl text-yellow-300"></i>
-                <p class="mt-2 text-lg font-medium leading-8">
-                    Our mission is simple yet powerful: to make education accessible, empower young minds, and ensure
-                    that financial barriers never become a child's barrier to success.
-                </p>
-            </blockquote>
+        <div class="mt-10 grid gap-x-14 gap-y-8 md:grid-cols-2">
+            @foreach ($why as $i => [$t, $d])
+                <div class="flex gap-5 border-t-2 border-brand/15 pt-5">
+                    <span class="text-4xl font-black leading-none text-yellow-400">{{ sprintf('%02d', $i + 1) }}</span>
+                    <div>
+                        <h3 class="text-lg font-bold text-brand">{{ $t }}</h3>
+                        <p class="mt-1 text-sm leading-relaxed text-slate-600">{{ $d }}</p>
+                    </div>
+                </div>
+            @endforeach
         </div>
+    </div>
+</section>
+
+{{-- 7. MESSAGE: full-bleed photo --}}
+<section class="relative w-full overflow-hidden bg-brand-dark py-20 text-center text-white md:py-28">
+    @if ($bg = $photo('sudharsan-city-image/school-assembly-group.jpg'))
+        <img src="{{ $bg }}" alt="" aria-hidden="true" class="absolute inset-0 h-full w-full object-cover opacity-30">
+    @endif
+    <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/70 to-brand-dark/50"></div>
+    <div class="relative mx-auto max-w-3xl px-4 sm:px-6">
+        <p class="text-xs font-bold uppercase tracking-[0.3em] text-yellow-400">Our Message</p>
+        <p class="mt-5 text-2xl font-bold leading-snug md:text-4xl">Every child carries a dream and every dream deserves an opportunity.</p>
+        <p class="mt-5 leading-8 text-blue-100">Our commitment is to nurture young minds, strengthen their abilities and guide them towards a successful and meaningful future. We welcome parents and students to become a part of the Sudarshan family.</p>
+        <p class="mt-6 font-semibold italic text-yellow-300">"Education for Excellence, Values for Life!"</p>
+        <a href="{{ url('/contact') }}" class="mt-8 inline-flex items-center gap-3 rounded-full bg-yellow-400 px-8 py-4 text-sm font-extrabold uppercase tracking-wider text-brand transition hover:bg-white">
+            Get in Touch <i class="fas fa-arrow-right text-xs"></i>
+        </a>
     </div>
 </section>

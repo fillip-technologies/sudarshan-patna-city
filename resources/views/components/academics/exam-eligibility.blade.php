@@ -1,4 +1,4 @@
-<section class="bg-white text-[#0045B5]">
+<section class="bg-white text-brand">
     <div class="max-w-6xl mx-auto px-4 py-12">
 
         <!-- Section Heading -->
@@ -15,12 +15,12 @@
                     {{-- <div class="text-xs text-gray-500 uppercase tracking-widest mb-2 px-0.5">ELIGIBILITY TO APPEAR IN THE
                         EXAMINATION
                     </div> --}}
-                    <h2 class="text-lg md:text-xl text-[#0045B5] mb-6">
+                    <h2 class="text-lg md:text-xl text-brand mb-6">
                         ELIGIBILITY TO APPEAR IN THE EXAMINATION
                     </h2>
                     <ul class="space-y-6 ">
                         <li class="flex items-start gap-3">
-                            <i class="fas fa-check-circle text-[#0045B5] mt-1.5"></i>
+                            <i class="fas fa-check-circle text-brand mt-1.5"></i>
                             <p>
                                 All students are required to attend at least <span class="font-semibold">85%</span> of
                                 the total lectures delivered in each subject, including additional, optional subjects,
@@ -28,7 +28,7 @@
                             </p>
                         </li>
                         <li class="flex items-start gap-3">
-                            <i class="fas fa-check-circle text-[#0045B5] mt-1.5"></i>
+                            <i class="fas fa-check-circle text-brand mt-1.5"></i>
                             <p>
                                 To be eligible for the Board Examination, students must secure at least <span
                                     class="font-semibold">45%</span> marks in each subject and <span
@@ -37,7 +37,7 @@
                             </p>
                         </li>
                         <li class="flex items-start gap-3">
-                            <i class="fas fa-check-circle text-[#0045B5] mt-1.5"></i>
+                            <i class="fas fa-check-circle text-brand mt-1.5"></i>
                             <p>
                                 The final authority for approving admission to the Board Examination rests with the
                                 <span class="font-semibold">Principal</span>.

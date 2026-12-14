@@ -1,4 +1,4 @@
-<section class="bg-white text-[#0045B5] py-16">
+<section class="bg-white text-brand py-16">
     <div class="max-w-6xl mx-auto px-4">
 
         <!-- Section Heading -->

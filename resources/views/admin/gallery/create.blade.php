@@ -16,42 +16,42 @@
             <!-- <div>
                 <label class="block text-gray-700 mb-1">Title</label>
                 <input type="text" name="title" value="{{ old('title') }}" 
-                       class="w-full border rounded-lg p-2 focus:ring focus:ring-[#0045B5]/30" required>
+                       class="w-full border rounded-lg p-2 focus:ring focus:ring-brand/30" required>
             </div> -->
 
             <!-- Gallery Type -->
             <div>
                 <label class="block text-gray-700 mb-1">Gallery Type</label>
                 <input type="text" name="gallery_type" value="{{ old('gallery_type') }}" 
-                       class="w-full border rounded-lg p-2 focus:ring focus:ring-[#0045B5]/30">
+                       class="w-full border rounded-lg p-2 focus:ring focus:ring-brand/30">
             </div>
 
             <!-- Section ID -->
             <!-- <div>
                 <label class="block text-gray-700 mb-1">Section ID</label>
                 <input type="text" name="section_id" value="{{ old('section_id') }}" 
-                       class="w-full border rounded-lg p-2 focus:ring focus:ring-[#0045B5]/30">
+                       class="w-full border rounded-lg p-2 focus:ring focus:ring-brand/30">
             </div> -->
 
             <!-- Description -->
             <!-- <div>
                 <label class="block text-gray-700 mb-1">Description</label>
                 <textarea name="description" rows="3" 
-                          class="w-full border rounded-lg p-2 focus:ring focus:ring-[#0045B5]/30">{{ old('description') }}</textarea>
+                          class="w-full border rounded-lg p-2 focus:ring focus:ring-brand/30">{{ old('description') }}</textarea>
             </div> -->
 
             <!-- Alt Text
             <div>
                 <label class="block text-gray-700 mb-1">Alt Text</label>
                 <input type="text" name="alt_text" value="{{ old('alt_text') }}" 
-                       class="w-full border rounded-lg p-2 focus:ring focus:ring-[#0045B5]/30">
+                       class="w-full border rounded-lg p-2 focus:ring focus:ring-brand/30">
             </div> -->
 
             <!-- Order -->
             <!-- <div>
                 <label class="block text-gray-700 mb-1">Order</label>
                 <input type="number" name="order" value="{{ old('order') }}" 
-                       class="w-full border rounded-lg p-2 focus:ring focus:ring-[#0045B5]/30">
+                       class="w-full border rounded-lg p-2 focus:ring focus:ring-brand/30">
             </div> -->
 
             <!-- Upload Images -->
@@ -64,7 +64,7 @@
             <!-- Submit -->
             <div class="flex gap-4">
                 <button type="submit" 
-                        class="px-6 py-2 bg-[#0045B5] text-white rounded-lg hover:bg-[#0045B5]/90 transition">
+                        class="px-6 py-2 bg-brand text-white rounded-lg hover:bg-brand/90 transition">
                     Save
                 </button>
                 <a href="{{ route('admin.gallery.index') }}" 

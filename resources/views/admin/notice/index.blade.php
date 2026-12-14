@@ -7,7 +7,7 @@
     <div class="flex justify-between items-center mb-6">
         <h2 class="text-2xl font-bold">All Notices</h2>
         <a href="{{ route('admin.notice.create') }}" 
-           class="px-4 py-2 bg-[#0045B5] text-white rounded-md hover:bg-[#0045B5]/90">
+           class="px-4 py-2 bg-brand text-white rounded-md hover:bg-brand/90">
             + Add Notice
         </a>
     </div>
@@ -35,7 +35,7 @@
                 <tr class="border-b hover:bg-gray-50">
                     <td class="px-4 py-2">{{ $notice->id }}</td>
                     <td class="px-4 py-2">{{ Str::limit(trim(html_entity_decode(strip_tags(str_replace('<', ' <', $notice->notice)))), 60) }}</td>
-                    <td class="px-4 py-2 text-[#0045B5]">
+                    <td class="px-4 py-2 text-brand">
                         @if ($notice->link)
                             @php
                                 $up = str_starts_with($notice->link, 'uploads/notices/');
@@ -48,7 +48,7 @@
                     </td>
                     <td class="px-4 py-2">
                         @if ($notice->type === 'v')
-                            <span class="rounded bg-[#0045B5]/10 px-2 py-0.5 text-xs font-semibold text-[#0045B5]">Notices section</span>
+                            <span class="rounded bg-brand/10 px-2 py-0.5 text-xs font-semibold text-brand">Notices section</span>
                         @else
                             <span class="rounded bg-gray-100 px-2 py-0.5 text-xs font-semibold text-gray-600">News ticker</span>
                         @endif

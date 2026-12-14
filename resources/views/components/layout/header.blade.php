@@ -1,104 +1,123 @@
 {{--
-    Site header (UI only). Two rows: logo + login on top, main navigation + social icons below.
-    All links/labels are the same ones used in the slide-out drawer (shared/menu) and the old header.
+    Site header (v3 redesign, 2026-12-14).
+    - Top bar (h-9 / 36px): Patna City contact details, live Admissions Open ticker (click opens enquiry form),
+      quick utility links (Mandatory Disclosure, Career) & social icons. Scrolls away via sticky -top-9.
+    - Main navbar: clean glass-white bar with school crest, pill-capsule navigation dock (#F5F8FD track
+      with brand-blue active pills, icon-badged dropdowns, 2-column Facilities popover),
+      yellow-to-brand Admission Enquiry CTA pill, and mobile drawer trigger.
     Props:
-      loginUrl : URL of the LOGIN button (each place keeps the URL it used before)
-      utility  : show Mandatory Public Disclosure + Career in the top bar (all pages since 2026-12-11)
+      loginUrl : kept for compatibility
+      utility  : show Mandatory Disclosure + Career in the top bar
 --}}
 @props(['loginUrl' => '#', 'utility' => true])
 
 @php
+    $facilitiesItems = array_values(array_map(
+        fn ($f) => [$f['title'], '/' . $f['slug'], $f['icon'] ?? 'fa-star'],
+        array_filter(include resource_path('data/facilities.php'), fn ($f) => empty($f['hidden']))
+    ));
 
     $menu = [
         ['label' => 'About Us', 'items' => [
-            ['About School', '/about-school'],
-            ['Mission & Vision', '/mission-vision'],
-            ['Founder\'s Message', '/founder-message'],
-            ['Manager\'s Message', '/manager-message'],
-            // ['Meet the Director', '/director-message'],  (hidden 2026-12-10)
-            ['Meet the Principal', '/principal-message'],
-            // ['Meet the Headmistress', '/headmistress-message'],  (hidden 2026-12-10)
-            // ['Our Educators', '/our-team'],  (hidden 2026-12-10)
+            ['About School', '/about-school', 'fa-school'],
+            ['Mission & Vision', '/mission-vision', 'fa-bullseye'],
+            ['Founder\'s Message', '/founder-message', 'fa-feather-pointed'],
+            ['Manager\'s Message', '/manager-message', 'fa-user-tie'],
+            ['Meet the Principal', '/principal-message', 'fa-chalkboard-user'],
         ]],
-        // Academics (updated 2026-12-10). '#' = page not made yet; put its URL here when it is.
-        // Old items (PPSP, PSP & MSP, SSP & SSSP, Academic Principles, Examination, Annual Calendar,
-        // Transfer Certificate, Alumni Registration, Student Leadership, Academic Achievers, RTE) removed from the menu; their pages still exist.
         ['label' => 'Academics', 'items' => [
-            ['Activity Calendar', '#'],
-            ['Education Policy', '#'],
-            ['Educational Excursions', '#'],
-            ['Fee Structure', '#'],
-            ['Image Gallery', '/gallery-view'],
-            ['Transport Facilities', '/transportation'],
+            ['Activity Calendar', '#', 'fa-calendar-days'],
+            ['Education Policy', '#', 'fa-book-open-reader'],
+            ['Educational Excursions', '#', 'fa-compass'],
+            ['Fee Structure', '#', 'fa-receipt'],
+            ['Image Gallery', '/gallery-view', 'fa-images'],
         ]],
-        // Navbar order (2026-12-10): Home, About Us, Academics, Feedback, Facilities, News & Events, Image Gallery, Admission, Contact Us.
-        // An entry with 'href' is a plain link; one with 'items' is a dropdown. '#' = page not made yet.
-        // Removed from the navbar: Co-Curricular (Sports, Clubs & Societies, IAYP, PASCH, House System, Star Achievers)
-        // and Download (BLISS, Literati, Campus Chronicles, Litera Times). Their pages still exist.
         ['label' => 'Feedback', 'href' => '/feedback'],
-        // Facilities list comes from resources/data/facilities.php
-        ['label' => 'Facilities', 'items' => array_map(
-            fn ($f) => [$f['title'], '/' . $f['slug']],
-            include resource_path('data/facilities.php')
-        )],
-        ['label' => 'News & Events', 'href' => '/notices'],
+        ['label' => 'Facilities', 'cols' => 2, 'items' => $facilitiesItems],
+        ['label' => 'News & Events', 'items' => [
+            ['Notices', '/notices', 'fa-bullhorn'],
+            ['Recent Events', '/events', 'fa-calendar-days'],
+        ]],
         ['label' => 'Image Gallery', 'href' => '/gallery-view'],
-        ['label' => 'Admission', 'items' => [
-            ['Admission Overview', '/admission-overview'],
-            ['Admission Enquiry', '#open-enquiry'],   // opens the enquiry pop-up form
-            ['Online Registration', '/online-registration'],   // page not made yet (shows "coming soon")
+        ['label' => 'Admission', 'align' => 'right', 'items' => [
+            ['Admission Overview', '/admission-overview', 'fa-clipboard-list'],
+            ['Admission Enquiry', '/admission-enquiry', 'fa-file-pen'],
+            ['Online Registration', '/online-registration', 'fa-user-plus'],
         ]],
     ];
 
-    // Social icons are kept, links removed for now ('#' = no link). Put the school's real URL in the first slot later.
     $social = [
-        ['#', 'fab fa-facebook-f', '#1877F2', 'Facebook'],
-        ['#', 'fab fa-instagram', '#E4405F', 'Instagram'],
-        ['#', 'fab fa-youtube', '#FF0000', 'YouTube'],
-        ['#', 'fab fa-linkedin-in', '#0A66C2', 'LinkedIn'],
+        [config('school.social.facebook', '#'), 'fab fa-facebook-f', 'Facebook'],
+        [config('school.social.instagram', '#'), 'fab fa-instagram', 'Instagram'],
+        [config('school.social.youtube', '#'), 'fab fa-youtube', 'YouTube'],
+        [config('school.social.linkedin', '#'), 'fab fa-linkedin-in', 'LinkedIn'],
     ];
 
-    $isActive = fn(string $path) => request()->is(ltrim($path, '/'));
-    // Site paths ("/notices") go through url() so they work in a sub-folder too; '#' and full URLs are left as they are
-    $link = fn(string $href) => str_starts_with($href, '/') ? url($href) : $href;
+    $isActive = fn (string $path) => $path !== '#' && !str_starts_with($path, '#') && request()->is(ltrim($path, '/'));
+    $groupActive = fn (array $group) => collect($group['items'] ?? [])->contains(fn ($it) => $isActive($it[1]));
+    $link = fn (string $href) => str_starts_with($href, '/') ? url($href) : $href;
 @endphp
 
 <style>
     [x-cloak] { display: none !important; }
-    .site-header-pattern { background-color: #ffffff; }
-    </style>
+</style>
 
-{{-- Phones/tablets (below xl): sticky. -top-9 (36px = blue top bar height) lets the top bar scroll away while the white bar stays. Desktop unchanged. --}}
-<header class="sticky -top-9 z-50 w-full bg-white shadow-md xl:relative xl:top-auto">
+{{-- Sticky on all screens: -top-9 (36px = top bar height) scrolls the utility bar away while keeping the navbar pinned. --}}
+<header class="sticky -top-9 z-50 w-full bg-white/95 backdrop-blur-md shadow-[0_8px_30px_-12px_rgba(0,50,123,0.18)] border-b border-brand/10">
 
-    {{-- Top bar: moving alert + utility links + social icons (all pages) --}}
+    {{-- ================= 1. TOP ANNOUNCEMENT & UTILITY BAR (h-9 = 36px) ================= --}}
     @if ($utility || count($social))
-    <div class="bg-[#0045B5] text-white text-xs sm:text-sm {{ count($social) ? '' : 'hidden md:block' }}">
-        <div class="w-full flex items-center gap-4 px-4 sm:px-6 xl:px-8 py-1.5">
+    @php
+        $topPhone = config('school.phone');
+        $topEmail = config('school.email');
+        $alerts = [
+            ['fa-bullhorn', 'Admissions Open for Session 2027–28'],
+            ['fa-child-reaching', 'Pre-Nursery to Class VIII'],
+            ['fa-location-dot', config('school.short_address')],
+            ['fa-phone', 'Call ' . $topPhone],
+        ];
+    @endphp
+    <div class="relative bg-brand-dark text-white text-xs">
+        <div class="flex h-9 w-full items-stretch">
 
-            {{-- Moving alert (left, fills the empty space). Edit the text in $alerts. Pauses on hover; clicking opens the enquiry form. --}}
-            @php
-                $alerts = [
-                    ['fa-bullhorn', 'Admissions Open for Session 2027–28'],
-                    ['fa-child-reaching', 'Pre-Nursery to Class VIII'],
-                    ['fa-school', 'CBSE Curriculum, Kankarbagh, Patna'],
-                    ['fa-phone', 'Call +91 9204759402 / +91 9204759408'],
-                ];
-            @endphp
-            <div class="flex min-w-0 flex-1 items-center gap-3">
-                <span class="hidden shrink-0 items-center gap-1.5 rounded bg-yellow-400 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#0045B5] sm:inline-flex">
-                    <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-red-600"></span> Alert
+            {{-- Contact (laptop and up) --}}
+            <div class="hidden lg:flex shrink-0 items-center gap-4 pl-6 pr-4 xl:pl-8">
+                <a href="tel:{{ str_replace(' ', '', $topPhone) }}"
+                    class="group inline-flex items-center gap-2 font-medium text-white/90 transition hover:text-yellow-300">
+                    <span class="flex h-5 w-5 items-center justify-center rounded-full bg-yellow-400/15 text-yellow-300 transition group-hover:bg-yellow-400 group-hover:text-brand">
+                        <i class="fas fa-phone text-[9px]"></i>
+                    </span>
+                    {{ $topPhone }}
+                </a>
+                <span class="h-3.5 w-px bg-white/20"></span>
+                <a href="mailto:{{ $topEmail }}"
+                    class="group inline-flex items-center gap-2 font-medium text-white/90 transition hover:text-yellow-300">
+                    <span class="flex h-5 w-5 items-center justify-center rounded-full bg-yellow-400/15 text-yellow-300 transition group-hover:bg-yellow-400 group-hover:text-brand">
+                        <i class="fas fa-envelope text-[9px]"></i>
+                    </span>
+                    <span class="hidden xl:inline">{{ $topEmail }}</span><span class="xl:hidden">Email Us</span>
+                </a>
+            </div>
+
+            {{-- Admissions Open badge + ticker --}}
+            <div class="flex min-w-0 flex-1 items-stretch">
+                <span class="hidden sm:flex shrink-0 items-center gap-2 bg-yellow-400 pl-4 pr-6 text-[11px] font-extrabold uppercase tracking-wider text-brand [clip-path:polygon(0_0,100%_0,calc(100%-10px)_100%,0_100%)]">
+                    <span class="relative flex h-2 w-2">
+                        <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-500 opacity-75"></span>
+                        <span class="relative inline-flex h-2 w-2 rounded-full bg-red-600"></span>
+                    </span>
+                    Admissions Open
                 </span>
                 <button type="button" onclick="openEnquiryForm()" aria-label="Admissions Open for Session 2027–28. Open the enquiry form"
-                    class="ticker relative min-w-0 flex-1 overflow-hidden text-left [mask-image:linear-gradient(to_right,transparent,#000_3%,#000_97%,transparent)]">
-                    <span class="ticker-track inline-flex whitespace-nowrap">
+                    class="ticker relative min-w-0 flex-1 overflow-hidden text-left [mask-image:linear-gradient(to_right,transparent,#000_4%,#000_96%,transparent)]">
+                    <span class="ticker-track inline-flex h-full items-center whitespace-nowrap">
                         @for ($copy = 0; $copy < 2; $copy++)
                             <span class="inline-flex items-center" @if ($copy) aria-hidden="true" @endif>
                                 @foreach ($alerts as [$fa, $text])
-                                    <span class="inline-flex items-center gap-2 px-6 {{ $loop->first ? 'font-semibold text-yellow-300' : '' }}">
+                                    <span class="inline-flex items-center gap-2 px-6 {{ $loop->first ? 'font-semibold text-yellow-300' : 'text-white/90' }}">
                                         <i class="fas {{ $fa }} text-[11px] text-yellow-300"></i>{{ $text }}
                                     </span>
-                                    <span class="text-white/40">✦</span>
+                                    <span class="text-yellow-300/40">&bull;</span>
                                 @endforeach
                             </span>
                         @endfor
@@ -112,129 +131,146 @@
                 @media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; } }
             </style>
 
-            <div class="flex shrink-0 items-center">
-            @if ($utility)
-                <div class="hidden md:flex items-center space-x-5">
-                    <a href="{{ url('/mandatory-disclosure') }}" class="hover:text-sky-300 transition">Mandatory Public Disclosure</a>
-                    <a href="{{ url('/careers') }}" class="hover:text-sky-300 transition">Career</a>
-
-                    {{-- Hidden for now (on request, 2026-12-10): Gallery, Alumni, Results and the Download dropdown.
-                         Gallery is still in the main menu. Remove this comment block to show them again.
-                    <a href="{{ url('/gallery-view') }}" class="hover:text-sky-300 transition">Gallery</a>
-                    <a href="{{ url('/alumni-registration') }}" class="hover:text-sky-300 transition">Alumni</a>
-                    <a href="{{ url('/view-result') }}" class="hover:text-sky-300 transition">Results</a>
-                    <div x-data="{ open: false }" class="relative">
-                        <button type="button" @click="open = !open" class="flex items-center gap-1 hover:text-sky-300 transition focus:outline-none">
-                            Download
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-                            </svg>
-                        </button>
-                        <div x-show="open" @click.away="open = false" x-transition x-cloak
-                            class="absolute right-0 mt-2 w-44 bg-[#0045B5] text-white shadow-xl ring-1 ring-white/10 z-50">
-                            <a href="{{ url('/bliss') }}" class="block px-4 py-2 text-sm hover:bg-white hover:text-[#0045B5]">BLISS</a>
-                            <a href="{{ url('/literati') }}" class="block px-4 py-2 text-sm hover:bg-white hover:text-[#0045B5]">Literati</a>
-                            <a href="{{ url('/campus-chronicles') }}" class="block px-4 py-2 text-sm hover:bg-white hover:text-[#0045B5]">Campus Chronicles</a>
-                            <a href="{{ url('/litera-times') }}" class="block px-4 py-2 text-sm hover:bg-white hover:text-[#0045B5]">Litera Times</a>
-                        </div>
-                    </div>
-                    --}}
-                </div>
-                @if (count($social))
-                    <span class="hidden md:block mx-4 h-4 w-px bg-white/30"></span>
-                @endif
-            @endif
-
-            {{-- Social icons (empty for now, see $social above) --}}
-            @if (count($social))
-                <div class="flex items-center gap-2">
-                    @foreach ($social as [$href, $icon, $color, $name])
-                        <a href="{{ $href }}" @if ($href !== '#') target="_blank" rel="noopener" @else onclick="return false;" @endif aria-label="{{ $name }}"
-                            class="flex h-6 w-6 items-center justify-center rounded-full bg-white/10 text-white text-[11px] hover:bg-white hover:text-[#0045B5] hover:scale-110 transition">
-                            <i class="{{ $icon }}"></i>
+            {{-- Utility links + social --}}
+            <div class="flex shrink-0 items-center gap-3.5 bg-black/20 pl-4 pr-4 sm:pr-6 xl:pr-8">
+                @if ($utility)
+                    <nav class="hidden md:flex items-center gap-4" aria-label="Quick links">
+                        <a href="{{ url('/mandatory-disclosure') }}" class="inline-flex items-center gap-1.5 font-medium text-white/90 transition hover:text-yellow-300">
+                            <i class="fas fa-file-shield text-[11px] text-yellow-300"></i> Mandatory Disclosure
                         </a>
-                    @endforeach
-                </div>
-            @endif
-            </div>{{-- /right side of top bar --}}
+                        <a href="{{ url('/careers') }}" class="inline-flex items-center gap-1.5 font-medium text-white/90 transition hover:text-yellow-300">
+                            <i class="fas fa-briefcase text-[11px] text-yellow-300"></i> Career
+                        </a>
+                    </nav>
+                    @if (count($social))
+                        <span class="hidden md:block h-3.5 w-px bg-white/20"></span>
+                    @endif
+                @endif
+
+                @if (count($social))
+                    <div class="flex items-center gap-1.5">
+                        @foreach ($social as [$href, $icon, $name])
+                            <a href="{{ $href }}" @if ($href !== '#') target="_blank" rel="noopener" @else onclick="return false;" @endif aria-label="{{ $name }}"
+                                class="flex h-6 w-6 items-center justify-center rounded-full bg-white/10 text-[10px] text-white ring-1 ring-white/15 transition duration-200 hover:-translate-y-0.5 hover:bg-yellow-400 hover:text-brand">
+                                <i class="{{ $icon }}"></i>
+                            </a>
+                        @endforeach
+                    </div>
+                @endif
+            </div>
         </div>
+        <span class="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-yellow-400/70 to-transparent"></span>
     </div>
     @endif
 
-    {{-- Single row: logo (left) | main navigation (middle) | social + login + hamburger (right) --}}
-    <div class="bg-white">
-        <div class="w-full flex items-stretch justify-between gap-4 px-4 sm:px-6 xl:px-8">
+    {{-- ================= 2. MAIN NAVIGATION BAR ================= --}}
+    <div class="mx-auto flex w-full max-w-[1600px] items-center justify-between gap-3 px-4 py-2 sm:px-6 xl:px-8">
 
-            {{-- Logo --}}
-            <a href="{{ url('/') }}" class="shrink-0 flex items-center py-2 ml-2 sm:ml-4 xl:ml-6">{{-- ml-*: logo moved a little right (2026-12-11) --}}
-                <img src="{{ asset('sudharsan-logo.png') }}" alt="Logo" class="h-16 sm:h-20 xl:h-[5.5rem] w-auto">
+        {{-- Logo --}}
+        <a href="{{ url('/') }}" class="group shrink-0 flex items-center gap-3 py-0.5">
+            <img src="{{ asset('sudharsan-logo-city.png') }}" alt="Sudarshan Central School, Patna City"
+                class="h-14 w-auto transition duration-300 group-hover:scale-[1.03] sm:h-16 xl:h-[4.75rem]">
+        </a>
+
+        {{-- Center Pill Navigation Dock (desktop xl+) --}}
+        <nav aria-label="Main navigation"
+            class="hidden xl:flex items-center gap-0.5 rounded-full bg-[#F5F8FD] p-1.5 ring-1 ring-brand/10 shadow-inner">
+
+            <a href="{{ url('/') }}"
+                class="whitespace-nowrap rounded-full px-3 2xl:px-4 py-2 text-[12.5px] 2xl:text-[13px] font-semibold transition duration-200 {{ request()->is('/') ? 'bg-brand text-white shadow-md shadow-brand/25' : 'text-slate-700 hover:bg-white hover:text-brand hover:shadow-sm' }}">
+                Home
             </a>
 
-            {{-- Main navigation (desktop, same line as the logo) --}}
-            <nav class="hidden xl:flex flex-1 items-stretch justify-center" aria-label="Main navigation">
-                <a href="{{ url('/') }}"
-                    class="flex items-center px-2.5 2xl:px-4 text-[13px] font-semibold uppercase tracking-wide transition-colors hover:text-red-600 border-b-4 {{ request()->is('/') ? 'text-[#0045B5] border-yellow-400' : 'text-slate-700 border-transparent' }}">
-                    Home
-                </a>
+            @foreach ($menu as $group)
+                @if (isset($group['href']))
+                    <a href="{{ $link($group['href']) }}"
+                        @if ($group['href'] === '#') onclick="return false;" title="Coming soon" @endif
+                        class="whitespace-nowrap rounded-full px-3 2xl:px-4 py-2 text-[12.5px] 2xl:text-[13px] font-semibold transition duration-200 {{ $isActive($group['href']) ? 'bg-brand text-white shadow-md shadow-brand/25' : 'text-slate-700 hover:bg-white hover:text-brand hover:shadow-sm' }}">
+                        {{ $group['label'] }}
+                    </a>
+                    @continue
+                @endif
 
-                @foreach ($menu as $group)
-                    @if (isset($group['href']))
-                        {{-- Plain link (no dropdown) --}}
-                        <a href="{{ $link($group['href']) }}" @if ($group['href'] === '#') onclick="return false;" title="Coming soon" @endif
-                            class="flex items-center px-2.5 2xl:px-4 text-[13px] font-semibold uppercase tracking-wide transition-colors hover:text-red-600 border-b-4 {{ $group['href'] !== '#' && $isActive($group['href']) ? 'text-[#0045B5] border-yellow-400' : 'text-slate-700 border-transparent' }}">
-                            {{ $group['label'] }}
-                        </a>
-                        @continue
-                    @endif
-                    <div x-data="{ open: false }" @mouseenter="open = true" @mouseleave="open = false" class="relative flex items-stretch">
-                        <button type="button" @click="open = !open"
-                            class="flex items-center gap-1 px-2.5 2xl:px-4 text-[13px] font-semibold uppercase tracking-wide text-slate-700 border-b-4 border-transparent hover:text-red-600 focus:outline-none transition-colors"
-                            :class="open ? 'text-red-600 border-yellow-400' : ''">
-                            {{ $group['label'] }}
-                            <i class="fas fa-chevron-down text-[10px] transition-transform duration-200" :class="open ? 'rotate-180' : ''"></i>
-                        </button>
+                @php
+                    $isGroupActive = $groupActive($group);
+                    $isTwoCol = !empty($group['cols']) && $group['cols'] === 2;
+                    $alignRight = ($group['align'] ?? 'left') === 'right';
+                @endphp
 
-                        <div x-show="open" x-cloak x-transition.opacity.duration.150ms
-                            class="absolute left-0 top-full z-50 min-w-[16rem] rounded-b-lg border-t-4 border-yellow-400 bg-white shadow-2xl ring-1 ring-black/5">
-                            <ul class="py-2">
-                                @foreach ($group['items'] as [$text, $href])
+                <div x-data="{ open: false }" @mouseenter="open = true" @mouseleave="open = false" class="relative">
+                    <button type="button" @click="open = !open"
+                        class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 2xl:px-4 py-2 text-[12.5px] 2xl:text-[13px] font-semibold transition duration-200 focus:outline-none {{ $isGroupActive ? 'bg-brand text-white shadow-md shadow-brand/25' : 'text-slate-700 hover:bg-white hover:text-brand hover:shadow-sm' }}"
+                        :class="open && !@js($isGroupActive) ? 'bg-white text-brand shadow-sm' : ''">
+                        <span>{{ $group['label'] }}</span>
+                        <i class="fas fa-chevron-down text-[9px] opacity-75 transition-transform duration-200"
+                            :class="open ? 'rotate-180' : ''"></i>
+                    </button>
+
+                    {{-- Popover Dropdown --}}
+                    <div x-show="open" x-cloak
+                        x-transition:enter="transition ease-out duration-150"
+                        x-transition:enter-start="opacity-0 translate-y-1.5 scale-95"
+                        x-transition:enter-end="opacity-100 translate-y-0 scale-100"
+                        x-transition:leave="transition ease-in duration-100"
+                        x-transition:leave-start="opacity-100 translate-y-0 scale-100"
+                        x-transition:leave-end="opacity-0 translate-y-1.5 scale-95"
+                        class="absolute {{ $alignRight ? 'right-0' : 'left-0' }} top-full z-50 pt-2.5">
+
+                        <div class="{{ $isTwoCol ? 'w-[28rem]' : 'w-64' }} overflow-hidden rounded-2xl bg-white p-2 shadow-2xl shadow-brand/15 ring-1 ring-brand/10">
+                            <div class="mb-1.5 flex items-center justify-between border-b border-slate-100 px-3 py-1.5">
+                                <span class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-yellow-600">{{ $group['label'] }}</span>
+                                <span class="h-1 w-6 rounded-full bg-yellow-400"></span>
+                            </div>
+
+                            <ul class="{{ $isTwoCol ? 'grid grid-cols-2 gap-1' : 'space-y-0.5' }}">
+                                @foreach ($group['items'] as $item)
+                                    @php
+                                        [$text, $href] = $item;
+                                        $itemIcon = $item[2] ?? 'fa-angle-right';
+                                        $activeItem = $isActive($href);
+                                    @endphp
                                     <li>
-                                        <a href="{{ $link($href) }}" @if ($href === '#') onclick="return false;" title="Coming soon" @endif
-                                            class="block px-5 py-2 text-sm text-slate-700 hover:bg-[#0045B5] hover:text-white transition-colors {{ $isActive($href) ? 'font-semibold text-[#0045B5]' : '' }}">
-                                            {{ $text }}
+                                        <a href="{{ $link($href) }}"
+                                            @if ($href === '#') onclick="return false;" title="Coming soon" @endif
+                                            class="group/item flex items-center gap-2.5 rounded-xl px-2.5 py-2 text-[13px] font-medium transition {{ $activeItem ? 'bg-brand text-white font-semibold shadow-sm' : 'text-slate-700 hover:bg-[#F5F8FD] hover:text-brand' }}">
+                                            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-[11px] transition {{ $activeItem ? 'bg-yellow-400 text-brand' : 'bg-[#F5F8FD] text-brand group-hover/item:bg-yellow-400 group-hover/item:text-brand' }}">
+                                                <i class="fas {{ $itemIcon }}"></i>
+                                            </span>
+                                            <span class="truncate">{{ $text }}</span>
                                         </a>
                                     </li>
                                 @endforeach
                             </ul>
                         </div>
                     </div>
-                @endforeach
+                </div>
+            @endforeach
 
-                <a href="{{ url('/contact') }}"
-                    class="flex items-center px-2.5 2xl:px-4 text-[13px] font-semibold uppercase tracking-wide transition-colors hover:text-red-600 border-b-4 {{ request()->is('contact') ? 'text-[#0045B5] border-yellow-400' : 'text-slate-700 border-transparent' }}">
-                    Contact Us
-                </a>
-            </nav>
+            <a href="{{ url('/contact') }}"
+                class="whitespace-nowrap rounded-full px-3 2xl:px-4 py-2 text-[12.5px] 2xl:text-[13px] font-semibold transition duration-200 {{ request()->is('contact') ? 'bg-brand text-white shadow-md shadow-brand/25' : 'text-slate-700 hover:bg-white hover:text-brand hover:shadow-sm' }}">
+                Contact Us
+            </a>
+        </nav>
 
-            {{-- Right side --}}
-            <div class="flex items-center gap-3 sm:gap-4 py-2">
+        {{-- Right Actions --}}
+        <div class="flex shrink-0 items-center gap-2.5 sm:gap-3">
 
-                {{-- Admission Enquiry (replaced the LOGIN button, 2026-12-10): opens the enquiry pop-up form
-                     (partials/enquiry.blade.php, saved to Admin > Enquiry Forms). Old button: <a href="{{ $loginUrl }}">LOGIN</a> --}}
-                <button type="button" onclick="openEnquiryForm()"
-                    class="relative inline-flex items-center gap-2 rounded-lg bg-[#0045B5] px-3.5 sm:px-5 py-2.5 text-xs sm:text-sm font-semibold uppercase tracking-wide text-white shadow-md hover:bg-yellow-400 hover:text-[#0045B5] transition-colors duration-300">
+            {{-- Admission Enquiry Pill CTA --}}
+            <button type="button" onclick="openEnquiryForm()"
+                class="group inline-flex items-center gap-2 rounded-full bg-yellow-400 py-2 pl-2.5 pr-4 sm:pr-5 text-xs sm:text-[13px] font-extrabold text-brand shadow-md shadow-yellow-400/25 ring-1 ring-yellow-500/20 transition duration-300 hover:-translate-y-0.5 hover:bg-brand hover:text-white hover:shadow-brand/25">
+                <span class="flex h-7 w-7 items-center justify-center rounded-full bg-brand text-[11px] text-yellow-400 transition group-hover:bg-yellow-400 group-hover:text-brand">
                     <i class="fas fa-file-pen"></i>
-                    <span class="hidden sm:inline">Admission Enquiry</span><span class="sm:hidden">Enquiry</span>
-                </button>
+                </span>
+                <span class="hidden sm:inline">Admission Enquiry</span><span class="sm:hidden">Enquiry</span>
+            </button>
 
-                {{-- Hamburger: opens the slide-out drawer (below the desktop breakpoint) --}}
-                <button type="button" onclick="toggleDrawer()" aria-label="Open menu"
-                    class="xl:hidden rounded-lg border border-[#0045B5]/20 bg-white p-2 text-[#0045B5] shadow-sm hover:bg-[#0045B5] hover:text-white transition-colors focus:outline-none">
-                    <svg class="w-7 h-7 sm:w-9 sm:h-9" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-                    </svg>
-                </button>
-            </div>
+            {{-- Mobile / Tablet Menu Button --}}
+            <button type="button" onclick="toggleDrawer()" aria-label="Open menu"
+                class="xl:hidden flex h-11 w-11 items-center justify-center rounded-full bg-[#F5F8FD] text-brand ring-1 ring-brand/15 transition hover:bg-brand hover:text-white focus:outline-none">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+                </svg>
+            </button>
         </div>
     </div>
 </header>

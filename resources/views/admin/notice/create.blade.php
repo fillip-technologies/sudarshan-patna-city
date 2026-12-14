@@ -12,7 +12,7 @@
             <div>
                 <label class="block mb-1 font-medium">Notice</label>
                 {{-- Plain text box (no editor toolbar, 2026-12-11) --}}
-                <textarea name="notice" id="notice" rows="6" class="w-full border rounded p-2 focus:outline-none focus:ring-2 focus:ring-[#0045B5]/30">{{ old('notice') }}</textarea>
+                <textarea name="notice" id="notice" rows="6" class="w-full border rounded p-2 focus:outline-none focus:ring-2 focus:ring-brand/30">{{ old('notice') }}</textarea>
                 <p class="mt-1 text-xs text-gray-500">Plain text. Press Enter for a new line.</p>
                 @error('notice') <p class="text-red-500 text-sm">{{ $message }}</p> @enderror
             </div>
@@ -20,7 +20,7 @@
             <div>
                 <label class="block mb-1 font-medium">Attach an image or PDF <span class="font-normal text-gray-500">(optional)</span></label>
                 <input type="file" name="attachment" accept="image/jpeg,image/png,image/webp,image/gif,application/pdf"
-                    class="block w-full rounded border p-2 text-sm file:mr-3 file:rounded file:border-0 file:bg-[#0045B5] file:px-3 file:py-1.5 file:text-white">
+                    class="block w-full rounded border p-2 text-sm file:mr-3 file:rounded file:border-0 file:bg-brand file:px-3 file:py-1.5 file:text-white">
                 <p class="mt-1 text-xs text-gray-500">JPG, PNG, WEBP, GIF or PDF, up to 10 MB. An image is shown on the notice page; a PDF opens in a viewer with a download button.</p>
                 @error('attachment') <p class="text-red-500 text-sm">{{ $message }}</p> @enderror
             </div>
@@ -30,10 +30,10 @@
             <div>
                 {{-- Every notice added here goes to the homepage "Notices" list and the Notices pages (type v). --}}
                 <input type="hidden" name="type" value="v">
-                <p class="text-sm text-gray-500"><i class="fas fa-circle-info mr-1 text-[#0045B5]"></i>This notice will be shown in the homepage <strong>Notices</strong> list and on the Notices page.</p>
+                <p class="text-sm text-gray-500"><i class="fas fa-circle-info mr-1 text-brand"></i>This notice will be shown in the homepage <strong>Notices</strong> list and on the Notices page.</p>
             </div>
 
-            <button class="px-4 py-2 bg-[#0045B5] text-white rounded hover:bg-[#0045B5]/90">Save</button>
+            <button class="px-4 py-2 bg-brand text-white rounded hover:bg-brand/90">Save</button>
             <a href="{{ route('admin.notice.index') }}" class="ml-2 px-4 py-2 bg-gray-300 rounded">Cancel</a>
         </form>
     </div>   

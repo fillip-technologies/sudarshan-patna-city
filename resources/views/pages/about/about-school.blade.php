@@ -1,9 +1,9 @@
 @extends('layouts.app')
 
 @php
-    $aboutTitle = 'About Us | Sudarshan Central School, Kankarbagh, Patna';
-    $aboutDesc = 'Sudarshan Central School, managed by Acharya Sudarshan Foundation since 1 November 2002, offers quality, value-based CBSE education so that financial barriers never become a child\'s barrier to success.';
-    $aboutImage = asset('facilities/campus-1.jpg');
+    $aboutTitle = 'About Us | Sudarshan Central School, Patna City';
+    $aboutDesc = 'Sudarshan Central School, Patna City, established on 1st January 2001, nurtures young minds with quality education, discipline, creativity and good values. Learn Today, Lead Tomorrow!';
+    $aboutImage = asset('sudharsan-city-image/school-assembly-group.jpg');
 @endphp
 
 @section('title', $aboutTitle)
@@ -30,6 +30,6 @@
 @endsection
 
 @section('content')
-    <x-layout.nav page="About" banner="/facilities/campus-1.jpg" />
+    <x-layout.nav page="About" banner="/sudharsan-city-image/school-assembly-group.jpg" />
     <x-about.about />
 @endsection

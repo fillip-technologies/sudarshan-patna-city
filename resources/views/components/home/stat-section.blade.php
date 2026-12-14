@@ -6,7 +6,7 @@
          <div class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-8 text-center">
              <!-- Stat 1 -->
              <div>
-                 <div class="text-5xl font-bold text-[#0045B5]">
+                 <div class="text-5xl font-bold text-brand">
                      <span class="stat-number" data-target="18">0</span><span>+</span>
                  </div>
                  <p class="mt-2 text-lg font-medium text-gray-700">Years of Excellence</p>
@@ -14,7 +14,7 @@
 
              <!-- Stat 2 -->
              <div>
-                 <div class="text-5xl font-bold text-[#0045B5]">
+                 <div class="text-5xl font-bold text-brand">
                      <span class="stat-number" data-target="3000">0</span><span>+</span>
                  </div>
                  <p class="mt-2 text-lg font-medium text-gray-700">Happy Students</p>
@@ -22,7 +22,7 @@
 
              <!-- Stat 3 -->
              <div>
-                 <div class="text-5xl font-bold text-[#0045B5]">
+                 <div class="text-5xl font-bold text-brand">
                      <span class="stat-number" data-target="150">0</span><span>+</span>
                  </div>
                  <p class="mt-2 text-lg font-medium text-gray-700">Dedicated Teachers</p>
@@ -30,7 +30,7 @@
 
              <!-- Stat 4 -->
              <div>
-                 <div class="text-5xl font-bold text-[#0045B5]">
+                 <div class="text-5xl font-bold text-brand">
                      <span class="stat-number" data-target="100">0</span><span>+</span>
                  </div>
                  <p class="mt-2 text-lg font-medium text-gray-700">Success Rate</p>

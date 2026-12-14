@@ -1,4 +1,4 @@
-<section class="bg-white text-[#0045B5]">
+<section class="bg-white text-brand">
   <div class="max-w-6xl mx-auto px-4 py-16">
     <!-- Section Heading -->
     <div class="text-center mb-12 relative">
@@ -30,7 +30,7 @@
         <div class="space-y-2">
           <div class="flex items-center gap-4">
             <i
-              class="fas fa-quote-right text-4xl text-[#0045B5] mt-2 block"
+              class="fas fa-quote-right text-4xl text-brand mt-2 block"
             ></i>
             <p class="text-xl font-semibold">Dear Parents,</p>
           </div>
@@ -106,7 +106,7 @@
         </div>
 
         <!-- Profile Info -->
-        <div class="border-l-4 border-[#0045B5] pl-3">
+        <div class="border-l-4 border-brand pl-3">
           <h3 class="text-2xl font-semibold">Desmond Jude D’Monte</h3>
           <div class="text-xs text-gray-500 uppercase tracking-widest">
           Principle

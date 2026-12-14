@@ -6,7 +6,7 @@
 @section('content')
 
     <x-layout.nav page="Star Achievers" banner="/image/JPG/About-us-school.png" />
-    <section class="bg-white text-[#0045B5]">
+    <section class="bg-white text-brand">
         <div class="max-w-6xl mx-auto px-4 py-12">
 
             <h2 class="text-center text-3xl font-serif font-light mb-5 relative">
@@ -21,7 +21,7 @@
            
             @foreach ($star as $event => $achievers)
                 <section class="mb-10">
-                    <h2 class="text-lg md:text-2xl text-[#0045B5] mb-6 font-semibold">
+                    <h2 class="text-lg md:text-2xl text-brand mb-6 font-semibold">
                         {{ $event }}
                     </h2>
             

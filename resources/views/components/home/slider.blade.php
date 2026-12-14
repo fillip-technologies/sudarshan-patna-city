@@ -2,39 +2,60 @@
 
 <x-layout.header :utility="true" />
 
- <style>
-     [x-cloak] {
-         display: none !important;
-     }
- </style>
+<style>
+    [x-cloak] {
+        display: none !important;
+    }
+</style>
 
-{{-- Alpine is already loaded once in layouts/app.blade.php; a second copy here made components start twice --}}
-
-
-
- <!-- Hero Section with Image Carousel -->
+<!-- Hero Section: Video-only when a hero video is configured (Admin > Slider or public/video/hero-video.mp4); otherwise photo slides -->
 @props(['sliders'])
-{{-- The slides are drawn by Alpine (after its script loads); this tells the browser to start loading the first one at once --}}
-@if ($sliders->count())
-    <link rel="preload" as="image" href="{{ asset($sliders->first()->slider_img) }}" fetchpriority="high">
+@php
+    $isVideoPath = fn (?string $p) => $p && preg_match('/\.(mp4|webm|ogg|mov|m4v)$/i', $p);
+
+    // 1) Prefer an uploaded video from Admin > Manage Slider; fallback to public/video/hero-video.mp4
+    $adminVideo = collect($sliders)->first(fn ($s) => $isVideoPath($s->slider_img) && is_file(public_path($s->slider_img)));
+    $heroVideo = $adminVideo
+        ? asset($adminVideo->slider_img)
+        : (is_file(public_path('video/hero-video.mp4')) ? asset('video/hero-video.mp4') : null);
+
+    // 2) Image slides (only used when there is no hero video)
+    $imageSliders = collect($sliders)->filter(fn ($s) => !$isVideoPath($s->slider_img) && is_file(public_path($s->slider_img)))->values();
+    $heroSlides = $imageSliders->count()
+        ? $imageSliders->map(fn ($s) => ['image' => asset($s->slider_img), 'heading' => $s->title, 'subheading' => $s->description])
+        : collect([
+            ['school-assembly-group.jpg',     'Sudarshan Central School, Patna City', 'Nurturing Young Minds, Building Bright Futures'],
+            ['dandiya-celebration-group.jpg', 'Learn Today, Lead Tomorrow!',          'Celebrating culture, joy and togetherness'],
+            ['award-winners-students.jpg',    'Education for Excellence',             'Values for Life!'],
+            ['cultural-dance-performance.jpg','Beyond Classroom Learning',            'Where every child discovers their talent'],
+            ['science-exhibition.jpg',        'Curiosity. Creativity. Confidence.',   'Preparing children for life'],
+        ])->map(fn ($s) => ['image' => asset('sudharsan-city-image/' . $s[0]), 'heading' => $s[1], 'subheading' => $s[2]]);
+@endphp
+
+@if (!$heroVideo && $heroSlides->count())
+    <link rel="preload" as="image" href="{{ $heroSlides->first()['image'] }}" fetchpriority="high">
 @endif
+
 <section
     x-data="{
         activeSlide: 0,
-        slides: {{ $sliders->map(fn($s) => [
-            'image' => asset($s->slider_img),
-            'heading' => $s->title,
-            'subheading' => $s->description
-        ])->toJson() }},
+        slides: {{ $heroVideo ? '[]' : $heroSlides->values()->toJson() }},
+        videoPaused: false,
+
+        toggleVideo() {
+            const v = this.$refs.heroVideo;
+            if (!v) return;
+            v.paused ? v.play() : v.pause();
+            this.videoPaused = v.paused;
+        },
 
         startCarousel() {
+            if (!this.slides.length) return;
             setInterval(() => {
                 this.activeSlide = (this.activeSlide + 1) % this.slides.length;
             }, 5000);
         },
 
-        // Laptop/desktop (lg+): the hero fills the first screen exactly (screen height minus the real header height),
-        // so the next section no longer peeks in at the bottom (2026-12-11). Phones/tablets keep the class height below.
         fitHeight() {
             const set = () => {
                 const header = document.querySelector('header');
@@ -47,89 +68,45 @@
         }
     }"
     x-init="startCarousel(); fitHeight()"
-    class="relative w-full h-[calc(100vh-11rem)] min-h-[440px] overflow-hidden">
+    class="relative w-full h-[calc(100vh-11rem)] min-h-[440px] overflow-hidden bg-brand-dark">
 
-     <!-- Carousel Images -->
-     <template x-for="(slide, index) in slides" :key="index">
-         <div x-show="activeSlide === index" x-transition:enter="transition-opacity duration-1000"
-             x-transition:enter-start="opacity-60" x-transition:enter-end="opacity-100"
-             class="absolute top-0 left-0 w-full h-full z-0">
-             <img :src="slide.image" :alt="slide.heading" :fetchpriority="index === 0 ? 'high' : 'low'" decoding="async" class="w-full h-full object-cover">
-         </div>
-     </template>
+    @if ($heroVideo)
+        {{-- Video-only hero: renders immediately at opacity-100 with no poster or fallback image flashing first --}}
+        <video x-ref="heroVideo"
+            x-init="if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { $el.pause(); $el.removeAttribute('autoplay'); videoPaused = true; }"
+            class="absolute inset-0 z-[5] h-full w-full object-cover"
+            autoplay muted loop playsinline preload="auto" aria-hidden="true">
+            <source src="{{ $heroVideo }}" type="video/mp4">
+        </video>
 
-     <!-- Dots / Controls -->
-     <div class="absolute bottom-16 left-1/2 transform -translate-x-1/2 z-10 md:flex space-x-3 hidden">
-         <template x-for="(slide, index) in slides" :key="index">
-             <button @click="activeSlide = index" :class="activeSlide === index ? 'bg-white' : 'bg-white/50'"
-                 class="w-3 h-3 rounded-full transition-all duration-300"></button>
-         </template>
-     </div>
+        {{-- Pause / play toggle --}}
+        <button type="button" @click="toggleVideo()"
+            :aria-label="videoPaused ? 'Play background video' : 'Pause background video'"
+            class="absolute bottom-4 right-4 z-30 flex h-10 w-10 items-center justify-center rounded-full bg-black/40 text-white ring-1 ring-white/40 backdrop-blur-sm transition hover:bg-yellow-400 hover:text-brand">
+            <i class="fas" :class="videoPaused ? 'fa-play' : 'fa-pause'"></i>
+        </button>
+    @else
+        {{-- Photo Carousel fallback (only when no hero video exists) --}}
+        <template x-for="(slide, index) in slides" :key="index">
+            <div x-show="activeSlide === index" x-transition:enter="transition-opacity duration-1000"
+                x-transition:enter-start="opacity-60" x-transition:enter-end="opacity-100"
+                class="absolute top-0 left-0 w-full h-full z-0">
+                <img :src="slide.image" :alt="slide.heading" :fetchpriority="index === 0 ? 'high' : 'low'" decoding="async" class="w-full h-full object-cover">
+            </div>
+        </template>
 
-     <!-- Dynamic Hero Text -->
-     {{-- <div
-         class="w-full absolute z-20 top-[65%] left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-center bg-black/20 px-4 py-2">
-         <h1 x-text="slides[activeSlide].heading"
-             class="text-4xl text-yellow-300 whitespace-nowrap uppercase leading-relaxed font-serif">
-         </h1>
-         <p x-text="slides[activeSlide].subheading" class="text-white text-xl sm:text-2xl font-light font-serif">
-         </p>
-     </div> --}}
+        <div class="absolute bottom-16 left-1/2 transform -translate-x-1/2 z-10 md:flex space-x-3 hidden">
+            <template x-for="(slide, index) in slides" :key="index">
+                <button @click="activeSlide = index" :class="activeSlide === index ? 'bg-white' : 'bg-white/50'"
+                    class="w-3 h-3 rounded-full transition-all duration-300"></button>
+            </template>
+        </div>
+    @endif
+</section>
 
-     <div
-         class="w-full absolute z-20 top-[60%] sm:top-[65%] left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-center bg-black/30 px-3 sm:px-4 py-2">
-         <h1 x-text="slides[activeSlide].heading"
-             class="text-lg sm:text-4xl text-yellow-300 uppercase leading-snug sm:leading-relaxed font-serif px-2">
-         </h1>
-         <p x-text="slides[activeSlide].subheading"
-             class="text-sm sm:text-xl text-white font-light font-serif mt-1 sm:mt-2 px-2">
-         </p>
-     </div>
-
-
-
- </section>
-
- <!-- Announcement Bar -->
- <!--<div class="absolute bottom-0 w-full bg-yellow-300 text-[#0045B5] font-medium py-2 overflow-hidden flex items-center">-->
- <!--    <div class="flex animate-marquee gap-12 font-serif">-->
- <!--        <span class="inline-block whitespace-nowrap before:content-['•'] before:mr-2 before:text-xl">Admission Open-->
- <!--            for-->
- <!--            2025-26 – Apply Now!</span>-->
- <!--        <span class="inline-block whitespace-nowrap before:content-['•'] before:mr-2 before:text-xl">Congratulations-->
- <!--            to-->
- <!--            all ICSE Toppers!</span>-->
- <!--        <span class="inline-block whitespace-nowrap before:content-['•'] before:mr-2 before:text-xl">100% Results-->
- <!--            in-->
- <!--            Class X Board Exams!</span>-->
- <!--        <span class="inline-block whitespace-nowrap before:content-['•'] before:mr-2 before:text-xl">Contact:-->
- <!--            +91-9876543210 for Admission Queries</span>-->
- <!--    </div>-->
- <!--</div>-->
-
- <!-- Announcement Bar -->
-
- <!-- <div
-     class="absolute bottom-0 w-full bg-yellow-300 text-[#0045B5] font-medium py-1 sm:py-2 overflow-hidden flex items-center">
-     <div class="flex animate-marquee gap-8 sm:gap-12 font-serif text-xs sm:text-base">
-
-         <span
-             class="inline-block whitespace-nowrap before:content-['•'] before:mr-1 sm:before:mr-2 before:text-lg sm:before:text-xl">Admission
-             Open for 2025-26 – Apply Now!</span>
-         <span
-             class="inline-block whitespace-nowrap before:content-['•'] before:mr-1 sm:before:mr-2 before:text-lg sm:before:text-xl">Congratulations
-             to all ICSE Toppers!</span>
-         <span
-             class="inline-block whitespace-nowrap before:content-['•'] before:mr-1 sm:before:mr-2 before:text-lg sm:before:text-xl">100%
-             Results in Class X Board Exams!</span>
-         <span
-             class="inline-block whitespace-nowrap before:content-['•'] before:mr-1 sm:before:mr-2 before:text-lg sm:before:text-xl">Contact:
-             +91-9876543210 for Admission Queries</span>
-     </div>
- </div> -->
 @props(['hnews'])
 @if($hnews->count())
-<div class="absolute bottom-0 w-full bg-yellow-300 text-[#0045B5] font-medium py-1 sm:py-2 overflow-hidden flex items-center">
+<div class="absolute bottom-0 w-full bg-yellow-300 text-brand font-medium py-1 sm:py-2 overflow-hidden flex items-center">
   <div class="flex animate-marquee gap-8 sm:gap-12 font-serif text-xs sm:text-base">
     @foreach($hnews as $notice)
       <span class="inline-block whitespace-nowrap flex items-center">
@@ -155,6 +132,5 @@
 }
 .animate-marquee {
   animation: marquee 60s linear infinite;
-  /* removed animation-delay so it starts immediately */
 }
 </style>

@@ -10,40 +10,57 @@
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
     <script src="{{ asset('js/app.js') }}" defer></script>
     <script src="https://cdn.tailwindcss.com"></script>
+    {{-- MASTER BRAND COLOUR (Patna City): change it here only.
+         Use in classes as text-brand, bg-brand, bg-brand/90, border-brand, hover:bg-brand-dark ...
+         In plain CSS use var(--brand) / var(--brand-dark). --}}
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: { DEFAULT: '#00327b', dark: '#002459', light: '#e8eef8' },
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        :root { --brand: #00327b; --brand-dark: #002459; --brand-light: #e8eef8; }
+    </style>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
     <link
         href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=JetBrains+Mono&display=swap"
         rel="stylesheet" />
-    <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
-    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}">
-    <link rel="icon" type="image/png" sizes="192x192" href="{{ asset('favicon-192x192.png') }}">
-    <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
+    <link rel="icon" href="{{ asset('favicon.ico') }}?v=2" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}?v=2">
+    <link rel="icon" type="image/png" sizes="192x192" href="{{ asset('favicon-192x192.png') }}?v=2">
+    <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}?v=2">
     <meta name="google-site-verification" content="h9RGlaCYZzHlDmJLPZGqzrECJUlpiHJqQoJ3fl2bWG0" />
 
 
-    <title>@yield('title', 'Sudarshan Central School')</title>
-    <meta name="description" content="@yield('meta_description', 'Default website description here.')">
+    <title>@yield('title', config('school.full_name'))</title>
+    <meta name="description" content="@yield('meta_description', 'Welcome to ' . config('school.full_name') . ' — ' . config('school.tagline') . '.')">
 
-    {{-- Search-engine details (schema.org). Now the school's own website, logo, phones and address. --}}
+    {{-- Search-engine details (schema.org). Read from config/school.php. --}}
     @php
         $schoolSchema = [
             '@context' => 'https://schema.org',
             '@type' => 'School',
-            'name' => 'Sudarshan Central School',
+            'name' => config('school.full_name'),
             'url' => url('/'),
-            'logo' => asset('sudharsan-logo.png'),
-            'image' => asset('facilities/campus-1.jpg'),
-            'email' => 'principalscskankarbagh@gmail.com',
-            'telephone' => ['+91 9204759402', '+91 9204759408'],
-            'foundingDate' => '2002-11-01',
+            'logo' => asset(config('school.logo')),
+            'image' => asset(config('school.og_image')),
+            'email' => config('school.email'),
+            'telephone' => config('school.phones'),
+            'foundingDate' => config('school.established_iso'),
             'address' => [
                 '@type' => 'PostalAddress',
-                'streetAddress' => 'Chandmari Road, Kankarbagh',
-                'addressLocality' => 'Patna',
-                'postalCode' => '800020',
-                'addressRegion' => 'Bihar',
+                'streetAddress' => config('school.street_address'),
+                'addressLocality' => config('school.city'),
+                'postalCode' => config('school.postal_code'),
+                'addressRegion' => config('school.state'),
                 'addressCountry' => 'IN',
             ],
         ];
@@ -58,12 +75,13 @@
 
 <body class="m-0 p-0 overflow-x-hidden font-['Poppins',sans-serif]">
 
+    {{-- The sticky header is printed inside the page content (<main>), and a sticky element only stays stuck
+         while its parent is on screen. The footer is inside <main> too, so the navbar stays at the top to the very end. --}}
     <main>
         @yield('content')
+
+        @include('partials.footer')
     </main>
-
-
-    @include('partials.footer')
 
     @include('partials.enquiry')
 
@@ -88,12 +106,13 @@
     @php
         $readyPages = array_merge(
             ['/', '/about-school', '/mission-vision', '/founder-message', '/manager-message', '/principal-message',
-             '/gallery-view', '/notices', '/contact', '/feedback', '/careers'],
-            array_map(fn ($f) => '/' . $f['slug'], include resource_path('data/facilities.php'))
+             '/gallery-view', '/notices', '/events', '/contact', '/feedback', '/careers',
+             '/admission-overview', '/admission-enquiry', '/online-registration'],
+            array_values(array_map(fn ($f) => '/' . $f['slug'], array_filter(include resource_path('data/facilities.php'), fn ($f) => empty($f['hidden']))))
         );
     @endphp
     <div id="comingSoonToast" role="status" aria-live="polite"
-        class="pointer-events-none fixed bottom-6 left-1/2 z-[10000] flex -translate-x-1/2 translate-y-4 items-center gap-3 rounded-xl bg-[#0045B5] px-5 py-3 text-sm font-medium text-white opacity-0 shadow-2xl ring-2 ring-yellow-400 transition duration-300">
+        class="pointer-events-none fixed bottom-6 left-1/2 z-[10000] flex -translate-x-1/2 translate-y-4 items-center gap-3 rounded-xl bg-brand px-5 py-3 text-sm font-medium text-white opacity-0 shadow-2xl ring-2 ring-yellow-400 transition duration-300">
         <i class="fas fa-hourglass-half text-yellow-400"></i>
         <span>This page is coming soon.</span>
     </div>
@@ -122,6 +141,7 @@
                 path = path.replace(/\/+$/, '') || '/';
                 if (/\.[a-z0-9]{2,5}$/i.test(path)) return false;              // files: PDF, images
                 if (path.startsWith('/notices/')) return false;                 // single notice pages
+                if (path.startsWith('/events/')) return false;                  // single event pages
                 if (path.startsWith('/admin') || path.startsWith('/list/')) return false;
                 return !ready.includes(path);
             }
@@ -154,7 +174,7 @@
 
     <div id="scrollToTop" class="fixed bottom-6 right-6 z-50 hidden">
         <button onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
-            class="bg-[#0045B5] hover:bg-yellow-400 hover:text-[#0045B5] text-white text-base md:text-lg sm:px-4 sm:py-2  px-3 py-1.5 rounded-full shadow-lg transition duration-300">
+            class="bg-brand hover:bg-yellow-400 hover:text-brand text-white text-base md:text-lg sm:px-4 sm:py-2  px-3 py-1.5 rounded-full shadow-lg transition duration-300">
             <i class="fas fa-arrow-up"></i>
         </button>
     </div>
@@ -172,7 +192,7 @@
 
             <!-- Clickable close mark (sits over the X drawn on the poster) -->
             <button id="closeAd" type="button" aria-label="Close"
-                class="absolute rounded-full outline-none transition hover:bg-black/10 focus-visible:ring-4 focus-visible:ring-[#0045B5]/60"
+                class="absolute rounded-full outline-none transition hover:bg-black/10 focus-visible:ring-4 focus-visible:ring-brand/60"
                 style="left: 92.6%; top: 2.2%; width: 5.4%; aspect-ratio: 1 / 1;"></button>
 
             <!-- Clickable "Enrol Now" (sits over the button drawn on the poster) -->

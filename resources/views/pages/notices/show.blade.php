@@ -38,15 +38,15 @@
             {{-- Full notice --}}
             <article class="min-w-0 overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200">
                 <div class="flex flex-wrap items-center gap-3 border-b border-slate-100 px-6 py-4 sm:px-8">
-                    <span class="inline-flex items-center gap-2 rounded-full bg-[#0045B5]/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#0045B5]">
+                    <span class="inline-flex items-center gap-2 rounded-full bg-brand/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-brand">
                         <i class="fas fa-bullhorn"></i> Notice
                     </span>
                     @if ($date)
                         <span class="inline-flex items-center gap-2 text-sm text-slate-500">
-                            <i class="far fa-calendar text-[#0045B5]"></i> {{ $date->format('d F Y') }}
+                            <i class="far fa-calendar text-brand"></i> {{ $date->format('d F Y') }}
                         </span>
                         @if ($date->gt(now()->subDays(7)))
-                            <span class="rounded bg-yellow-400 px-1.5 py-0.5 text-[10px] font-bold uppercase text-[#0045B5]">New</span>
+                            <span class="rounded bg-yellow-400 px-1.5 py-0.5 text-[10px] font-bold uppercase text-brand">New</span>
                         @endif
                     @endif
                 </div>
@@ -64,7 +64,7 @@
                             </a>
                         @else
                             <div class="overflow-hidden rounded-xl ring-1 ring-slate-200">
-                                <div class="flex items-center gap-3 bg-[#0045B5] px-4 py-3 text-white">
+                                <div class="flex items-center gap-3 bg-brand px-4 py-3 text-white">
                                     <i class="fas fa-file-pdf text-xl text-yellow-300"></i>
                                     <span class="min-w-0 flex-1 truncate text-sm font-medium">{{ basename($file) }}</span>
                                 </div>
@@ -78,21 +78,21 @@
                 <div class="flex flex-wrap items-center gap-3 border-t border-slate-100 px-6 py-5 sm:px-8">
                     @if ($file)
                         <a href="{{ $fileUrl }}" target="_blank" rel="noopener"
-                            class="inline-flex items-center gap-2 rounded-lg bg-[#0045B5] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-yellow-400 hover:text-[#0045B5]">
+                            class="inline-flex items-center gap-2 rounded-lg bg-brand px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-yellow-400 hover:text-brand">
                             <i class="fas {{ $fileType === 'pdf' ? 'fa-file-pdf' : 'fa-image' }}"></i> {{ $fileType === 'pdf' ? 'Open PDF' : 'View Image' }}
                         </a>
                         <a href="{{ $fileUrl }}" download
-                            class="inline-flex items-center gap-2 rounded-lg bg-yellow-400 px-5 py-2.5 text-sm font-semibold text-[#0045B5] transition hover:bg-yellow-300">
+                            class="inline-flex items-center gap-2 rounded-lg bg-yellow-400 px-5 py-2.5 text-sm font-semibold text-brand transition hover:bg-yellow-300">
                             <i class="fas fa-download"></i> Download
                         </a>
                     @elseif ($notice->link)
                         <a href="{{ $notice->link }}" target="_blank" rel="noopener"
-                            class="inline-flex items-center gap-2 rounded-lg bg-[#0045B5] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-yellow-400 hover:text-[#0045B5]">
+                            class="inline-flex items-center gap-2 rounded-lg bg-brand px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-yellow-400 hover:text-brand">
                             <i class="fas fa-link"></i> Open Link
                         </a>
                     @endif
                     <a href="{{ url('notices') }}"
-                        class="inline-flex items-center gap-2 rounded-lg border-2 border-[#0045B5] px-5 py-2 text-sm font-semibold text-[#0045B5] transition hover:bg-[#0045B5] hover:text-white">
+                        class="inline-flex items-center gap-2 rounded-lg border-2 border-brand px-5 py-2 text-sm font-semibold text-brand transition hover:bg-brand hover:text-white">
                         <i class="fas fa-arrow-left"></i> All Notices
                     </a>
                 </div>
@@ -101,14 +101,14 @@
             {{-- Other notices --}}
             <aside class="lg:sticky lg:top-6 lg:self-start">
                 <div class="overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-slate-200">
-                    <h2 class="bg-[#0045B5] px-5 py-3.5 text-sm font-semibold uppercase tracking-wider text-white">
+                    <h2 class="bg-brand px-5 py-3.5 text-sm font-semibold uppercase tracking-wider text-white">
                         <i class="fas fa-bell mr-2 text-yellow-300"></i>Other Notices
                     </h2>
                     @forelse ($others as $o)
                         @php $od = $o->created_at ? Carbon::parse($o->created_at) : null; @endphp
                         <a href="{{ url('notices/' . $o->id) }}" class="group flex gap-3 border-b border-slate-100 px-5 py-3.5 last:border-0 hover:bg-[#F5F8FD]">
-                            <span class="w-14 shrink-0 text-xs font-semibold uppercase text-[#0045B5]">{{ $od ? $od->format('d M') : '' }}</span>
-                            <span class="line-clamp-2 text-sm text-slate-700 group-hover:text-[#0045B5]">
+                            <span class="w-14 shrink-0 text-xs font-semibold uppercase text-brand">{{ $od ? $od->format('d M') : '' }}</span>
+                            <span class="line-clamp-2 text-sm text-slate-700 group-hover:text-brand">
                                 {{ Str::limit(trim(html_entity_decode(strip_tags(str_replace('<', ' <', $o->notice)))), 90) }}
                             </span>
                         </a>

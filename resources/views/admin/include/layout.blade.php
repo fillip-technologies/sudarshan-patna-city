@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Sudarshan Central School - Admin Panel')</title>
+    <title>@yield('title', 'Sudarshan Central School, Patna City - Admin Panel')</title>
     
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -17,7 +17,8 @@
             theme: {
                 extend: {
                     colors: {
-                        primary: '#0045B5',
+                        primary: '#00327b',
+                        brand: { DEFAULT: '#00327b', dark: '#002459', light: '#e8eef8' },
                         secondary: '#10b981',
                         dark: '#1f2937',
                         light: '#f3f4f6'
@@ -28,9 +29,10 @@
     </script>
 
     <style>
+        :root { --brand: #00327b; --brand-dark: #002459; --brand-light: #e8eef8; }
         .sidebar-link.active {
             background-color: #eaee0aff;
-            border-left: 4px solid #0045B5;
+            border-left: 4px solid var(--brand);
             color: #b45309;
         }
 
@@ -45,8 +47,8 @@
     </style>
 
     @stack('styles')
-    <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
-    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}">
+    <link rel="icon" href="{{ asset('favicon.ico') }}?v=2" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}?v=2">
 </head>
 <body class="bg-gray-100 font-sans">
 

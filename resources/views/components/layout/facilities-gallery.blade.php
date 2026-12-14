@@ -30,7 +30,7 @@
         <!-- Row 2: Thumbnails -->
         {{-- <div class="grid grid-cols-4 gap-4 md:grid-cols-6">
             <template x-for="(img, index) in images" :key="index">
-                <div @click="select(index)" class="overflow-hidden rounded cursor-pointer border-2" :class="currentIndex === index ? 'border-[#0045B5]' : 'border-transparent'">
+                <div @click="select(index)" class="overflow-hidden rounded cursor-pointer border-2" :class="currentIndex === index ? 'border-brand' : 'border-transparent'">
                     <img :src="img" class="w-full h-full object-cover rounded" />
                 </div>
             </template>
@@ -39,7 +39,7 @@
         <div class="md:flex flex-wrap justify-center gap-4 hidden">
             <template x-for="(img, index) in images" :key="index">
                 <div @click="select(index)" class="overflow-hidden rounded cursor-pointer border-2"
-                    :class="currentIndex === index ? 'border-[#0045B5]' : 'border-transparent'">
+                    :class="currentIndex === index ? 'border-brand' : 'border-transparent'">
                     <img :src="img" class="w-20 h-20 object-cover rounded" />
                 </div>
             </template>

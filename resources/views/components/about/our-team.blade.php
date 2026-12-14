@@ -1,4 +1,4 @@
-<section class="bg-white text-[#0045B5]">
+<section class="bg-white text-brand">
     <div class="max-w-6xl mx-auto px-4 py-12">
         <h2 class="text-center text-3xl font-serif font-light mb-10 relative">
             <span class="px-4 relative z-10 bg-white">Our Team</span>
@@ -8,7 +8,7 @@
         @foreach ($departments as $department => $teachers)
             <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
-                <div class="mb-12 mt-12 bg-[#0045B5] py-4 px-4">
+                <div class="mb-12 mt-12 bg-brand py-4 px-4">
                     <h2 class="text-2xl text-center font-semibold mb-1 text-white">
                         {{ $department }}
                     </h2>
@@ -25,7 +25,7 @@
                                 <img src="{{ $teacher->photo }}" 
                                     alt="{{ $teacher->name }} image"
                                     class="w-28 h-28 object-cover rounded-xl mx-auto transition-all duration-500 
-                                    border-2 border-transparent group-hover:border-[#0045B5]" />
+                                    border-2 border-transparent group-hover:border-brand" />
                             </div>
 
                             <h4 class="font-semibold text-center mb-1">

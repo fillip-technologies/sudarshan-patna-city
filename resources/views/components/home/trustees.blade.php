@@ -21,7 +21,7 @@
     $featured = ['name' => '', 'role' => 'Managing Trustee', 'photo' => 'home/truste-3.jpg', 'focus' => '50% 25%'];
 @endphp
 
-<section id="trustees" class="w-full border-b border-white/10 bg-[#0045B5] py-12 sm:py-14 md:py-16">
+<section id="trustees" class="w-full border-b border-white/10 bg-brand py-12 sm:py-14 md:py-16">
     <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-[2fr_3fr] lg:gap-12">
 
         {{-- LEFT: content --}}

@@ -1,4 +1,4 @@
-<section class="bg-white text-[#0045B5]">
+<section class="bg-white text-brand">
     <div class="max-w-6xl mx-auto px-4 py-12">
 
         <!-- Section Heading -->
@@ -7,7 +7,7 @@
             <div class="absolute left-0 right-0 top-1/2 h-[1px] bg-gray-300 z-0"></div>
         </h2>
 
-        <section class="bg-white text-[#0045B5] py-4">
+        <section class="bg-white text-brand py-4">
             <div class="max-w-6xl mx-auto px-4">
 
                 <div class="flex justify-end mb-3">

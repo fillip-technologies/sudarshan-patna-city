@@ -1,4 +1,4 @@
-<section class="bg-white text-[#0045B5]">
+<section class="bg-white text-brand">
     <div class="max-w-6xl mx-auto px-4 py-12">
 
         <!-- Section Heading -->
@@ -7,7 +7,7 @@
             <div class="absolute left-0 right-0 top-1/2 h-[1px] bg-gray-300 z-0"></div>
         </h2>
 
-        <section class="bg-white text-[#0045B5] py-4">
+        <section class="bg-white text-brand py-4">
             <div class="mx-auto px-4 text-center">
 
                 <!-- Intro Text -->
@@ -35,7 +35,7 @@
                                 Select Class <span class="text-red-600">*</span>
                             </label>
                             <select id="class" name="class" required
-                                class="w-full px-5 py-3 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#0045B5] text-sm">
+                                class="w-full px-5 py-3 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-brand text-sm">
                                 <option value="" disabled selected>-- Select Class --</option>
                                 <option value="2">Class 1</option>
                                 <option value="2">Class 2</option>
@@ -58,7 +58,7 @@
                                 Select Section <span class="text-red-600">*</span>
                             </label>
                             <select id="section" name="section" required
-                                class="w-full px-5 py-3 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#0045B5] text-sm">
+                                class="w-full px-5 py-3 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-brand text-sm">
                                 <option value="" disabled selected>-- Select Section --</option>
                                 <option value="A">Section A</option>
                                 <option value="B">Section B</option>
@@ -69,7 +69,7 @@
 
                         <div class="w-full sm:w-auto">
                             <button type="submit"
-                                class="w-full sm:w-auto bg-[#0045B5] hover:bg-[#0045B5] text-white px-6 py-3 transition-all duration-300 text-sm font-medium">
+                                class="w-full sm:w-auto bg-brand hover:bg-brand text-white px-6 py-3 transition-all duration-300 text-sm font-medium">
                                 View Result
                             </button>
                         </div>
@@ -80,7 +80,7 @@
         <div id="resultArea" class="mt-8">
           <h3 class="text-lg font-semibold mb-3">Your Result:</h3>
           <a href="{{ session('pdf') }}" target="_blank"
-            class="text-[#0045B5] underline font-medium hover:text-yellow-400">
+            class="text-brand underline font-medium hover:text-yellow-400">
             Download Result PDF
           </a>
         </div>

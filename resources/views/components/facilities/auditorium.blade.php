@@ -1,4 +1,4 @@
-<section class="bg-white text-[#0045B5] py-16">
+<section class="bg-white text-brand py-16">
     <div class="max-w-6xl mx-auto px-4">
 
         <!-- Section Heading -->
@@ -39,17 +39,17 @@
                         With a seating capacity of over 1000 students, the auditorium offers:
                     </p>
                     <li class="flex items-start gap-2">
-                        <i class="fas fa-circle-check text-[#0045B5] text-lg"></i>
+                        <i class="fas fa-circle-check text-brand text-lg"></i>
 
                         <p class="mt-0.5 text-justify">Impeccable acoustics and professional-grade lighting</p>
                     </li>
                     <li class="flex items-start gap-2">
-                        <i class="fas fa-circle-check text-[#0045B5] text-lg"></i>
+                        <i class="fas fa-circle-check text-brand text-lg"></i>
 
                         <p class="mt-0.5 text-justify">Cutting-edge multimedia and projection systems</p>
                     </li>
                     <li class="flex items-start gap-2">
-                        <i class="fas fa-circle-check text-[#0045B5] text-lg"></i>
+                        <i class="fas fa-circle-check text-brand text-lg"></i>
 
                         <p class="mt-0.5 text-justify">A spacious stage suitable for performances, presentations, and
                             ceremonies</p>

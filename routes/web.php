@@ -44,6 +44,11 @@ Route::get('rte', [HomeController::class, 'rtePage'])->name('rte');
 
 Route::get('admission-overview', [HomeController::class, 'admissionOverviewPage'])->name('admission-overview');
 
+// Admission: enquiry page (posts to enquery.store) + online registration (saved in admission_registrations, Admin > Online Registrations)
+Route::view('admission-enquiry', 'pages.admission.admission-enquiry')->name('admission-enquiry');
+Route::get('online-registration', [\App\Http\Controllers\AdmissionRegistrationController::class, 'create'])->name('online-registration');
+Route::post('online-registration', [\App\Http\Controllers\AdmissionRegistrationController::class, 'store'])->name('online-registration.store');
+
 Route::get('our-campus', [HomeController::class, 'ourCampusPage'])->name('our-campus');
 
 Route::get('transportation', [HomeController::class, 'transportationPage'])->name('transportation');
@@ -73,6 +78,10 @@ Route::view('smart-classes', 'pages.facilities.smart-classes')->name('smart-clas
 // Notices pages (view only, data read in the views from the existing HNews model)
 Route::view('notices', 'pages.notices.index')->name('notices');
 Route::view('notices/{id}', 'pages.notices.show')->whereNumber('id')->name('notices.show');
+
+// Recent Events pages (view only, data read in the views from the existing SchoolEvent model)
+Route::view('events', 'pages.events.index')->name('events');
+Route::view('events/{id}', 'pages.events.show')->whereNumber('id')->name('events.show');
 
 // Feedback form (public) - admin list is in routes/admin.php
 Route::get('feedback', [FeedbackController::class, 'create'])->name('feedback');

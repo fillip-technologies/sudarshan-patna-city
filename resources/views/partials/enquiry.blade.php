@@ -1,97 +1,121 @@
-<!-- Enquiry Modal -->
+<!-- Enquiry Modal (redesigned 2026-12-14): split card, grouped fields with floating labels -->
 @php
-    $inputClass = 'w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-10 pr-3 text-sm text-slate-800 placeholder-slate-400 outline-none transition focus:border-[#0045B5] focus:bg-white focus:ring-4 focus:ring-[#0045B5]/15';
-    $iconClass = 'pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-sm text-slate-400';
+    $field = 'peer w-full rounded-xl border border-slate-200 bg-white px-4 pb-2 pt-6 text-sm font-medium text-slate-800 placeholder-transparent outline-none transition focus:border-brand focus:ring-4 focus:ring-brand/15';
+    $label = 'pointer-events-none absolute left-4 top-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400 transition-all peer-placeholder-shown:top-4 peer-placeholder-shown:text-sm peer-placeholder-shown:font-medium peer-placeholder-shown:normal-case peer-placeholder-shown:tracking-normal peer-focus:top-2 peer-focus:text-[11px] peer-focus:font-semibold peer-focus:uppercase peer-focus:tracking-wider peer-focus:text-brand';
+    $ico = 'absolute right-4 top-4 text-sm text-slate-300 transition peer-focus:text-brand';
 @endphp
 
 <div id="enquiryModal"
-    class="{{ $errors->any() && old('form_source') !== 'inline' ? 'flex' : 'hidden' }} fixed inset-0 z-[9998] items-center justify-center overflow-y-auto bg-black/60 p-3 backdrop-blur-sm sm:p-6">
+    class="{{ $errors->any() && old('form_source') !== 'inline' ? 'flex' : 'hidden' }} fixed inset-0 z-[9998] items-center justify-center overflow-y-auto bg-brand-dark/70 p-3 backdrop-blur-md sm:p-6">
 
-    <div class="relative my-auto w-full max-w-4xl overflow-hidden rounded-3xl bg-white shadow-2xl shadow-black/40 md:grid md:grid-cols-5">
+    <div class="relative my-auto w-full max-w-5xl overflow-hidden rounded-[2rem] bg-white shadow-2xl shadow-black/50 lg:grid lg:grid-cols-[2fr_3fr]">
 
         <!-- Close Button -->
         <button id="closeModal" type="button" aria-label="Close"
-            class="absolute right-3 top-3 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-slate-500 shadow transition hover:bg-slate-100 hover:text-slate-800 md:bg-slate-100">
+            class="absolute right-4 top-4 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 text-slate-500 transition hover:rotate-90 hover:bg-yellow-400 hover:text-brand">
             <i class="fas fa-times"></i>
         </button>
 
-        <!-- Left / top panel: brand + title -->
-        <div class="relative overflow-hidden bg-[#0045B5] px-6 py-6 text-white md:col-span-2 md:flex md:flex-col md:items-center md:justify-center md:px-8 md:py-12 md:text-center">
-            <span class="pointer-events-none absolute -left-16 -top-16 h-52 w-52 rounded-full bg-white/10"></span>
-            <span class="pointer-events-none absolute -bottom-20 -right-12 h-60 w-60 rounded-full bg-white/10"></span>
+        <!-- Info panel -->
+        <div class="relative hidden overflow-hidden bg-gradient-to-br from-brand via-brand to-brand-dark p-10 text-white lg:flex lg:flex-col lg:justify-between">
+            <span class="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-yellow-400/15"></span>
+            <span class="pointer-events-none absolute -bottom-24 -left-16 h-72 w-72 rounded-full bg-white/5"></span>
 
-            <div class="relative flex items-center gap-4 pr-10 md:flex-col md:gap-0 md:pr-0">
-                <img src="{{ asset('sudharsan-logo.png') }}" alt="Logo"
-                    class="h-16 w-16 rounded-full bg-white p-0.5 shadow-lg ring-4 ring-white/30 md:mb-6 md:h-32 md:w-32">
-                <div>
-                    <h2 class="text-xl font-bold tracking-wide md:text-3xl">Enquiry Form</h2>
-                    <span class="mt-2 hidden h-1 w-12 rounded-full bg-white/70 md:mx-auto md:block"></span>
-                    <p class="mt-1 text-xs leading-relaxed text-white/90 md:mt-4 md:text-sm">
-                        Fill out the details below and our team will get back to you soon.
-                    </p>
-                </div>
+            <div class="relative">
+                <img src="{{ asset('sudharsan-logo-city.png') }}" alt="Logo" class="h-20 w-20 rounded-2xl bg-white p-1 shadow-lg">
+                <p class="mt-8 text-xs font-bold uppercase tracking-[0.25em] text-yellow-400">Admissions Open</p>
+                <h2 class="mt-2 text-3xl font-extrabold leading-tight">Begin your child's journey with us</h2>
+                <p class="mt-3 text-sm leading-relaxed text-blue-100">Share a few details and our admission team will call you back with everything you need to know.</p>
             </div>
+
+            <ul class="relative mt-8 space-y-4 text-sm">
+                <li class="flex items-center gap-3"><span class="flex h-9 w-9 items-center justify-center rounded-xl bg-white/10 text-yellow-400"><i class="fas fa-clock"></i></span>Quick response from our office</li>
+                <li class="flex items-center gap-3"><span class="flex h-9 w-9 items-center justify-center rounded-xl bg-white/10 text-yellow-400"><i class="fas fa-file-lines"></i></span>Guidance on documents &amp; age criteria</li>
+                <li class="flex items-center gap-3"><span class="flex h-9 w-9 items-center justify-center rounded-xl bg-white/10 text-yellow-400"><i class="fas fa-phone-alt"></i></span><a href="tel:{{ str_replace(' ', '', config('school.phone')) }}" class="hover:underline">{{ config('school.phone') }}</a></li>
+            </ul>
         </div>
 
         <!-- Form -->
-        <div class="max-h-[78vh] overflow-y-auto p-5 sm:p-8 md:col-span-3 md:max-h-[90vh]">
-            <form class="space-y-4" action="{{ route('enquery.store') }}" method="POST">
+        <div class="max-h-[85vh] overflow-y-auto p-6 sm:p-10">
+            <div class="flex items-center gap-3 lg:hidden">
+                <img src="{{ asset('sudharsan-logo-city.png') }}" alt="Logo" class="h-12 w-12 rounded-xl bg-brand/5 p-0.5">
+                <p class="text-xs font-bold uppercase tracking-[0.2em] text-yellow-600">Admissions Open</p>
+            </div>
+            <h3 class="mt-3 text-2xl font-extrabold text-brand lg:mt-0">Admission Enquiry</h3>
+            <p class="mt-1 text-sm text-slate-500">Fields marked * are required.</p>
+
+            <form class="mt-6 space-y-7" action="{{ route('enquery.store') }}" method="POST">
                 @csrf
-                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    <div class="relative">
-                        <i class="fas fa-user-graduate {{ $iconClass }}"></i>
-                        <input type="text" placeholder="Student Name*" name="student_name" value="{{ old('student_name') }}"
-                            class="{{ $inputClass }}" />
-                    </div>
 
-                    <div class="relative">
-                        <i class="fas fa-phone-alt {{ $iconClass }}"></i>
-                        <input type="tel" placeholder="Mobile Number*" name="mobile_number"
-                            value="{{ old('mobile_number') }}" class="{{ $inputClass }}" />
+                <!-- Student -->
+                <fieldset>
+                    <legend class="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand">
+                        <span class="flex h-6 w-6 items-center justify-center rounded-full bg-yellow-400 text-[11px]">1</span> Student details
+                    </legend>
+                    <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+                        <div class="relative">
+                            <input type="text" id="enq_student" placeholder="Student Name*" name="student_name" value="{{ old('student_name') }}" class="{{ $field }}" />
+                            <label for="enq_student" class="{{ $label }}">Student Name*</label>
+                            <i class="fas fa-user-graduate {{ $ico }}"></i>
+                        </div>
+                        <div class="relative">
+                            <select name="class" id="classSelect" class="{{ $field }} appearance-none">
+                                <option value="" disabled {{ old('class') ? '' : 'selected' }}>Select Class*</option>
+                                @foreach (['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'] as $cls)
+                                    <option value="{{ $cls }}" {{ old('class') == $cls ? 'selected' : '' }}>Class {{ $cls }}</option>
+                                @endforeach
+                            </select>
+                            <i class="fas fa-chevron-down {{ $ico }} pointer-events-none"></i>
+                        </div>
                     </div>
+                </fieldset>
 
-                    <div class="relative">
-                        <i class="fas fa-user {{ $iconClass }}"></i>
-                        <input type="text" placeholder="Father's Name*" name="father_name" value="{{ old('father_name') }}"
-                            class="{{ $inputClass }}" />
+                <!-- Parents -->
+                <fieldset>
+                    <legend class="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand">
+                        <span class="flex h-6 w-6 items-center justify-center rounded-full bg-yellow-400 text-[11px]">2</span> Parent details
+                    </legend>
+                    <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+                        <div class="relative">
+                            <input type="text" id="enq_father" placeholder="Father's Name*" name="father_name" value="{{ old('father_name') }}" class="{{ $field }}" />
+                            <label for="enq_father" class="{{ $label }}">Father's Name*</label>
+                            <i class="fas fa-user {{ $ico }}"></i>
+                        </div>
+                        <div class="relative">
+                            <input type="text" id="enq_mother" placeholder="Mother's Name*" name="mother_name" value="{{ old('mother_name') }}" class="{{ $field }}" />
+                            <label for="enq_mother" class="{{ $label }}">Mother's Name*</label>
+                            <i class="fas fa-user {{ $ico }}"></i>
+                        </div>
                     </div>
+                </fieldset>
 
-                    <div class="relative">
-                        <i class="fas fa-user {{ $iconClass }}"></i>
-                        <input type="text" placeholder="Mother's Name*" name="mother_name" value="{{ old('mother_name') }}"
-                            class="{{ $inputClass }}" />
+                <!-- Contact -->
+                <fieldset>
+                    <legend class="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand">
+                        <span class="flex h-6 w-6 items-center justify-center rounded-full bg-yellow-400 text-[11px]">3</span> Contact &amp; message
+                    </legend>
+                    <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+                        <div class="relative">
+                            <input type="tel" id="enq_mobile" placeholder="Mobile Number*" name="mobile_number" value="{{ old('mobile_number') }}" class="{{ $field }}" />
+                            <label for="enq_mobile" class="{{ $label }}">Mobile Number*</label>
+                            <i class="fas fa-phone-alt {{ $ico }}"></i>
+                        </div>
+                        <div class="relative">
+                            <input type="text" id="enq_loc" placeholder="Current Location*" name="current_location" value="{{ old('current_location') }}" class="{{ $field }}" />
+                            <label for="enq_loc" class="{{ $label }}">Current Location*</label>
+                            <i class="fas fa-map-marker-alt {{ $ico }}"></i>
+                        </div>
+                        <div class="relative sm:col-span-2">
+                            <textarea id="enq_msg" placeholder="Message*" rows="3" name="message" class="{{ $field }} resize-none">{{ old('message') }}</textarea>
+                            <label for="enq_msg" class="{{ $label }}">Message*</label>
+                        </div>
                     </div>
-
-                    <div class="relative">
-                        <i class="fas fa-book-open {{ $iconClass }}"></i>
-                        <select name="class" id="classSelect"
-                            class="{{ $inputClass }} appearance-none text-slate-800">
-                            <option value="" disabled {{ old('class') ? '' : 'selected' }}>Select Class*</option>
-                            @foreach (['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'] as $cls)
-                                <option value="{{ $cls }}" {{ old('class') == $cls ? 'selected' : '' }}>
-                                    {{ $cls }}</option>
-                            @endforeach
-                        </select>
-                        <i class="fas fa-chevron-down pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-xs text-slate-400"></i>
-                    </div>
-
-                    <div class="relative">
-                        <i class="fas fa-map-marker-alt {{ $iconClass }}"></i>
-                        <input type="text" placeholder="Current Location*" name="current_location"
-                            value="{{ old('current_location') }}" class="{{ $inputClass }}" />
-                    </div>
-                </div>
-
-                <div class="relative">
-                    <i class="fas fa-comment-dots absolute left-3.5 top-3.5 text-sm text-slate-400"></i>
-                    <textarea placeholder="Message*" rows="4" name="message"
-                        class="{{ $inputClass }} resize-none">{{ old('message') }}</textarea>
-                </div>
+                </fieldset>
 
                 <button type="submit"
-                    class="group flex w-full items-center justify-center gap-2 rounded-xl bg-[#0045B5] py-3 font-semibold text-white shadow-lg shadow-[#0045B5]/30 transition-all duration-300 hover:bg-[#0045B5]/90 hover:shadow-xl focus:outline-none focus:ring-4 focus:ring-[#0045B5]/30">
+                    class="group flex w-full items-center justify-center gap-3 rounded-2xl bg-yellow-400 py-4 text-base font-extrabold text-brand shadow-lg shadow-yellow-400/40 transition duration-300 hover:-translate-y-0.5 hover:bg-brand hover:text-white hover:shadow-xl hover:shadow-brand/30 focus:outline-none focus:ring-4 focus:ring-yellow-300">
                     Submit Enquiry
-                    <i class="fas fa-arrow-right text-sm transition-transform duration-300 group-hover:translate-x-1"></i>
+                    <i class="fas fa-paper-plane text-sm transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-0.5"></i>
                 </button>
             </form>
 
@@ -141,7 +165,7 @@
             icon: 'success',
             title: 'Success!',
             text: '{{ session('success') }}',
-            confirmButtonColor: '#0045B5',
+            confirmButtonColor: '#00327b',
         });
     </script>
 @endif

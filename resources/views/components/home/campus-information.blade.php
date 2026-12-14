@@ -7,7 +7,7 @@
     </div>
 
     <!-- Right Side - Content Section -->
-    <div class="flex-1 bg-[#0045B5] text-white flex items-center relative z-0">
+    <div class="flex-1 bg-brand text-white flex items-center relative z-0">
         <div class="px-6 md:px-28 py-16">
             <h1 class="text-4xl md:text-5xl font-light mb-8 leading-tight">
                 Our School <br />
@@ -21,7 +21,7 @@
                 <strong>Area of play ground:</strong> 4290 sq. mtrs approx.
             </p>
             <a href="/about-school"
-                class="border-2 border-white text-white px-6 py-3 text-sm font-semibold tracking-wider hover:bg-white hover:text-[#0045B5] transition-all duration-300">
+                class="border-2 border-white text-white px-6 py-3 text-sm font-semibold tracking-wider hover:bg-white hover:text-brand transition-all duration-300">
                 FIND OUT MORE
             </a>
         </div>
@@ -38,7 +38,7 @@
     </div>
 
     <!-- Right Side - Content Section -->
-    <div class="flex-1 bg-[#0045B5] text-white flex items-center relative z-0">
+    <div class="flex-1 bg-brand text-white flex items-center relative z-0">
         <div class="px-6 py-10">
             <h1 class="text-3xl sm:text-4xl font-light mb-6 leading-tight">
                 Our School <br />
@@ -52,7 +52,7 @@
                 <strong>Area of play ground:</strong> 4290 sq. mtrs approx.
             </p>
             <button
-                class="border-2 border-white text-white px-6 py-3 text-sm font-semibold tracking-wider hover:bg-white hover:text-[#0045B5] transition-all duration-300">
+                class="border-2 border-white text-white px-6 py-3 text-sm font-semibold tracking-wider hover:bg-white hover:text-brand transition-all duration-300">
                 FIND OUT MORE
             </button>
         </div>

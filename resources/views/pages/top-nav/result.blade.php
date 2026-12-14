@@ -6,7 +6,7 @@
 @section('content')
 
 <x-layout.nav page="Results" banner="/image/JPG/About-us-school.png" />
-<section class="bg-white text-[#0045B5]">
+<section class="bg-white text-brand">
     <div class="max-w-6xl mx-auto px-4 py-12">
 
         <!-- Section Heading -->
@@ -15,7 +15,7 @@
             <div class="absolute left-0 right-0 top-1/2 h-[1px] bg-gray-300 z-0"></div>
         </h2>
 
-        <section class="bg-white text-[#0045B5] py-4">
+        <section class="bg-white text-brand py-4">
             <div class="mx-auto px-4 text-center">
 
                 <!-- Intro Text -->
@@ -51,7 +51,7 @@
                                     <td class="px-6 py-3 border-b">{{ $result->exam_type }}</td>
 
                                     <td class="px-6 py-3 border-b">
-                                        <a href="{{asset($result->result_file) }}" target="_blank" class="text-[#0045B5] hover:underline">
+                                        <a href="{{asset($result->result_file) }}" target="_blank" class="text-brand hover:underline">
                                             Download PDF
                                         </a>
                                     </td>

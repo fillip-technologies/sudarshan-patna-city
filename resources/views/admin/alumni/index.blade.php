@@ -5,7 +5,7 @@
 <div class="container mx-auto p-4">
     <div class="flex justify-between items-center mb-4">
         <h2 class="text-2xl font-bold">Alumni List</h2>
-        <a href="{{ route('admin.alumni.create') }}" class="bg-[#0045B5] text-white px-4 py-2 rounded hover:bg-[#0045B5]/90">Add Alumni</a>
+        <a href="{{ route('admin.alumni.create') }}" class="bg-brand text-white px-4 py-2 rounded hover:bg-brand/90">Add Alumni</a>
     </div>
 
 

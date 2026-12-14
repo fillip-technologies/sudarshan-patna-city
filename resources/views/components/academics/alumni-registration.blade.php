@@ -1,4 +1,4 @@
-<section class="bg-white text-[#0045B5]">
+<section class="bg-white text-brand">
     <div class="max-w-6xl mx-auto px-4 py-12">
 
         <!-- Section Heading -->
@@ -25,7 +25,7 @@
 
                     <!-- Alumni Information Section -->
                     <div class="space-y-6">
-                        <h3 class="text-xl font-semibold text-[#0045B5] border-b-2 border-yellow-400 inline-block mb-1">
+                        <h3 class="text-xl font-semibold text-brand border-b-2 border-yellow-400 inline-block mb-1">
                             Alumni Information</h3>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 
@@ -34,7 +34,7 @@
                                 <label class="block text-gray-800 font-medium mb-1">Full Name <span
                                         class="text-red-600">*</span></label>
                                 <input type="text"
-                                    class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-[#0045B5]" />
+                                    class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-brand" />
                             </div>
 
                             <!-- Email -->
@@ -42,14 +42,14 @@
                                 <label class="block text-gray-800 font-medium mb-1">Email <span
                                         class="text-red-600">*</span></label>
                                 <input type="email"
-                                    class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-[#0045B5]" />
+                                    class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-brand" />
                             </div>
 
                             <!-- Gender -->
                             <div>
                                 <label class="block text-gray-800 font-medium mb-1">Gender</label>
                                 <select
-                                    class="w-full border border-gray-300 rounded px-4 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-[#0045B5]">
+                                    class="w-full border border-gray-300 rounded px-4 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-brand">
                                     <option value="">Select Gender</option>
                                     <option>Male</option>
                                     <option>Female</option>
@@ -61,7 +61,7 @@
                             <div>
                                 <label class="block text-gray-800 font-medium mb-1">Admission Number</label>
                                 <input type="text"
-                                    class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-[#0045B5]" />
+                                    class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-brand" />
                             </div>
 
                             <!-- Class -->
@@ -69,7 +69,7 @@
                                 <label class="block text-gray-800 font-medium mb-1">Last Class Studied <span
                                         class="text-red-600">*</span></label>
                                 <select
-                                    class="w-full border border-gray-300 rounded px-4 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-[#0045B5]">
+                                    class="w-full border border-gray-300 rounded px-4 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-brand">
                                     <option value="">Select Class</option>
                                     <option>I</option>
                                     <option>II</option>
@@ -91,7 +91,7 @@
                                 <label class="block text-gray-800 font-medium mb-1">Batch <span
                                         class="text-red-600">*</span></label>
                                 <select
-                                    class="w-full border border-gray-300 rounded px-4 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-[#0045B5]">
+                                    class="w-full border border-gray-300 rounded px-4 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-brand">
                                     <option value="">Select Section</option>
                                     <option>2024-2025</option>
                                     <option>2023-2024</option>
@@ -111,7 +111,7 @@
 
                     <!-- Student Personal Information Section -->
                     <div class="space-y-6">
-                        <h3 class="text-xl font-semibold text-[#0045B5] border-b-2 border-yellow-400 inline-block mb-1">
+                        <h3 class="text-xl font-semibold text-brand border-b-2 border-yellow-400 inline-block mb-1">
                             Student Personal Information</h3>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 
@@ -120,7 +120,7 @@
                                 <label class="block text-gray-800 font-medium mb-1">Father’s Name <span
                                         class="text-red-600">*</span></label>
                                 <input type="text"
-                                    class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-[#0045B5]" />
+                                    class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-brand" />
                             </div>
 
                             <!-- Mother's Name -->
@@ -128,7 +128,7 @@
                                 <label class="block text-gray-800 font-medium mb-1">Mother’s Name <span
                                         class="text-red-600">*</span></label>
                                 <input type="text"
-                                    class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-[#0045B5]" />
+                                    class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-brand" />
                             </div>
 
                             <!-- Contact Number -->
@@ -136,14 +136,14 @@
                                 <label class="block text-gray-800 font-medium mb-1">Contact Number <span
                                         class="text-red-600">*</span></label>
                                 <input type="tel"
-                                    class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-[#0045B5]" />
+                                    class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-brand" />
                             </div>
 
                             <!-- LinkedIn Profile -->
                             <div>
                                 <label class="block text-gray-800 font-medium mb-1">LinkedIn Profile</label>
                                 <input type="url" placeholder="https://linkedin.com/in/username"
-                                    class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-[#0045B5]" />
+                                    class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-brand" />
                             </div>
 
                             <!-- Current Address -->
@@ -151,7 +151,7 @@
                                 <label class="block text-gray-800 font-medium mb-1">Current Address <span
                                         class="text-red-600">*</span></label>
                                 <input rows="3"
-                                    class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-[#0045B5]"></input>
+                                    class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-brand"></input>
                             </div>
 
                             <!-- Date of Birth -->
@@ -159,14 +159,14 @@
                                 <label class="block text-gray-800 font-medium mb-1">Date of Birth <span
                                         class="text-red-600">*</span></label>
                                 <input type="date"
-                                    class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-[#0045B5]" />
+                                    class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-brand" />
                             </div>
 
                             <!-- Current Status -->
                             <div>
                                 <label class="block text-gray-800 font-medium mb-1">Current Status</label>
                                 <select
-                                    class="w-full border border-gray-300 rounded px-4 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-[#0045B5]">
+                                    class="w-full border border-gray-300 rounded px-4 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-brand">
                                     <option value="">Select Status</option>
                                     <option>Employed</option>
                                     <option>Student</option>
@@ -178,21 +178,21 @@
                             <div>
                                 <label class="block text-gray-800 font-medium mb-1">College</label>
                                 <input type="text"
-                                    class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-[#0045B5]" />
+                                    class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-brand" />
                             </div>
 
                             <!-- Degree Pursued -->
                             <div>
                                 <label class="block text-gray-800 font-medium mb-1">Degree Pursued</label>
                                 <input type="text"
-                                    class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-[#0045B5]" />
+                                    class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-brand" />
                             </div>
 
                             <!-- Year of Passing -->
                             <div>
                                 <label class="block text-gray-800 font-medium mb-1">Year of Passing</label>
                                 <input type="number" placeholder="2025"
-                                    class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-[#0045B5]" />
+                                    class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-brand" />
                             </div>
 
                         </div>
@@ -201,7 +201,7 @@
                     <!-- Submit Button -->
                     <div class="flex justify-center">
                         <button type="submit"
-                            class="px-6 py-3 bg-[#0045B5] text-white font-semibold hover:bg-yellow-300 hover:text-[#0045B5] transition">
+                            class="px-6 py-3 bg-brand text-white font-semibold hover:bg-yellow-300 hover:text-brand transition">
                             Submit Registration
                         </button>
                     </div>

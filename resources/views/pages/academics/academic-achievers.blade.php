@@ -5,7 +5,7 @@
 @section('content')
 
     <x-layout.nav page="Academic Achievers" banner="/image/JPG/About-us-school.png" />
-    <section class="bg-white text-[#0045B5]">
+    <section class="bg-white text-brand">
         <div class="max-w-6xl mx-auto px-4 py-12">
 
             <h2 class="text-center text-3xl font-serif font-light mb-5 relative">
@@ -20,7 +20,7 @@
 
 
             <section>
-                <h2 class="text-lg md:text-2xl text-[#0045B5] mb-6 font-semibold ">
+                <h2 class="text-lg md:text-2xl text-brand mb-6 font-semibold ">
                     OUR YOUNG MINDS
                 </h2>
                 <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-6">

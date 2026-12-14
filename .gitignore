@@ -24,3 +24,9 @@ Homestead.yaml
 Thumbs.db
 
 literavalley.zip
+
+# Large archive (over GitHub 100 MB limit)
+literavalley.zip
+
+# Online Registration photo uploads (student data, created on the server)
+/public/uploads/registrations

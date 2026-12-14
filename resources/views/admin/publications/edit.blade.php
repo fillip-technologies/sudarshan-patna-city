@@ -43,7 +43,7 @@
             @if ($publication->pdf_path)
                 <p class="text-sm mt-1">
                     Current File: 
-                    <a href="{{ asset('storage/' . $publication->pdf_path) }}" target="_blank" class="text-[#0045B5] hover:underline">
+                    <a href="{{ asset('storage/' . $publication->pdf_path) }}" target="_blank" class="text-brand hover:underline">
                         View PDF
                     </a>
                 </p>
@@ -66,7 +66,7 @@
             @error('cover_image') <p class="text-red-600 text-sm">{{ $message }}</p> @enderror
         </div>
 
-        <button type="submit" class="px-4 py-2 bg-[#0045B5] text-white rounded-lg hover:bg-[#0045B5]/90">
+        <button type="submit" class="px-4 py-2 bg-brand text-white rounded-lg hover:bg-brand/90">
             Update
         </button>
     </form>

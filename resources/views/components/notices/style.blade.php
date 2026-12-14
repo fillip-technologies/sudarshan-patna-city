@@ -12,17 +12,17 @@
     .notice-content ul, .notice-content ol { margin: 0 0 1rem 1.4rem; }
     .notice-content ul { list-style: disc; } .notice-content ol { list-style: decimal; }
     .notice-content li { margin-bottom: .35rem; }
-    .notice-content a { color: #0045B5; text-decoration: underline; }
+    .notice-content a { color: var(--brand); text-decoration: underline; }
     .notice-content strong { color: #0f172a; }
     .notice-content blockquote { border-left: 4px solid #facc15; padding: .5rem 1rem; margin: 0 0 1rem; background: #F5F8FD; }
     .notice-content table { width: 100%; border-collapse: collapse; margin: 0 0 1rem; font-size: .95rem; }
     .notice-content th, .notice-content td { border: 1px solid #e2e8f0; padding: .5rem .75rem; text-align: left; }
-    .notice-content th { background: #0045B5; color: #fff; }
+    .notice-content th { background: var(--brand); color: #fff; }
     .notice-content img { max-width: 100%; height: auto; border-radius: .5rem; }
 </style>
 
 {{-- Banner --}}
-<section class="relative w-full overflow-hidden bg-[#0045B5] py-10 md:py-14">
+<section class="relative w-full overflow-hidden bg-brand py-10 md:py-14">
     <div class="pointer-events-none absolute inset-0 opacity-[0.08]"
         style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 20px 20px;"></div>
     <i class="fas fa-bullhorn pointer-events-none absolute -right-6 top-1/2 -translate-y-1/2 text-[9rem] text-white/5 md:right-10"></i>

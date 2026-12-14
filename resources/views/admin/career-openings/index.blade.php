@@ -6,13 +6,13 @@
 <div class="max-w-7xl mx-auto p-6">
     <div class="flex flex-wrap justify-between items-center gap-3 mb-2">
         <h2 class="text-2xl font-bold">Career Openings</h2>
-        <a href="{{ route('admin.career-openings.create') }}" class="px-4 py-2 bg-[#0045B5] text-white rounded-md hover:bg-[#0045B5]/90">
+        <a href="{{ route('admin.career-openings.create') }}" class="px-4 py-2 bg-brand text-white rounded-md hover:bg-brand/90">
             + Add Opening
         </a>
     </div>
     <p class="mb-6 text-sm text-gray-500">
-        Each opening shows as a job card on the <a href="{{ url('/careers') }}" target="_blank" class="text-[#0045B5] underline">Careers page</a>,
-        with "Apply by Email" and "Apply Online" buttons. Online applications appear in <a href="{{ url('career/list') }}" class="text-[#0045B5] underline">Careers</a>.
+        Each opening shows as a job card on the <a href="{{ url('/careers') }}" target="_blank" class="text-brand underline">Careers page</a>,
+        with "Apply by Email" and "Apply Online" buttons. Online applications appear in <a href="{{ url('career/list') }}" class="text-brand underline">Careers</a>.
     </p>
 
     @if (session('success'))
@@ -36,9 +36,9 @@
                         <td class="px-4 py-3">{{ $o->sort_order }}</td>
                         <td class="px-4 py-3">
                             <div class="flex items-center gap-3">
-                                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#0045B5] text-yellow-400"><i class="fas {{ $o->icon }}"></i></span>
+                                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand text-yellow-400"><i class="fas {{ $o->icon }}"></i></span>
                                 <div>
-                                    <p class="font-semibold text-[#0045B5]">{{ $o->title }}</p>
+                                    <p class="font-semibold text-brand">{{ $o->title }}</p>
                                     <p class="text-gray-500">{{ $o->subtitle }}</p>
                                 </div>
                             </div>

@@ -1,4 +1,4 @@
-<section class="bg-white text-[#0045B5] py-16">
+<section class="bg-white text-brand py-16">
     <div class="max-w-6xl mx-auto px-4">
 
         <!-- Section Heading -->
@@ -37,67 +37,67 @@
                         Our Active Clubs & Societies Include:
                     </p>
                     <li class="flex items-start gap-2">
-                        <i class="fas fa-circle-check text-[#0045B5] text-lg"></i>
+                        <i class="fas fa-circle-check text-brand text-lg"></i>
                         <p class="mt-0.5 text-justify"><strong class="uppercase">Dramatics Club:</strong> Bringing
                             stories to
                             life through acting, theatre, and stagecraft.</p>
                     </li>
                     <li class="flex items-start gap-2">
-                        <i class="fas fa-circle-check text-[#0045B5] text-lg"></i>
+                        <i class="fas fa-circle-check text-brand text-lg"></i>
                         <p class="mt-0.5 text-justify"><strong class="uppercase">Electoral Club:</strong> Promoting
                             democratic values
                             through student elections, debates, and civic engagement.</p>
                     </li>
                     <li class="flex items-start gap-2">
-                        <i class="fas fa-circle-check text-[#0045B5] text-lg"></i>
+                        <i class="fas fa-circle-check text-brand text-lg"></i>
                         <p class="mt-0.5 text-justify"><strong class="uppercase">Innovation Club:</strong> A space for
                             young inventors and problem-solvers to explore creative ideas and projects.</p>
                     </li>
                     <li class="flex items-start gap-2">
-                        <i class="fas fa-circle-check text-[#0045B5] text-lg"></i>
+                        <i class="fas fa-circle-check text-brand text-lg"></i>
                         <p class="mt-0.5 text-justify"><strong class="uppercase">Public Speaking Club (English &
                                 Hindi):</strong> Building confidence and communication skills through speeches, debates,
                             and presentations.</p>
                     </li>
                     <li class="flex items-start gap-2">
-                        <i class="fas fa-circle-check text-[#0045B5] text-lg"></i>
+                        <i class="fas fa-circle-check text-brand text-lg"></i>
                         <p class="mt-0.5 text-justify"><strong class="uppercase">Maths Club:</strong> Encouraging
                             analytical thinking and fun with numbers through puzzles, quizzes, and activities.</p>
                     </li>
                     <li class="flex items-start gap-2">
-                        <i class="fas fa-circle-check text-[#0045B5] text-lg"></i>
+                        <i class="fas fa-circle-check text-brand text-lg"></i>
                         <p class="mt-0.5 text-justify"><strong class="uppercase">Environment Club:</strong> Inspiring
                             eco-conscious action through campaigns, green initiatives, and awareness drives.</p>
                     </li>
                     <li class="flex items-start gap-2">
-                        <i class="fas fa-circle-check text-[#0045B5] text-lg"></i>
+                        <i class="fas fa-circle-check text-brand text-lg"></i>
                         <p class="mt-0.5 text-justify"><strong class="uppercase">Cyber Club:</strong> Exploring the
                             digital world with coding, cybersecurity basics, and tech-based projects.</p>
                     </li>
                     <li class="flex items-start gap-2">
-                        <i class="fas fa-circle-check text-[#0045B5] text-lg"></i>
+                        <i class="fas fa-circle-check text-brand text-lg"></i>
                         <p class="mt-0.5 text-justify"><strong class="uppercase">Dance Club:</strong> Expressing rhythm,
                             culture, and creativity through various dance forms.</p>
                     </li>
                     <li class="flex items-start gap-2">
-                        <i class="fas fa-circle-check text-[#0045B5] text-lg"></i>
+                        <i class="fas fa-circle-check text-brand text-lg"></i>
                         <p class="mt-0.5 text-justify"><strong class="uppercase">Art & Craft Club:</strong> Fostering
                             imagination and fine motor skills through hands-on creative projects.</p>
                     </li>
                     <li class="flex items-start gap-2">
-                        <i class="fas fa-circle-check text-[#0045B5] text-lg"></i>
+                        <i class="fas fa-circle-check text-brand text-lg"></i>
                         <p class="mt-0.5 text-justify"><strong class="uppercase">Music Club (Instrumental & Vocal –
                                 English & Hindi):</strong> Enhancing musical talent through regular practice,
                             performances, and collaborative compositions.</p>
                     </li>
                     <li class="flex items-start gap-2">
-                        <i class="fas fa-circle-check text-[#0045B5] text-lg"></i>
+                        <i class="fas fa-circle-check text-brand text-lg"></i>
                         <p class="mt-0.5 text-justify"><strong class="uppercase">IAYP (International Award for Young
                                 People):</strong> Developing leadership, service, and adventure skills as part of a
                             global youth development program.</p>
                     </li>
                     <li class="flex items-start gap-2">
-                        <i class="fas fa-circle-check text-[#0045B5] text-lg"></i>
+                        <i class="fas fa-circle-check text-brand text-lg"></i>
                         <p class="mt-0.5 text-justify"><strong class="uppercase">Yoga Club:</strong> Promoting physical
                             and mental well-being through mindfulness, breathing techniques, and yoga asanas.</p>
                     </li>

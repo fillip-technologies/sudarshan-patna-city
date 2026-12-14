@@ -28,7 +28,7 @@
             </div>
 
             <!-- Right Column - Text -->
-            <div class="w-full lg:w-2/5 bg-[#0045B5] text-white p-6 sm:p-8 lg:p-12 flex flex-col justify-center">
+            <div class="w-full lg:w-2/5 bg-brand text-white p-6 sm:p-8 lg:p-12 flex flex-col justify-center">
                 <div class="space-y-4 sm:space-y-6">
                     <!-- Dynamic Heading -->
                     <div>

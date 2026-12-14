@@ -26,7 +26,7 @@
                     <td class="border px-4 py-2">{{ $enquiry->phone }}</td>
                     <td class="border px-4 py-2">{{ $enquiry->cover }}</td>
                     <td class="border px-4 py-2">
-                       <a href="{{ asset($enquiry->resume) }}" class="text-[#0045B5]">View-Resume</a>
+                       <a href="{{ asset($enquiry->resume) }}" class="text-brand">View-Resume</a>
                     </td>
 
                 </tr>

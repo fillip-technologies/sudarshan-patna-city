@@ -11,6 +11,7 @@ use App\Http\Controllers\Admin\PublicationController;
 use App\Http\Controllers\Admin\AchieverController;
 use App\Http\Controllers\FeedbackController;
 use App\Http\Controllers\Admin\CareerOpeningController;
+use App\Http\Controllers\AdmissionRegistrationController;
 
 
 Route::get('/', function () {
@@ -18,7 +19,6 @@ Route::get('/', function () {
     })->name('login');
     
 Route::post('/login', [LoginController::class, 'login'])->name('login.submit');
-Route::get('/store', [LoginController::class, 'store'])->name('login.store');
 Route::get('/logout', [LoginController::class, 'logout'])->name('logout');
 
 Route::middleware(['admin.auth'])->group(function () {
@@ -46,6 +46,7 @@ Route::middleware(['admin.auth'])->group(function () {
     Route::post('/user/password', [LoginController::class, 'update'])->name('password.update');
     Route::get('feedback', [FeedbackController::class, 'index'])->name('feedback.index');
     Route::delete('feedback/{id}', [FeedbackController::class, 'destroy'])->name('feedback.destroy');
+    Route::resource('registrations', AdmissionRegistrationController::class)->only(['index', 'show', 'update', 'destroy']); // Online Registration form entries
     Route::resource('career-openings', CareerOpeningController::class)->except(['show']); // job cards on /careers
     Route::resource('slider', SliderController::class);
     Route::resource('notice', NoticeController::class);

@@ -1,7 +1,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sudarshan Central School - Admin Panel</title>
+    <title>Sudarshan Central School, Patna City - Admin Panel</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script>
@@ -9,7 +9,8 @@
             theme: {
                 extend: {
                     colors: {
-                        primary: '#0045B5', // Yellow from screenshot
+                        primary: '#00327b',
+                        brand: { DEFAULT: '#00327b', dark: '#002459', light: '#e8eef8' },
                         secondary: '#10b981', // Green from featured tags
                         dark: '#1f2937', // Dark gray for text
                         light: '#f3f4f6' // Light background
@@ -34,8 +35,8 @@
             box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
         }
     </style>
-    <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
-    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}">
+    <link rel="icon" href="{{ asset('favicon.ico') }}?v=2" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}?v=2">
 </head>
 
 <body class="bg-gray-50 font-sans">

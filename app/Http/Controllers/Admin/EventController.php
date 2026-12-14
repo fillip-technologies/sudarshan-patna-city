@@ -10,7 +10,7 @@ class EventController extends Controller
 {
     public function index()
     {
-        $sliders = SchoolEvent::all();
+        $sliders = SchoolEvent::orderByDesc('published_on')->orderByDesc('id')->get();
         return view('admin.event.index', compact('sliders'));
     }
     
@@ -87,16 +87,16 @@ class EventController extends Controller
 
 
 
-    public function destroy(SchoolEvent $slider)
+    public function destroy(SchoolEvent $event)
     {
-        $path = parse_url($slider->slider_img, PHP_URL_PATH);
-        $filePath = public_path($path);
+        $path = ltrim((string) parse_url((string) $event->slider_img, PHP_URL_PATH), '/');
+        $filePath = $path !== '' ? public_path($path) : '';
 
-        if (file_exists($filePath)) {
+        if ($path !== '' && str_starts_with($path, 'image/Home Page/') && is_file($filePath)) {
             unlink($filePath);
         }
 
-        $slider->delete();
+        $event->delete();
 
         return redirect()->route('admin.event.index')->with('success', 'Event deleted.');
     }

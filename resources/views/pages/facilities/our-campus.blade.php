@@ -5,7 +5,7 @@
     $facility = collect(include resource_path('data/facilities.php'))->firstWhere('slug', 'our-campus');
 @endphp
 
-@section('title', $facility['title'] . ' | Sudarshan Central School, Kankarbagh, Patna')
+@section('title', $facility['title'] . ' | ' . config('school.full_name'))
 @section('meta_description', $facility['summary'])
 
 @section('content')

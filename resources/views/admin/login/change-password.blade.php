@@ -32,7 +32,7 @@
                     Current Password
                 </label>
                 <input id="current_password" type="password" name="current_password" required autofocus
-                       class="w-half border-gray-300 rounded-lg shadow-sm focus:ring-[#0045B5] focus:border-[#0045B5]" />
+                       class="w-half border-gray-300 rounded-lg shadow-sm focus:ring-brand focus:border-brand" />
             </div>
 
             <div>
@@ -41,7 +41,7 @@
                 </label>
                 <input id="password" type="password" name="password" required 
                        onkeyup="checkStrength(this.value)"
-                       class="w-full border-gray-300 rounded-lg shadow-sm focus:ring-[#0045B5] focus:border-[#0045B5]" />
+                       class="w-full border-gray-300 rounded-lg shadow-sm focus:ring-brand focus:border-brand" />
                 <div id="strengthMessage" class="mt-1 text-sm font-semibold"></div>
             </div>
 
@@ -50,12 +50,12 @@
                     Confirm New Password
                 </label>
                 <input id="password_confirmation" type="password" name="password_confirmation" required
-                       class="w-full border-gray-300 rounded-lg shadow-sm focus:ring-[#0045B5] focus:border-[#0045B5]" />
+                       class="w-full border-gray-300 rounded-lg shadow-sm focus:ring-brand focus:border-brand" />
             </div>
 
             <div>
                 <button type="submit" 
-                        class="px-4 py-2 bg-[#0045B5] text-white rounded-lg shadow hover:bg-[#0045B5]/90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#0045B5]">
+                        class="px-4 py-2 bg-brand text-white rounded-lg shadow hover:bg-brand/90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand">
                     Change Password
                 </button>
             </div>

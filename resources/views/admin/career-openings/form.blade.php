@@ -36,7 +36,7 @@
             <div>
                 <label class="block mb-1 font-medium">Icon</label>
                 <div class="flex items-center gap-3">
-                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0045B5] text-yellow-400"><i id="iconPreview" class="fas {{ old('icon', $opening->icon ?: 'fa-chalkboard-user') }}"></i></span>
+                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand text-yellow-400"><i id="iconPreview" class="fas {{ old('icon', $opening->icon ?: 'fa-chalkboard-user') }}"></i></span>
                     <select name="icon" class="w-full border rounded p-2" onchange="document.getElementById('iconPreview').className = 'fas ' + this.value">
                         @foreach (\App\Models\CareerOpening::ICONS as $cls => $label)
                             <option value="{{ $cls }}" @selected(old('icon', $opening->icon ?: 'fa-chalkboard-user') === $cls)>{{ $label }}</option>
@@ -56,7 +56,7 @@
         </label>
 
         <div>
-            <button class="px-4 py-2 bg-[#0045B5] text-white rounded hover:bg-[#0045B5]/90">Save</button>
+            <button class="px-4 py-2 bg-brand text-white rounded hover:bg-brand/90">Save</button>
             <a href="{{ route('admin.career-openings.index') }}" class="ml-2 px-4 py-2 bg-gray-300 rounded">Cancel</a>
         </div>
     </form>

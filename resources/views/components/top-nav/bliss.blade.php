@@ -1,4 +1,4 @@
-<section class="bg-white text-[#0045B5]">
+<section class="bg-white text-brand">
     <div class="max-w-6xl mx-auto px-4 py-12">
 
 
@@ -8,21 +8,21 @@
         </h2>
 
 
-        <section class="text-[#0045B5] font-sans leading-relaxed px-4">
+        <section class="text-brand font-sans leading-relaxed px-4">
 
 
             <div class="flex justify-center space-x-4 mb-8">
                 <button
-                    class="tab-btn px-5 py-2 font-semibold text-[#0045B5] border border-[#0045B5] hover:bg-[#0045B5] hover:text-white transition active"
+                    class="tab-btn px-5 py-2 font-semibold text-brand border border-brand hover:bg-brand hover:text-white transition active"
                     data-year="all">All Bliss</button>
                 <button
-                    class="tab-btn px-5 py-2 font-semibold text-[#0045B5] border border-[#0045B5] hover:bg-[#0045B5] hover:text-white transition active"
+                    class="tab-btn px-5 py-2 font-semibold text-brand border border-brand hover:bg-brand hover:text-white transition active"
                     data-year="2024">2024</button>
                 <button
-                    class="tab-btn px-5 py-2 font-semibold text-[#0045B5] border border-[#0045B5] hover:bg-[#0045B5] hover:text-white transition"
+                    class="tab-btn px-5 py-2 font-semibold text-brand border border-brand hover:bg-brand hover:text-white transition"
                     data-year="2023">2023</button>
                 <button
-                    class="tab-btn px-5 py-2 font-semibold text-[#0045B5] border border-[#0045B5] hover:bg-[#0045B5] hover:text-white transition"
+                    class="tab-btn px-5 py-2 font-semibold text-brand border border-brand hover:bg-brand hover:text-white transition"
                     data-year="2022">2022</button>
             </div>
 
@@ -72,10 +72,10 @@
 
                 tabs.forEach(tab => {
                     tab.addEventListener("click", () => {
-                        tabs.forEach(t => t.classList.remove("bg-[#0045B5]", "text-white", "active"));
-                        tabs.forEach(t => t.classList.add("text-[#0045B5]"));
+                        tabs.forEach(t => t.classList.remove("bg-brand", "text-white", "active"));
+                        tabs.forEach(t => t.classList.add("text-brand"));
 
-                        tab.classList.add("bg-[#0045B5]", "text-white");
+                        tab.classList.add("bg-brand", "text-white");
 
                         const year = tab.getAttribute("data-year");
 

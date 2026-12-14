@@ -7,16 +7,16 @@
 
     <div class="flex justify-between items-center mb-4">
         <h1 class="text-2xl font-bold">Achievers</h1>
-        <a href="{{ route('admin.achievers.create', ['type' => $type]) }}" class="bg-[#0045B5] text-white px-4 py-2 rounded">
+        <a href="{{ route('admin.achievers.create', ['type' => $type]) }}" class="bg-brand text-white px-4 py-2 rounded">
             + Add New
         </a>
     </div>
 
     {{-- Type filter --}}
     <div class="mb-4 space-x-2">
-        <a href="{{ route('admin.achievers.index') }}" class="px-3 py-1 {{ !$type ? 'bg-[#0045B5] text-white' : 'bg-gray-200' }} rounded">All</a>
-        <a href="{{ route('admin.achievers.index', ['type' => 'academic']) }}" class="px-3 py-1 {{ $type == 'academic' ? 'bg-[#0045B5] text-white' : 'bg-gray-200' }} rounded">Academic</a>
-        <a href="{{ route('admin.achievers.index', ['type' => 'star']) }}" class="px-3 py-1 {{ $type == 'star' ? 'bg-[#0045B5] text-white' : 'bg-gray-200' }} rounded">Star</a>
+        <a href="{{ route('admin.achievers.index') }}" class="px-3 py-1 {{ !$type ? 'bg-brand text-white' : 'bg-gray-200' }} rounded">All</a>
+        <a href="{{ route('admin.achievers.index', ['type' => 'academic']) }}" class="px-3 py-1 {{ $type == 'academic' ? 'bg-brand text-white' : 'bg-gray-200' }} rounded">Academic</a>
+        <a href="{{ route('admin.achievers.index', ['type' => 'star']) }}" class="px-3 py-1 {{ $type == 'star' ? 'bg-brand text-white' : 'bg-gray-200' }} rounded">Star</a>
     </div>
 
     <table class="w-full bg-white shadow rounded">
@@ -50,7 +50,7 @@
                     @endif
                 </td>
                 <td class="px-4 py-2">
-                    <a href="{{ route('admin.achievers.edit', $achiever) }}" class="text-[#0045B5]">Edit</a> |
+                    <a href="{{ route('admin.achievers.edit', $achiever) }}" class="text-brand">Edit</a> |
                     <form action="{{ route('admin.achievers.destroy', $achiever) }}" method="POST" class="inline">
                         @csrf @method('DELETE')
                         <button type="submit" onclick="return confirm('Delete this achiever?')" class="text-red-600">Delete</button>

@@ -1,75 +1,87 @@
 {{--
-    Homepage "Our Facilities" section.
-    Each card = the facility's first photo with only its name on it (from resources/data/facilities.php:
-    title, icon, "home" photo and optional "home_pos"). Each card links to the facility page.
-    A card whose photo file is missing shows a blue icon placeholder until the photo is added.
-    Full width, smooth endless scrolling: the cards are printed twice and the strip slides left without
-    stopping; when the first set has passed, the second set is in exactly the same place, so the loop
-    never jumps back. It stops while the mouse is on a card. Speed: change --facilities-speed below (seconds for one full round).
-    Font comes from the master layout.
+    Homepage "Our Facilities" section (Sudarshan Central School, Patna City).
+    Redesigned 2026-12-14 (v3): tall portrait photo cards. Each card shows photo + glass title bar;
+    on hover (always visible on touch screens) the card reveals its summary and an Explore link.
+    Reads resources/data/facilities.php. Font comes from the master layout.
 --}}
 @php
-    $facilities = include resource_path('data/facilities.php');
+    $facilities = array_values(array_filter(
+        include resource_path('data/facilities.php'),
+        fn ($f) => empty($f['hidden'])
+    ));
     $photo = fn ($p) => $p && file_exists(public_path($p)) ? asset($p) : null;
 @endphp
 
-<style>
-    @keyframes facilities-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-    .facilities-marquee { --facilities-speed: 60s; animation: facilities-marquee var(--facilities-speed) linear infinite; }
-    /* stop while the mouse is on the strip (or a card has keyboard focus), so a card can be clicked */
-    .facilities-marquee:hover, .facilities-marquee:focus-within { animation-play-state: paused; }
-</style>
+<section id="facilities" class="relative w-full overflow-hidden bg-white py-16 md:py-24">
+    <div class="pointer-events-none absolute inset-x-0 top-0 h-72 bg-gradient-to-b from-[#F5F8FD] to-transparent"></div>
 
-<section id="facilities" class="w-full overflow-hidden bg-[#F5F8FD] py-12 sm:py-14 md:py-16">
+    <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
-    {{-- Heading --}}
-    <div class="px-4 sm:px-6 lg:px-10">
-        <p class="text-sm font-semibold uppercase tracking-[0.25em] text-[#0045B5]">Facilities</p>
-        <h2 class="mt-3 border-l-4 border-[#0045B5] pl-4 text-3xl font-bold leading-tight text-slate-900 md:text-4xl">
-            Our Facilities
-        </h2>
-    </div>
+        {{-- Section Header --}}
+        <div class="mx-auto max-w-2xl text-center">
+            <p class="inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-yellow-600">
+                <span class="h-0.5 w-8 bg-yellow-400"></span>
+                Facilities &amp; Infrastructure
+                <span class="h-0.5 w-8 bg-yellow-400"></span>
+            </p>
+            <h2 class="mt-3 text-3xl font-extrabold leading-tight text-brand md:text-4xl">Spaces Built for Joyful Learning</h2>
+            <p class="mt-4 text-sm leading-relaxed text-slate-600 md:text-base">
+                We strive to provide a comfortable, supportive and engaging learning environment across academics,
+                sports, arts and practical exploration.
+            </p>
+        </div>
 
-    {{-- Endless strip (soft fade at both edges) --}}
-    <div class="mt-8 [mask-image:linear-gradient(to_right,transparent,black_4%,black_96%,transparent)]">
-        <div class="facilities-marquee flex w-max py-3">
-            @foreach ([false, true] as $copy)
-                @foreach ($facilities as $f)
-                    @php $img = $photo($f['home']); @endphp
-                    <div class="shrink-0 pr-5" @if ($copy) aria-hidden="true" @endif>
-                        <a href="{{ url($f['slug']) }}" @if ($copy) tabindex="-1" @endif
-                            class="group relative block aspect-[3/4] w-[240px] overflow-hidden rounded-2xl bg-[#0045B5] shadow-lg shadow-[#0045B5]/15 transition duration-300 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-[#0045B5]/30 sm:w-[270px] lg:w-[290px]">
+        {{-- Portrait cards (4 columns x 2 rows = 8 visible facilities) --}}
+        <div class="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            @foreach ($facilities as $i => $f)
+                @php $img = $photo($f['home']); @endphp
+                <a href="{{ url($f['slug']) }}"
+                    class="group relative block aspect-[3/4] overflow-hidden rounded-[1.75rem] bg-brand shadow-lg shadow-brand/10 ring-1 ring-brand/10 transition duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-brand/30">
 
-                            {{-- photo (or blue icon placeholder until the photo is added) --}}
-                            @if ($img)
-                                <img src="{{ $img }}" alt="{{ $copy ? '' : $f['title'] . ' at Sudarshan Central School' }}" loading="lazy"
-                                    @if (!empty($f['home_pos'])) style="object-position: {{ $f['home_pos'] }}" @endif
-                                    class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110">
-                            @else
-                                <div class="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-[#0045B5] to-[#002a70]">
-                                    <i class="fas {{ $f['icon'] }} text-7xl text-white/20"></i>
+                    @if ($img)
+                        <img src="{{ $img }}" alt="{{ $f['title'] }} at Sudarshan Central School, Patna City" loading="lazy"
+                            @if (!empty($f['home_pos'])) style="object-position: {{ $f['home_pos'] }}" @endif
+                            class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110">
+                    @else
+                        <div class="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-brand to-brand-dark">
+                            <i class="fas {{ $f['icon'] }} text-7xl text-white/20"></i>
+                        </div>
+                    @endif
+
+                    <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/30 to-transparent transition-opacity duration-500 group-hover:from-brand-dark/95 group-hover:via-brand-dark/70"></div>
+
+                    {{-- Number --}}
+                    <span class="absolute left-5 top-4 text-4xl font-black leading-none text-white/30 transition duration-500 group-hover:text-yellow-400">
+                        {{ sprintf('%02d', $i + 1) }}
+                    </span>
+
+                    {{-- Arrow --}}
+                    <span class="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-brand shadow-md transition duration-500 group-hover:rotate-[-45deg] group-hover:bg-yellow-400">
+                        <i class="fas fa-arrow-right text-xs"></i>
+                    </span>
+
+                    {{-- Bottom content --}}
+                    <div class="absolute inset-x-0 bottom-0 p-5">
+                        <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-yellow-400 text-base text-brand shadow-md">
+                            <i class="fas {{ $f['icon'] }}"></i>
+                        </span>
+                        <h3 class="mt-3 text-lg font-bold leading-snug text-white">{{ $f['title'] }}</h3>
+                        <span class="mt-2 block h-0.5 w-10 bg-yellow-400 transition-all duration-500 group-hover:w-full"></span>
+
+                        @if (!empty($f['summary']))
+                            {{-- hidden on desktop until hover, always shown on touch screens --}}
+                            <div class="grid transition-all duration-500 [grid-template-rows:1fr] lg:[grid-template-rows:0fr] lg:group-hover:[grid-template-rows:1fr]">
+                                <div class="overflow-hidden">
+                                    <p class="pt-3 text-sm leading-relaxed text-blue-100">{{ $f['summary'] }}</p>
+                                    <span class="mt-3 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-yellow-300">
+                                        Explore <i class="fas fa-arrow-right text-[10px]"></i>
+                                    </span>
                                 </div>
-                            @endif
-
-                            {{-- dark fade for the name; turns blue on hover --}}
-                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent transition-opacity duration-500 group-hover:opacity-0"></div>
-                            <div class="absolute inset-0 bg-gradient-to-t from-[#0045B5]/95 via-[#0045B5]/30 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"></div>
-
-                            {{-- name --}}
-                            <div class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5">
-                                <div>
-                                    <span class="mb-3 block h-1 w-10 rounded-full bg-yellow-400 transition-all duration-500 group-hover:w-16"></span>
-                                    <h3 class="text-xl font-bold leading-snug text-white drop-shadow">{{ $f['title'] }}</h3>
-                                </div>
-                                <span class="flex h-10 w-10 shrink-0 translate-y-2 items-center justify-center rounded-full bg-yellow-400 text-[#0045B5] opacity-0 transition duration-500 group-hover:translate-y-0 group-hover:opacity-100">
-                                    <i class="fas fa-arrow-right text-sm"></i>
-                                </span>
                             </div>
-                        </a>
+                        @endif
                     </div>
-                @endforeach
+                </a>
             @endforeach
         </div>
     </div>
-
 </section>

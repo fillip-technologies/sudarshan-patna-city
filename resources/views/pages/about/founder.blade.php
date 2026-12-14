@@ -2,10 +2,10 @@
 
 @php $leader = (include resource_path('data/leaders.php'))['founder']; @endphp
 
-@section('title', $leader['label'] . ' | ' . $leader['name'] . ' | Sudarshan Central School, Kankarbagh, Patna')
+@section('title', $leader['label'] . ' | ' . $leader['name'] . ' | ' . config('school.full_name'))
 @section('meta_description', $leader['name'] . ', ' . $leader['role'] . ': ' . \Illuminate\Support\Str::limit($leader['paragraphs'][0], 120))
 
 @section('content')
-    <x-layout.nav :page="$leader['label']" banner="/facilities/campus-1.jpg" />
+    <x-layout.nav :page="$leader['label']" banner="/sudharsan-city-image/school-assembly-group.jpg" />
     <x-about.leader-message key="founder" />
 @endsection

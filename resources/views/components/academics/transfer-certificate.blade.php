@@ -1,4 +1,4 @@
-<section class="bg-white text-[#0045B5]">
+<section class="bg-white text-brand">
     <div class="max-w-6xl mx-auto px-4 py-12">
 
         <!-- Section Heading -->
@@ -7,7 +7,7 @@
             <div class="absolute left-0 right-0 top-1/2 h-[1px] bg-gray-300 z-0"></div>
         </h2>
 
-        <section class="bg-white text-[#0045B5] py-4">
+        <section class="bg-white text-brand py-4">
             <div class=" mx-auto px-4 text-center">
 
 
@@ -44,11 +44,11 @@
                             </label>
                             <input id="certificate" type="text" name="getdata" required
                                 placeholder="Enter Certificate Number or Admission Number"
-                                class="w-full px-5 py-3 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#0045B5] text-sm" />
+                                class="w-full px-5 py-3 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-brand text-sm" />
                         </div>
                         <div class="w-full sm:w-auto pt-2 sm:pt-6">
                             <button type="submit"
-                                class="w-full sm:w-auto bg-[#0045B5] hover:bg-[#0045B5] text-white px-6 py-3 transition-all duration-300 text-sm font-medium">
+                                class="w-full sm:w-auto bg-brand hover:bg-brand text-white px-6 py-3 transition-all duration-300 text-sm font-medium">
                                 Download
                             </button>
                         </div>

@@ -13,20 +13,21 @@ return [
     'founder' => [
         'slug' => 'founder-message',
         'label' => "Founder's Message",
-        'name' => 'Acharya Shri Sudarshan Maharaj',
+        'name' => 'Acharya Shri Sudarshan Ji Maharaj',
         'role' => 'Founder, Sudarshan Central School',
         'photo' => 'home/founder-image.jpg',
+        'show_photo' => true,
         'focus' => '50% 20%',
-        'intro' => 'Sudarshan Central School, Kankarbagh, Patna, was established on 1st November 2002.',
-        'heading' => 'Acharya Shri Sudarshan Maharaj',
+        'intro' => 'Sudarshan Central School, Patna City, was established on 1st January 2001.',
+        'heading' => 'Acharya Shri Sudarshan Ji Maharaj',
         'greeting' => null,
         'paragraphs' => [
-            'Education is the foundation of a progressive and enlightened society. Established on 1st November 2002, Sudarshan Central School, Kankarbagh, Patna, was founded with a vision to provide quality education to every child, irrespective of academic abilities or background.',
+            'Education is the foundation of a progressive and enlightened society. Established on 1st January 2001, Sudarshan Central School, Patna City, was founded with a vision to provide quality education to every child, irrespective of academic abilities or background.',
             'The institution believes that every child deserves equal opportunities to learn, grow, and achieve their fullest potential. With a commitment to knowledge, values, discipline, and holistic development, Sudarshan Central School continues to nurture young minds and shape a brighter future.',
         ],
         'quote' => null,
         'closing' => null,
-        'signoff' => [null, 'Acharya Shri Sudarshan Maharaj', 'Founder'],
+        'signoff' => [null, 'Acharya Shri Sudarshan Ji Maharaj', 'Founder'],
     ],
 
     'manager' => [
@@ -35,12 +36,13 @@ return [
         'name' => 'Mr. Uday Shankar',
         'role' => 'Manager, Acharya Sudarshan Foundation',
         'photo' => 'home/manager.jpg',
+        'show_photo' => false, // Pending Patna City manager photo; matches blank slot in home/authority.blade.php
         'focus' => '60% 15%',
         'intro' => 'The management works towards supporting the institution’s educational mission and maintaining an environment conducive to learning and student development.',
-        'heading' => '24 Years of Excellence – Inspiring Minds, Shaping Futures',
+        'heading' => '25 Years of Excellence – Inspiring Minds, Shaping Futures',
         'greeting' => null,
         'paragraphs' => [
-            'At Sudarshan Central School, we proudly celebrate 24 years of excellence in education, growth, and commitment. Our journey has been driven by a strong vision: to make quality education accessible to every child and to ensure that no student is left behind, regardless of their background.',
+            'At Sudarshan Central School, Patna City, we proudly celebrate 25 years of excellence in education, growth, and commitment. Our journey has been driven by a strong vision: to make quality education accessible to every child and to ensure that no student is left behind, regardless of their background.',
             'We believe that every child is unique and possesses extraordinary potential. Education, therefore, should go beyond textbooks and examinations. It should inspire curiosity, encourage creativity, build confidence, develop strong values, and help every student discover their hidden talents.',
             'With changing times, we continuously strive to adopt modern teaching techniques, innovative learning practices, and student-centered approaches that make learning meaningful, engaging, and effective. Our aim is not just to prepare students for examinations but to equip them with the knowledge, skills, discipline, and confidence to face real-life challenges and become responsible citizens.',
             'To our students, we promise an environment where dreams are encouraged and abilities are nurtured. To our teachers, we value your dedication as the foundation of every achievement. To our parents, we consider your trust and cooperation an essential part of our journey.',
@@ -60,6 +62,7 @@ return [
         'name' => 'Ms. Divya Sharma',
         'role' => 'Principal, Sudarshan Central School',
         'photo' => 'home/principal.jpg',
+        'show_photo' => false, // Pending Patna City principal photo; matches blank slot in home/authority.blade.php
         'focus' => '68% 30%',
         'intro' => null,
         'heading' => null,

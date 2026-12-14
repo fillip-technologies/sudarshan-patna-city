@@ -4,7 +4,7 @@
 
 @section('content')
     <x-layout.nav page="Campus Chronicles" banner="/image/JPG/About-us-school.png" />
-<section class="bg-white text-[#0045B5]">
+<section class="bg-white text-brand">
     <div class="max-w-6xl mx-auto px-4 py-12">
         <h2 class="text-center text-3xl font-serif font-light mb-10 relative">
             <span class="px-4 relative z-10 bg-white">CAMPUS CHRONICLES</span>
@@ -14,12 +14,12 @@
         <!-- Tabs -->
         <div class="flex justify-center space-x-4 mb-8">
             <button
-                class="tab-btn px-5 py-2 font-semibold text-[#0045B5] border border-[#0045B5] hover:bg-[#0045B5] hover:text-white transition"
+                class="tab-btn px-5 py-2 font-semibold text-brand border border-brand hover:bg-brand hover:text-white transition"
                 data-year="all">All Issues</button>
 
             @foreach ($years as $year)
                 <button
-                    class="tab-btn px-5 py-2 font-semibold text-[#0045B5] border border-[#0045B5] hover:bg-[#0045B5] hover:text-white transition"
+                    class="tab-btn px-5 py-2 font-semibold text-brand border border-brand hover:bg-brand hover:text-white transition"
                     data-year="{{ $year }}">{{ $year }}</button>
             @endforeach
         </div>
@@ -48,10 +48,10 @@
 
             tabs.forEach(tab => {
                 tab.addEventListener("click", () => {
-                    tabs.forEach(t => t.classList.remove("bg-[#0045B5]", "text-white"));
-                    tabs.forEach(t => t.classList.add("text-[#0045B5]"));
+                    tabs.forEach(t => t.classList.remove("bg-brand", "text-white"));
+                    tabs.forEach(t => t.classList.add("text-brand"));
 
-                    tab.classList.add("bg-[#0045B5]", "text-white");
+                    tab.classList.add("bg-brand", "text-white");
 
                     const year = tab.getAttribute("data-year");
 

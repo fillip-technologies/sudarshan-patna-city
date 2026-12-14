@@ -1,4 +1,4 @@
-<section class="bg-white text-[#0045B5] py-16">
+<section class="bg-white text-brand py-16">
     <div class="max-w-6xl mx-auto px-4">
 
         <!-- Section Heading -->
@@ -52,11 +52,11 @@
             <!-- CTA Buttons -->
             <div class="mt-12 flex flex-col md:flex-row items-center justify-center gap-6">
                 <button id="enquiryBtn" type="button"
-                    class="px-6 py-3 text-white bg-[#0045B5] hover:bg-[#0b1b36]  text-sm font-semibold transition">
+                    class="px-6 py-3 text-white bg-brand hover:bg-[#0b1b36]  text-sm font-semibold transition">
                     Enquiry Now
                 </button>
                 <a href="/contact"
-                    class="px-6 py-3 text-[#0045B5] border border-[#0045B5] hover:bg-[#0045B5] hover:text-white  text-sm font-semibold transition">
+                    class="px-6 py-3 text-brand border border-brand hover:bg-brand hover:text-white  text-sm font-semibold transition">
                     Contact Us
                 </a>
             </div>

@@ -1,49 +1,55 @@
 {{--
-    Founder's message section (homepage, after the Notice Board).
+    Founder's message section (homepage, after Mission & Vision).
+    Layout: clean single portrait image on the left, message content on the right (matching the site's clean alignment).
     Photo: public/home/founder-image.jpg
-    Colours: brand blue #0045B5 + white only.
+    Colours: master brand blue (text-brand / bg-brand), yellow, white on soft #F5F8FD. Master Poppins font.
 --}}
-<section id="founder-message" class="w-full overflow-hidden bg-white py-14 sm:py-16 md:py-24">
-    <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 md:grid-cols-[20rem_1fr] md:gap-14 lg:grid-cols-[24rem_1fr] lg:gap-20">
+<section id="founder-message" class="w-full bg-[#F5F8FD] py-16 md:py-20">
+    <div class="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14 lg:px-8">
 
-        {{-- Photo --}}
-        <div class="relative mx-auto w-full max-w-xs sm:max-w-sm md:max-w-none">
-            <span class="absolute -bottom-4 -right-4 h-full w-full rounded-3xl bg-[#0045B5] sm:-bottom-5 sm:-right-5"></span>
-            <span class="absolute -left-5 -top-5 h-24 w-24 rounded-full bg-[#0045B5]/10 sm:h-32 sm:w-32"></span>
-            <img src="{{ asset('home/founder-image.jpg') }}" alt="Acharya Shri Sudarshan Maharaj" loading="lazy"
-                class="relative aspect-square w-full rounded-3xl object-cover object-top shadow-2xl shadow-[#0045B5]/20 ring-4 ring-white">
+        {{-- Left: Single portrait image --}}
+        <div class="w-full">
+            <img src="{{ asset('home/founder-image.jpg') }}" alt="Acharya Shri Sudarshan Ji Maharaj" loading="lazy"
+                class="aspect-square w-full rounded-2xl object-cover object-top shadow-xl ring-4 ring-white">
         </div>
 
-        {{-- Message --}}
-        <div class="relative">
-            <i class="fas fa-quote-left pointer-events-none absolute -top-4 right-0 text-6xl text-[#0045B5]/10 md:-top-8 md:text-8xl"></i>
+        {{-- Right: Content --}}
+        <div class="min-w-0">
+            <p class="flex items-center gap-3 text-sm font-bold uppercase tracking-[0.25em] text-yellow-500">
+                <span class="h-0.5 w-10 bg-yellow-400"></span> Founder's Message
+            </p>
 
-            <p class="text-sm font-semibold uppercase tracking-[0.25em] text-[#0045B5]">Founder's Message</p>
-            <h2 class="mt-3 border-l-4 border-[#0045B5] pl-4 text-3xl font-bold leading-tight text-slate-900 md:text-4xl">
-                Acharya Shri Sudarshan Maharaj
+            <h2 class="mt-3 text-3xl font-extrabold leading-tight text-brand sm:text-4xl">
+                Acharya Shri Sudarshan Ji Maharaj
             </h2>
+            <p class="mt-1.5 text-sm font-semibold uppercase tracking-wider text-slate-500">
+                Founder &bull; Acharya Sudarshan Foundation
+            </p>
 
-            <div class="mt-6 space-y-5 text-left text-base leading-relaxed text-slate-600 md:text-lg">
+            <blockquote class="mt-6 rounded-r-2xl border-l-4 border-yellow-400 bg-white px-6 py-4 shadow-sm">
+                <p class="text-base font-semibold italic text-brand sm:text-lg">
+                    “Education is the foundation of a progressive and enlightened society.”
+                </p>
+            </blockquote>
+
+            <div class="mt-6 space-y-4 text-[15px] leading-8 text-slate-600 sm:text-base">
                 <p>
-                    Education is the foundation of a progressive and enlightened society. Established on 1st
-                    November 2002, Sudarshan Central School, Kankarbagh, Patna, was founded with a
-                    vision to provide quality education to every child, irrespective of academic abilities or
-                    background.
+                    Established on <strong class="font-semibold text-brand">1st January 2001</strong>, Sudarshan
+                    Central School, Patna City, was founded with a vision to provide quality education to every child,
+                    irrespective of academic abilities or background.
                 </p>
                 <p>
-                    The institution believes that every child deserves equal opportunities to learn, grow, and
-                    achieve their fullest potential. With a commitment to knowledge, values, discipline, and
-                    holistic development, Sudarshan Central School continues to nurture young minds and
-                    shape a brighter future.
+                    The institution believes that every child deserves equal opportunities to learn, grow, and achieve
+                    their fullest potential. With a commitment to knowledge, values, discipline, and holistic
+                    development, Sudarshan Central School continues to nurture young minds and shape a brighter future.
                 </p>
             </div>
 
-            <div class="mt-8 flex items-center gap-4">
-                <span class="h-0.5 w-14 rounded-full bg-[#0045B5]"></span>
-                <div>
-                    <p class="text-lg font-bold text-[#0045B5]">Acharya Shri Sudarshan Maharaj</p>
-                    <p class="text-sm font-medium uppercase tracking-wider text-slate-500">Founder</p>
-                </div>
+            <div class="mt-8 flex flex-wrap items-center gap-4">
+                <a href="{{ url('founder-message') }}"
+                    class="inline-flex items-center gap-2 rounded-xl bg-brand px-7 py-3.5 font-semibold text-white shadow-lg shadow-brand/25 transition hover:-translate-y-0.5 hover:bg-brand-dark">
+                    Read Full Message <i class="fas fa-arrow-right text-sm"></i>
+                </a>
             </div>
         </div>
 

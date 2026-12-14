@@ -1,4 +1,4 @@
-<section class="bg-white text-[#0045B5] py-16">
+<section class="bg-white text-brand py-16">
     <div class="max-w-6xl mx-auto px-4">
 
         <!-- Section Heading -->
@@ -42,22 +42,22 @@
                         Safety, Hygiene & Comfort
                     </p>
                     <li class="flex items-start gap-2">
-                        <i class="fas fa-circle-check text-[#0045B5] text-lg"></i>
+                        <i class="fas fa-circle-check text-brand text-lg"></i>
                         <p class="mt-0.5 text-justify">Automated purification and cleaning systems ensure
                             crystal-clear water and hygienic conditions at all times.</p>
                     </li>
                     <li class="flex items-start gap-2">
-                        <i class="fas fa-circle-check text-[#0045B5] text-lg"></i>
+                        <i class="fas fa-circle-check text-brand text-lg"></i>
                         <p class="mt-0.5 text-justify">Separate changing rooms and rest facilities provide comfort and
                             privacy.</p>
                     </li>
                     <li class="flex items-start gap-2">
-                        <i class="fas fa-circle-check text-[#0045B5] text-lg"></i>
+                        <i class="fas fa-circle-check text-brand text-lg"></i>
                         <p class="mt-0.5 text-justify">Trained lifeguards are always present during sessions, ensuring
                             maximum safety and supervision.</p>
                     </li>
                     <li class="flex items-start gap-2">
-                        <i class="fas fa-circle-check text-[#0045B5] text-lg"></i>
+                        <i class="fas fa-circle-check text-brand text-lg"></i>
                         <p class="mt-0.5 text-justify">Regular maintenance guarantees a clean, secure, and welcoming
                             environment for all swimmers.</p>
                     </li>

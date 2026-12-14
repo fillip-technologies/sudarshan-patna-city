@@ -10,11 +10,11 @@
                         class="w-full h-80 object-cover transition-transform duration-500 hover:scale-105">
                 </div>
                 <div
-                    class="bg-[#0045B5] text-white p-4 flex flex-col justify-between flex-1 hover:bg-yellow-300 hover:text-[#0045B5] transition-colors duration-300 ease-in-out">
+                    class="bg-brand text-white p-4 flex flex-col justify-between flex-1 hover:bg-yellow-300 hover:text-brand transition-colors duration-300 ease-in-out">
                     <p class="font-medium">Republic Day Celebration held on 26th January with grand patriotic fervor and
                         student performances.</p>
                     <a href="#"
-                        class="mt-4 inline-block text-sm font-semibold border-b border-white transition-all duration-300 ease-in-out hover:translate-x-2 hover:border-[#0045B5]">READ
+                        class="mt-4 inline-block text-sm font-semibold border-b border-white transition-all duration-300 ease-in-out hover:translate-x-2 hover:border-brand">READ
                         MORE &rarr;</a>
                 </div>
             </div>
@@ -26,11 +26,11 @@
                         class="w-full h-80 object-cover transition-transform duration-500 hover:scale-105">
                 </div>
                 <div
-                    class="bg-[#0045B5] text-white p-4 flex flex-col justify-between flex-1 hover:bg-yellow-300 hover:text-[#0045B5] transition-colors duration-300 ease-in-out">
+                    class="bg-brand text-white p-4 flex flex-col justify-between flex-1 hover:bg-yellow-300 hover:text-brand transition-colors duration-300 ease-in-out">
                     <p class="font-medium">Christmas Carnival 2024 brought joy and festive spirit with music, games, and
                         community bonding.</p>
                     <a href="#"
-                        class="mt-4 inline-block text-sm font-semibold border-b border-white transition-all duration-300 ease-in-out hover:translate-x-2 hover:border-[#0045B5]">READ
+                        class="mt-4 inline-block text-sm font-semibold border-b border-white transition-all duration-300 ease-in-out hover:translate-x-2 hover:border-brand">READ
                         MORE &rarr;</a>
                 </div>
             </div>
@@ -42,11 +42,11 @@
                         class="w-full h-80 object-cover transition-transform duration-500 hover:scale-105">
                 </div>
                 <div
-                    class="bg-[#0045B5] text-white p-4 flex flex-col justify-between flex-1 hover:bg-yellow-300 hover:text-[#0045B5] transition-colors duration-300 ease-in-out">
+                    class="bg-brand text-white p-4 flex flex-col justify-between flex-1 hover:bg-yellow-300 hover:text-brand transition-colors duration-300 ease-in-out">
                     <p class="font-medium">Cycling Event organized to promote health and environmental awareness among
                         students and staff.</p>
                     <a href="#"
-                        class="mt-4 inline-block text-sm font-semibold border-b border-white transition-all duration-300 ease-in-out hover:translate-x-2 hover:border-[#0045B5]">READ
+                        class="mt-4 inline-block text-sm font-semibold border-b border-white transition-all duration-300 ease-in-out hover:translate-x-2 hover:border-brand">READ
                         MORE &rarr;</a>
                 </div>
             </div>
@@ -58,11 +58,11 @@
                         class="w-full h-80 object-cover transition-transform duration-500 hover:scale-105">
                 </div>
                 <div
-                    class="bg-[#0045B5] text-white p-4 flex flex-col justify-between flex-1 hover:bg-yellow-300 hover:text-[#0045B5] transition-colors duration-300 ease-in-out">
+                    class="bg-brand text-white p-4 flex flex-col justify-between flex-1 hover:bg-yellow-300 hover:text-brand transition-colors duration-300 ease-in-out">
                     <p class="font-medium">Personal Hygiene Awareness session conducted to educate students on
                         maintaining cleanliness and health.</p>
                     <a href="#"
-                        class="mt-4 inline-block text-sm font-semibold border-b border-white transition-all duration-300 ease-in-out hover:translate-x-2 hover:border-[#0045B5]">READ
+                        class="mt-4 inline-block text-sm font-semibold border-b border-white transition-all duration-300 ease-in-out hover:translate-x-2 hover:border-brand">READ
                         MORE &rarr;</a>
                 </div>
             </div>
@@ -74,11 +74,11 @@
                         class="w-full h-80 object-cover transition-transform duration-500 hover:scale-105">
                 </div>
                 <div
-                    class="bg-[#0045B5] text-white p-4 flex flex-col justify-between flex-1 hover:bg-yellow-300 hover:text-[#0045B5] transition-colors duration-300 ease-in-out">
+                    class="bg-brand text-white p-4 flex flex-col justify-between flex-1 hover:bg-yellow-300 hover:text-brand transition-colors duration-300 ease-in-out">
                     <p class="font-medium">Inter-house Football Tournament concluded with thrilling matches and great
                         sportsmanship by all teams.</p>
                     <a href="#"
-                        class="mt-4 inline-block text-sm font-semibold border-b border-white transition-all duration-300 ease-in-out hover:translate-x-2 hover:border-[#0045B5]">READ
+                        class="mt-4 inline-block text-sm font-semibold border-b border-white transition-all duration-300 ease-in-out hover:translate-x-2 hover:border-brand">READ
                         MORE &rarr;</a>
                 </div>
             </div>

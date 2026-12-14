@@ -7,7 +7,7 @@
     <h1 class="text-2xl font-bold mb-4">Publications</h1>
 
     <a href="{{ route('admin.get-publication.create') }}"
-       class="mb-4 inline-block px-4 py-2 bg-[#0045B5] text-white text-end rounded-lg hover:bg-[#0045B5]/90">
+       class="mb-4 inline-block px-4 py-2 bg-brand text-white text-end rounded-lg hover:bg-brand/90">
        + Upload New
     </a>
 
@@ -31,7 +31,7 @@
                     <td class="p-3">{{ $pub->month }}</td>
                     <td class="p-3">
                         <a href="{{ asset('public/'.$pub->pdf_path) }}" target="_blank"
-                           class="text-[#0045B5] hover:underline">View PDF</a>
+                           class="text-brand hover:underline">View PDF</a>
                     </td>
                     <td class="p-3 text-center">
                         <a href="{{ route('admin.get-publication.edit', $pub) }}"

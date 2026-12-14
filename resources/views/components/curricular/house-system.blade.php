@@ -1,4 +1,4 @@
-<section class="bg-white text-[#0045B5] py-16">
+<section class="bg-white text-brand py-16">
     <div class="max-w-6xl mx-auto px-4">
 
         <!-- Section Heading -->
@@ -36,15 +36,15 @@
                 <ul class="space-y-3 text-sm">
 
                     <li class="flex items-start gap-2">
-                        <i class="fas fa-circle-check text-[#0045B5] text-lg"></i>
+                        <i class="fas fa-circle-check text-brand text-lg"></i>
                         <p class="mt-0.5 text-justify">Teamwork and collaboration</p>
                     </li>
                     <li class="flex items-start gap-2">
-                        <i class="fas fa-circle-check text-[#0045B5] text-lg"></i>
+                        <i class="fas fa-circle-check text-brand text-lg"></i>
                         <p class="mt-0.5 text-justify">Enhances leadership skills and character building</p>
                     </li>
                     <li class="flex items-start gap-2">
-                        <i class="fas fa-circle-check text-[#0045B5] text-lg"></i>
+                        <i class="fas fa-circle-check text-brand text-lg"></i>
                         <p class="mt-0.5 text-justify">Fosters school spirit</p>
                     </li>
 
@@ -56,7 +56,7 @@
 
                     </p>
                     <li class="flex items-start gap-2">
-                        <i class="fas fa-circle-check text-[#0045B5] text-lg"></i>
+                        <i class="fas fa-circle-check text-brand text-lg"></i>
                         <p class="mt-0.5 text-justify"><strong class="uppercase">Aakash House:</strong> With the motto
                             ‘‘Soar
                             each time’’, symbolizes protection, vigilance, and strength, inspiring students to defend
@@ -64,14 +64,14 @@
                             system.</p>
                     </li>
                     <li class="flex items-start gap-2">
-                        <i class="fas fa-circle-check text-[#0045B5] text-lg"></i>
+                        <i class="fas fa-circle-check text-brand text-lg"></i>
                         <p class="mt-0.5 text-justify"><strong class="uppercase">Agni House:</strong> With the motto
                             ‘Burn
                             the evil inside’’, symbolizes purification, courage, and resilience, inspiring students to
                             overcome internal struggles and emerge stronger, just like the powerful Agni missile.</p>
                     </li>
                     <li class="flex items-start gap-2">
-                        <i class="fas fa-circle-check text-[#0045B5] text-lg"></i>
+                        <i class="fas fa-circle-check text-brand text-lg"></i>
                         <p class="mt-0.5 text-justify"><strong class="uppercase">Dhanush House:</strong> With the motto
                             “Nock the
                             Bow of Truth”, embodies precision, focus, and justice, inspiring students to aim for
@@ -79,7 +79,7 @@
                     </li>
 
                     <li class="flex items-start gap-2">
-                        <i class="fas fa-circle-check text-[#0045B5] text-lg"></i>
+                        <i class="fas fa-circle-check text-brand text-lg"></i>
                         <p class="mt-0.5 text-justify"><strong class="uppercase">Prithvi House:</strong> With the motto
                             “Nock the
                             Bow of Truth”, embodies precision, focus, and justice, inspiring students to aim for

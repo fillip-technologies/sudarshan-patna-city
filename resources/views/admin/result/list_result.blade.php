@@ -22,7 +22,7 @@
                     <td class="border border-gray-300 px-4 py-2">{{ $datas->section }}</td>
                     <td class="border border-gray-300 px-4 py-2">{{ $datas->exam_type }}</td>
                     <td class="border border-gray-300 px-4 py-2">
-                        <a href="{{ asset($datas->result_file) }}" target="_blank" class="text-[#0045B5] underline">
+                        <a href="{{ asset($datas->result_file) }}" target="_blank" class="text-brand underline">
                             View File
                         </a>
                     </td>

@@ -41,7 +41,7 @@
                     @if(Str::endsWith($data_edit->tc_file, ['.jpg','.jpeg','.png']))
                         <img src="{{ asset($data_edit->tc_file) }}" alt="TC File" class="w-32 h-24 object-cover rounded">
                     @else
-                        <a href="{{ asset($data_edit->tc_file) }}" target="_blank" class="text-[#0045B5] hover:underline">View Existing PDF</a>
+                        <a href="{{ asset($data_edit->tc_file) }}" target="_blank" class="text-brand hover:underline">View Existing PDF</a>
                     @endif
                 </div>
             @endif

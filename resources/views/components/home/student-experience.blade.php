@@ -4,7 +4,7 @@
         <p class="text-sm text-gray-600 tracking-wider uppercase mb-2">
             OUR STUDENTS AND THEIR EXPERIENCES
         </p>
-        <h1 class="text-4xl md:text-5xl text-[#0045B5]">
+        <h1 class="text-4xl md:text-5xl text-brand">
             See Yourself Here
         </h1>
     </div>
@@ -13,15 +13,15 @@
         <!-- Rating Section -->
         <div class="md:w-4/12 w-full flex items-center justify-center">
             <div class="md:-mt-16 mt-5">
-                <h3 class="text-[#0045B5] lg:text-3xl text-xl">
+                <h3 class="text-brand lg:text-3xl text-xl">
                     What Our Students Say
                 </h3>
-                <p class="text-[#0045B5] mt-4 text-base leading-relaxed">
+                <p class="text-brand mt-4 text-base leading-relaxed">
                     Over <span class=" font-bold">500+ learners</span> have successfully completed
                     their schooling with us and moved ahead in their careers.
                 </p>
 
-                <p class="inline-block mt-6 font-medium text-[#0045B5] italic ">
+                <p class="inline-block mt-6 font-medium text-brand italic ">
                     Start your journey with confidence today!
                 </p>
             </div>
@@ -97,7 +97,7 @@
             <!-- Navigation -->
             <div class="flex justify-end items-end mt-10 pr-2 pb-1">
                 <div class="flex items-center space-x-3">
-                    <button id="prev" class="text-[#0045B5] hover:text-yellow-300"><svg width="40"
+                    <button id="prev" class="text-brand hover:text-yellow-300"><svg width="40"
                             height="40" viewBox="0 0 40 40" fill="none">
                             <path d="M31.666 20H8.33268" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
                                 stroke-linejoin="round" />
@@ -106,7 +106,7 @@
                             <path d="M15 13.3335L8.33333 20.0002" stroke="currentColor" stroke-width="1.5"
                                 stroke-linecap="round" stroke-linejoin="round" />
                         </svg></button>
-                    <button id="next" class="text-[#0045B5] hover:text-yellow-300"> <svg width="40"
+                    <button id="next" class="text-brand hover:text-yellow-300"> <svg width="40"
                             height="40" viewBox="0 0 40 40" fill="none">
                             <path d="M8.33398 20H31.6673" stroke="currentColor" stroke-width="1.5"
                                 stroke-linecap="round" stroke-linejoin="round" />

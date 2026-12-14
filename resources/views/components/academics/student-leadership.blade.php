@@ -1,4 +1,4 @@
-<section class="bg-white text-[#0045B5]">
+<section class="bg-white text-brand">
     <div class="max-w-6xl mx-auto px-4 py-12">
 
         <!-- Section Heading -->
@@ -14,13 +14,13 @@
 
 
         <!-- Current Head Boy & Girl -->
-        <section class="text-[#0045B5] font-sans leading-relaxed">
+        <section class="text-brand font-sans leading-relaxed">
             <div class="max-w-6xl mx-auto flex justify-center space-x-10 flex-wrap">
                 <!-- Head Boy -->
                 <div class="flex flex-col items-center text-center">
                     <img src="/image/2024 -2025 Head Boy and Head Girl Picture/Pranav - Head Boy (2026-27).png"
                         alt="Head Boy" class="h-[70vh] object-cover">
-                    <h4 class="mt-4 text-xl font-semibold text-[#0045B5] uppercase">PRANAV KUMAR</h4>
+                    <h4 class="mt-4 text-xl font-semibold text-brand uppercase">PRANAV KUMAR</h4>
                     <p class="uppercase text-base">Head Boy (2026 - 2027)</p>
                 </div>
 
@@ -28,17 +28,17 @@
                 <div class="flex flex-col items-center text-center">
                     <img src="/image/2024 -2025 Head Boy and Head Girl Picture/Diksha - Head Girl (2026-27).png"
                         alt="Head Girl" class="h-[70vh] object-cover">
-                    <h4 class="mt-4 text-xl font-semibold text-[#0045B5] uppercase">DIKSHA SAHANI</h4>
+                    <h4 class="mt-4 text-xl font-semibold text-brand uppercase">DIKSHA SAHANI</h4>
                     <p class="uppercase text-base">Head Girl (2026 - 2027)</p>
                 </div>
             </div>
         </section>
 
-        <section class="bg-white text-[#0045B5] py-16">
+        <section class="bg-white text-brand py-16">
             <div class="max-w-7xl mx-auto px-6">
 
                 <!-- Heading -->
-                <h3 class="text-xl font-semibold text-[#0045B5] border-b-2 border-yellow-400 inline-block mb-3">
+                <h3 class="text-xl font-semibold text-brand border-b-2 border-yellow-400 inline-block mb-3">
                     Our Legacy of Leaders</h3>
 
                 <p class="mb-10">
@@ -48,7 +48,7 @@
                 <!-- Horizontal Scroll -->
                 <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-8">
                     <div class="border text-center relative group mb-5">
-                        <div class="grid grid-cols-2 group-hover:bg-[#0045B5]">
+                        <div class="grid grid-cols-2 group-hover:bg-brand">
                             <div class="p-8">
                                 <h4 class="font-bold group-hover:text-white px-2">ADITYA KR. AZAD</h4>
                                 <p class="text-sm group-hover:text-white">Head Boy</p>
@@ -59,12 +59,12 @@
                             </div>
                         </div>
                         <div
-                            class="bg-[#0045B5]  py-2  mt-10 text-sm font-semibold absolute left-1/2 transform -translate-x-1/2 -bottom-5 w-[80%] text-white group-hover:bg-yellow-400 group-hover:text-[#0045B5]">
+                            class="bg-brand  py-2  mt-10 text-sm font-semibold absolute left-1/2 transform -translate-x-1/2 -bottom-5 w-[80%] text-white group-hover:bg-yellow-400 group-hover:text-brand">
                             YEAR (2025 - 2026)
                         </div>
                     </div>
                      <div class="border text-center relative group mb-5">
-                        <div class="grid grid-cols-2 group-hover:bg-[#0045B5]">
+                        <div class="grid grid-cols-2 group-hover:bg-brand">
                             <div class="p-8">
                                 <h4 class="font-bold group-hover:text-white px-2">ROHAN RAJ</h4>
                                 <p class="text-sm group-hover:text-white">Head Boy</p>
@@ -75,12 +75,12 @@
                             </div>
                         </div>
                         <div
-                            class="bg-[#0045B5]  py-2  mt-10 text-sm font-semibold absolute left-1/2 transform -translate-x-1/2 -bottom-5 w-[80%] text-white group-hover:bg-yellow-400 group-hover:text-[#0045B5]">
+                            class="bg-brand  py-2  mt-10 text-sm font-semibold absolute left-1/2 transform -translate-x-1/2 -bottom-5 w-[80%] text-white group-hover:bg-yellow-400 group-hover:text-brand">
                             YEAR (2024 - 2025)
                         </div>
                     </div>
                     <div class="border text-center relative group mb-5">
-                        <div class="grid grid-cols-2 group-hover:bg-[#0045B5]">
+                        <div class="grid grid-cols-2 group-hover:bg-brand">
                             <div class="p-8">
                                 <h4 class="font-bold group-hover:text-white ">TANMAY SHANKAR</h4>
                                 <p class="text-sm group-hover:text-white">Head Boy</p>
@@ -91,12 +91,12 @@
                             </div>
                         </div>
                         <div
-                            class="bg-[#0045B5]  py-2  mt-10 text-sm font-semibold absolute left-1/2 transform -translate-x-1/2 -bottom-5 w-[80%] text-white group-hover:bg-yellow-400 group-hover:text-[#0045B5]">
+                            class="bg-brand  py-2  mt-10 text-sm font-semibold absolute left-1/2 transform -translate-x-1/2 -bottom-5 w-[80%] text-white group-hover:bg-yellow-400 group-hover:text-brand">
                             YEAR (2023 - 2024)
                         </div>
                     </div>
                     <div class="border text-center relative group mb-5">
-                        <div class="grid grid-cols-2 group-hover:bg-[#0045B5]">
+                        <div class="grid grid-cols-2 group-hover:bg-brand">
                             <div class="p-8">
                                 <h4 class="font-bold group-hover:text-white ">UTSAV JUNEJA</h4>
                                 <p class="text-sm group-hover:text-white">Head Boy</p>
@@ -107,12 +107,12 @@
                             </div>
                         </div>
                         <div
-                            class="bg-[#0045B5]  py-2  mt-10 text-sm font-semibold absolute left-1/2 transform -translate-x-1/2 -bottom-5 w-[80%] text-white group-hover:bg-yellow-400 group-hover:text-[#0045B5]">
+                            class="bg-brand  py-2  mt-10 text-sm font-semibold absolute left-1/2 transform -translate-x-1/2 -bottom-5 w-[80%] text-white group-hover:bg-yellow-400 group-hover:text-brand">
                             YEAR (2022 - 2023)
                         </div>
                     </div>
                     <div class="border text-center relative group mb-5">
-                        <div class="grid grid-cols-2 group-hover:bg-[#0045B5]">
+                        <div class="grid grid-cols-2 group-hover:bg-brand">
                             <div class="p-8">
                                 <h4 class="font-bold group-hover:text-white ">AADARSH RAJ</h4>
                                 <p class="text-sm group-hover:text-white">Head Boy</p>
@@ -123,12 +123,12 @@
                             </div>
                         </div>
                         <div
-                            class="bg-[#0045B5]  py-2  mt-10 text-sm font-semibold absolute left-1/2 transform -translate-x-1/2 -bottom-5 w-[80%] text-white group-hover:bg-yellow-400 group-hover:text-[#0045B5]">
+                            class="bg-brand  py-2  mt-10 text-sm font-semibold absolute left-1/2 transform -translate-x-1/2 -bottom-5 w-[80%] text-white group-hover:bg-yellow-400 group-hover:text-brand">
                             YEAR (2021 - 2022)
                         </div>
                     </div>
                     <div class="border text-center relative group mb-5">
-                        <div class="grid grid-cols-2 group-hover:bg-[#0045B5]">
+                        <div class="grid grid-cols-2 group-hover:bg-brand">
                             <div class="p-8">
                                 <h4 class="font-bold group-hover:text-white ">AASHUTOSH SHARAN</h4>
                                 <p class="text-sm group-hover:text-white">Head Boy</p>
@@ -139,12 +139,12 @@
                             </div>
                         </div>
                         <div
-                            class="bg-[#0045B5]  py-2  mt-10 text-sm font-semibold absolute left-1/2 transform -translate-x-1/2 -bottom-5 w-[80%] text-white group-hover:bg-yellow-400 group-hover:text-[#0045B5]">
+                            class="bg-brand  py-2  mt-10 text-sm font-semibold absolute left-1/2 transform -translate-x-1/2 -bottom-5 w-[80%] text-white group-hover:bg-yellow-400 group-hover:text-brand">
                             YEAR (2020 - 2021)
                         </div>
                     </div>
                     <div class="border text-center relative group mb-5">
-                        <div class="grid grid-cols-2 group-hover:bg-[#0045B5]">
+                        <div class="grid grid-cols-2 group-hover:bg-brand">
                             <div class="p-8">
                                 <h4 class="font-bold group-hover:text-white ">SWETANK SHEKHAR</h4>
                                 <p class="text-sm group-hover:text-white">Head Boy</p>
@@ -155,12 +155,12 @@
                             </div>
                         </div>
                         <div
-                            class="bg-[#0045B5]  py-2  mt-10 text-sm font-semibold absolute left-1/2 transform -translate-x-1/2 -bottom-5 w-[80%] text-white group-hover:bg-yellow-400 group-hover:text-[#0045B5]">
+                            class="bg-brand  py-2  mt-10 text-sm font-semibold absolute left-1/2 transform -translate-x-1/2 -bottom-5 w-[80%] text-white group-hover:bg-yellow-400 group-hover:text-brand">
                             YEAR (2019 - 2020)
                         </div>
                     </div>
                     <div class="border text-center relative group mb-5">
-                        <div class="grid grid-cols-2 group-hover:bg-[#0045B5]">
+                        <div class="grid grid-cols-2 group-hover:bg-brand">
                             <div class="p-8">
                                 <h4 class="font-bold group-hover:text-white ">SHUBHAM PRAKASH</h4>
                                 <p class="text-sm group-hover:text-white">Head Boy</p>
@@ -171,12 +171,12 @@
                             </div>
                         </div>
                         <div
-                            class="bg-[#0045B5]  py-2  mt-10 text-sm font-semibold absolute left-1/2 transform -translate-x-1/2 -bottom-5 w-[80%] text-white group-hover:bg-yellow-400 group-hover:text-[#0045B5]">
+                            class="bg-brand  py-2  mt-10 text-sm font-semibold absolute left-1/2 transform -translate-x-1/2 -bottom-5 w-[80%] text-white group-hover:bg-yellow-400 group-hover:text-brand">
                             YEAR (2018 - 2019)
                         </div>
                     </div>
                     <div class="border text-center relative group mb-5">
-                        <div class="grid grid-cols-2 group-hover:bg-[#0045B5]">
+                        <div class="grid grid-cols-2 group-hover:bg-brand">
                             <div class="p-8">
                                 <h4 class="font-bold group-hover:text-white ">SYED YUNUS HUSSAIN</h4>
                                 <p class="text-sm group-hover:text-white">Head Boy</p>
@@ -187,12 +187,12 @@
                             </div>
                         </div>
                         <div
-                            class="bg-[#0045B5]  py-2  mt-10 text-sm font-semibold absolute left-1/2 transform -translate-x-1/2 -bottom-5 w-[80%] text-white group-hover:bg-yellow-400 group-hover:text-[#0045B5]">
+                            class="bg-brand  py-2  mt-10 text-sm font-semibold absolute left-1/2 transform -translate-x-1/2 -bottom-5 w-[80%] text-white group-hover:bg-yellow-400 group-hover:text-brand">
                             YEAR (2017 - 2018)
                         </div>
                     </div>
                     <div class="border text-center relative group mb-5">
-                        <div class="grid grid-cols-2 group-hover:bg-[#0045B5]">
+                        <div class="grid grid-cols-2 group-hover:bg-brand">
                             <div class="p-8">
                                 <h4 class="font-bold group-hover:text-white ">AMAN KANDHAWE</h4>
                                 <p class="text-sm group-hover:text-white">Head Boy</p>
@@ -203,12 +203,12 @@
                             </div>
                         </div>
                         <div
-                            class="bg-[#0045B5]  py-2  mt-10 text-sm font-semibold absolute left-1/2 transform -translate-x-1/2 -bottom-5 w-[80%] text-white group-hover:bg-yellow-400 group-hover:text-[#0045B5]">
+                            class="bg-brand  py-2  mt-10 text-sm font-semibold absolute left-1/2 transform -translate-x-1/2 -bottom-5 w-[80%] text-white group-hover:bg-yellow-400 group-hover:text-brand">
                             YEAR (2016 - 2017)
                         </div>
                     </div>
                     <div class="border text-center relative group mb-5">
-                        <div class="grid grid-cols-2 group-hover:bg-[#0045B5]">
+                        <div class="grid grid-cols-2 group-hover:bg-brand">
                             <div class="p-8">
                                 <h4 class="font-bold group-hover:text-white ">TEJAS GOYAL</h4>
                                 <p class="text-sm group-hover:text-white">Head Boy</p>
@@ -219,12 +219,12 @@
                             </div>
                         </div>
                         <div
-                            class="bg-[#0045B5]  py-2  mt-10 text-sm font-semibold absolute left-1/2 transform -translate-x-1/2 -bottom-5 w-[80%] text-white group-hover:bg-yellow-400 group-hover:text-[#0045B5]">
+                            class="bg-brand  py-2  mt-10 text-sm font-semibold absolute left-1/2 transform -translate-x-1/2 -bottom-5 w-[80%] text-white group-hover:bg-yellow-400 group-hover:text-brand">
                             YEAR (2015 - 2016)
                         </div>
                     </div>
                     <div class="border text-center relative group mb-5">
-                        <div class="grid grid-cols-2 group-hover:bg-[#0045B5]">
+                        <div class="grid grid-cols-2 group-hover:bg-brand">
                             <div class="p-8">
                                 <h4 class="font-bold group-hover:text-white ">ADITYA RAJ BHARDWAJ</h4>
                                 <p class="text-sm group-hover:text-white">Head Boy</p>
@@ -235,12 +235,12 @@
                             </div>
                         </div>
                         <div
-                            class="bg-[#0045B5]  py-2  mt-10 text-sm font-semibold absolute left-1/2 transform -translate-x-1/2 -bottom-5 w-[80%] text-white group-hover:bg-yellow-400 group-hover:text-[#0045B5]">
+                            class="bg-brand  py-2  mt-10 text-sm font-semibold absolute left-1/2 transform -translate-x-1/2 -bottom-5 w-[80%] text-white group-hover:bg-yellow-400 group-hover:text-brand">
                             YEAR (2014 - 2015)
                         </div>
                     </div>
                     <div class="border text-center relative group mb-5">
-                        <div class="grid grid-cols-2 group-hover:bg-[#0045B5]">
+                        <div class="grid grid-cols-2 group-hover:bg-brand">
                             <div class="p-8">
                                 <h4 class="font-bold group-hover:text-white ">ABHISHEK ANAND</h4>
                                 <p class="text-sm group-hover:text-white">Head Boy</p>
@@ -251,12 +251,12 @@
                             </div>
                         </div>
                         <div
-                            class="bg-[#0045B5]  py-2  mt-10 text-sm font-semibold absolute left-1/2 transform -translate-x-1/2 -bottom-5 w-[80%] text-white group-hover:bg-yellow-400 group-hover:text-[#0045B5]">
+                            class="bg-brand  py-2  mt-10 text-sm font-semibold absolute left-1/2 transform -translate-x-1/2 -bottom-5 w-[80%] text-white group-hover:bg-yellow-400 group-hover:text-brand">
                             YEAR (2013 - 2014)
                         </div>
                     </div>
                     <div class="border text-center relative group mb-5">
-                        <div class="grid grid-cols-2 group-hover:bg-[#0045B5]">
+                        <div class="grid grid-cols-2 group-hover:bg-brand">
                             <div class="p-8">
                                 <h4 class="font-bold group-hover:text-white ">UTKARSH PRABHU</h4>
                                 <p class="text-sm group-hover:text-white">Head Boy</p>
@@ -267,7 +267,7 @@
                             </div>
                         </div>
                         <div
-                            class="bg-[#0045B5]  py-2  mt-10 text-sm font-semibold absolute left-1/2 transform -translate-x-1/2 -bottom-5 w-[80%] text-white group-hover:bg-yellow-400 group-hover:text-[#0045B5]">
+                            class="bg-brand  py-2  mt-10 text-sm font-semibold absolute left-1/2 transform -translate-x-1/2 -bottom-5 w-[80%] text-white group-hover:bg-yellow-400 group-hover:text-brand">
                             YEAR (2011 - 2012)
                         </div>
                     </div>

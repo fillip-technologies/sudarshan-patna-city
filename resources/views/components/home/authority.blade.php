@@ -1,38 +1,56 @@
 {{--
-    Homepage "The Manager - Message" / "The Principal - Message" section (existing design kept:
-    blue band, heading, yellow box with name + short quote + READ MORE, photo on the right).
-    Content: resources/data/leaders.php (photos public/home/manager.jpg, public/home/principal.jpg).
-    The old Director / Principal (another school's people and photos) were replaced.
+    Homepage "The Manager - Message" / "The Principal - Message" section.
+    Redesigned 2026-12-14: two profile cards, each with a blank photo slot (the real photos will be added later).
+    To add a photo later: replace the placeholder <div data-photo-slot> with
+    <img src="{{ asset($leader['photo']) }}" alt="{{ $leader['name'] }}" style="object-position: {{ $leader['focus'] }}" class="h-full w-full object-cover">
+    Content: resources/data/leaders.php
 --}}
 @php $leaders = array_intersect_key(include resource_path('data/leaders.php'), array_flip(['manager', 'principal'])); @endphp
 
-<section id="messages" class="bg-[#0045B5] py-16 text-white md:py-20">
-    <div class="mx-auto max-w-7xl px-4">
-        <div class="grid grid-cols-1 gap-12 md:grid-cols-2 md:gap-10">
+<section id="messages" class="relative w-full overflow-hidden bg-[#F5F8FD] py-16 md:py-24">
+    <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+        <div class="mx-auto max-w-2xl text-center">
+            <p class="inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-yellow-600">
+                <span class="h-0.5 w-8 bg-yellow-400"></span>Leadership<span class="h-0.5 w-8 bg-yellow-400"></span>
+            </p>
+            <h2 class="mt-3 text-3xl font-extrabold leading-tight text-brand md:text-4xl">Words From Our Leaders</h2>
+        </div>
+
+        <div class="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-2">
             @foreach ($leaders as $leader)
-                <div class="flex flex-1 flex-col items-center text-center">
-                    <h2 class="mb-8 text-3xl font-medium leading-tight sm:text-4xl">{{ $leader['title'] }}</h2>
+                <article class="group relative flex flex-col overflow-hidden rounded-[2rem] bg-white shadow-lg shadow-brand/10 ring-1 ring-brand/10 transition duration-500 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-brand/20 sm:flex-row">
 
-                    <div class="flex w-full flex-1 flex-col bg-yellow-300 sm:flex-row">
-                        {{-- Yellow info --}}
-                        <div class="flex w-full flex-col items-center justify-center p-6 text-center sm:w-1/2">
-                            <h3 class="text-xl font-semibold text-black">{{ $leader['name'] }}</h3>
-                            <p class="mt-1 text-xs font-medium uppercase tracking-wider text-black/60">{{ $leader['role'] }}</p>
-                            <p class="mb-4 mt-3 italic text-black">"{{ $leader['tagline'] }}"</p>
-                            <a href="{{ url($leader['slug']) }}"
-                                class="border border-black px-6 py-2 text-sm tracking-widest text-black transition hover:bg-black hover:text-yellow-300">
-                                READ MORE <span class="ml-1">&gt;</span>
-                            </a>
-                        </div>
-
-                        {{-- Photo --}}
-                        <div class="relative aspect-[4/3] w-full sm:aspect-auto sm:min-h-[16rem] sm:w-1/2">
-                            <img src="{{ asset($leader['photo']) }}" alt="{{ $leader['name'] }}" loading="lazy"
-                                style="object-position: {{ $leader['focus'] }}"
-                                class="absolute inset-0 h-full w-full object-cover">
-                        </div>
+                    {{-- Blank photo slot (add image later) --}}
+                    <div data-photo-slot
+                        class="relative flex min-h-[15rem] w-full items-center justify-center bg-gradient-to-br from-brand to-brand-dark sm:w-2/5 sm:min-h-[22rem]">
+                        <span class="absolute inset-4 rounded-2xl border-2 border-dashed border-white/25"></span>
+                        <span class="pointer-events-none absolute -right-10 -top-10 h-36 w-36 rounded-full bg-yellow-400/15"></span>
+                        <i class="fas fa-user text-6xl text-white/25"></i>
                     </div>
-                </div>
+
+                    {{-- Content --}}
+                    <div class="relative flex flex-1 flex-col justify-center p-7 sm:p-9">
+                        <i class="fas fa-quote-right absolute right-7 top-6 text-5xl text-brand/5"></i>
+
+                        <span class="inline-flex w-fit items-center gap-2 rounded-full bg-yellow-400 px-4 py-1.5 text-xs font-extrabold uppercase tracking-wider text-brand">
+                            {{ $leader['title'] }}
+                        </span>
+
+                        <h3 class="mt-5 text-2xl font-extrabold leading-tight text-brand">{{ $leader['name'] }}</h3>
+                        <p class="mt-1 text-xs font-semibold uppercase tracking-wider text-slate-500">{{ $leader['role'] }}</p>
+
+                        <p class="mt-5 border-l-4 border-yellow-400 pl-4 text-base font-medium italic leading-relaxed text-slate-700">
+                            "{{ $leader['tagline'] }}"
+                        </p>
+
+                        <a href="{{ url($leader['slug']) }}"
+                            class="mt-7 inline-flex w-fit items-center gap-3 rounded-full bg-brand px-6 py-3 text-sm font-bold text-white shadow-md transition duration-300 hover:bg-yellow-400 hover:text-brand">
+                            Read Full Message
+                            <i class="fas fa-arrow-right text-xs transition-transform duration-300 group-hover:translate-x-1"></i>
+                        </a>
+                    </div>
+                </article>
             @endforeach
         </div>
     </div>

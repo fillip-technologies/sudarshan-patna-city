@@ -33,7 +33,7 @@
                                     @if(Str::endsWith($data->tc_file, ['.jpg','.jpeg','.png']))
                                         <img src="{{ asset($data->tc_file) }}" alt="TC" class="w-20 h-16 object-cover rounded">
                                     @else
-                                        <a href="{{ asset($data->tc_file) }}" target="_blank" class="text-[#0045B5] hover:underline">View PDF</a>
+                                        <a href="{{ asset($data->tc_file) }}" target="_blank" class="text-brand hover:underline">View PDF</a>
                                     @endif
                                 @endif
                             </td>

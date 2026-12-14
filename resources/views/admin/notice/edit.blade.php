@@ -12,7 +12,7 @@
         <div>
             <label class="block mb-1 font-medium">Notice</label>
             {{-- Plain text box (no editor toolbar). Older formatted notices open as plain text; saving removes their formatting. --}}
-            <textarea name="notice" id="notice" rows="6" class="w-full border rounded p-2 focus:outline-none focus:ring-2 focus:ring-[#0045B5]/30">{{ old('notice', $notice->plainText()) }}</textarea>
+            <textarea name="notice" id="notice" rows="6" class="w-full border rounded p-2 focus:outline-none focus:ring-2 focus:ring-brand/30">{{ old('notice', $notice->plainText()) }}</textarea>
             <p class="mt-1 text-xs text-gray-500">Plain text. Press Enter for a new line.</p>
             @error('notice') <p class="text-red-500 text-sm">{{ $message }}</p> @enderror
         </div>
@@ -34,7 +34,7 @@
                     @endif
                     <div class="min-w-0 flex-1 text-sm">
                         <p class="font-medium">Current file</p>
-                        <a href="{{ asset($notice->link) }}" target="_blank" class="block truncate text-[#0045B5] underline">{{ basename($notice->link) }}</a>
+                        <a href="{{ asset($notice->link) }}" target="_blank" class="block truncate text-brand underline">{{ basename($notice->link) }}</a>
                     </div>
                     <label class="flex items-center gap-1 text-sm text-red-600">
                         <input type="checkbox" name="remove_attachment" value="1"> Remove
@@ -43,7 +43,7 @@
             @endif
 
             <input type="file" name="attachment" accept="image/jpeg,image/png,image/webp,image/gif,application/pdf"
-                class="block w-full rounded border p-2 text-sm file:mr-3 file:rounded file:border-0 file:bg-[#0045B5] file:px-3 file:py-1.5 file:text-white">
+                class="block w-full rounded border p-2 text-sm file:mr-3 file:rounded file:border-0 file:bg-brand file:px-3 file:py-1.5 file:text-white">
             <p class="mt-1 text-xs text-gray-500">JPG, PNG, WEBP, GIF or PDF, up to 10 MB.{{ $isFile ? ' Choosing a new file replaces the current one.' : '' }}</p>
             @error('attachment') <p class="text-red-500 text-sm">{{ $message }}</p> @enderror
         </div>
@@ -53,7 +53,7 @@
         <div>
             {{-- Every notice added here goes to the homepage "Notices" list and the Notices pages (type v). --}}
             <input type="hidden" name="type" value="v">
-            <p class="text-sm text-gray-500"><i class="fas fa-circle-info mr-1 text-[#0045B5]"></i>This notice will be shown in the homepage <strong>Notices</strong> list and on the Notices page.</p>
+            <p class="text-sm text-gray-500"><i class="fas fa-circle-info mr-1 text-brand"></i>This notice will be shown in the homepage <strong>Notices</strong> list and on the Notices page.</p>
         </div>
 
         <button class="px-4 py-2 bg-yellow-600 text-white rounded hover:bg-yellow-700">Update</button>

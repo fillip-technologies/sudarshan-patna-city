@@ -26,14 +26,14 @@ class HomeController extends Controller
         $hnews = HNews::where('type', 'h')->get();
         $vnews = HNews::where('type', 'v')->get();
         // dd($vnews);
-        $schoolevent = SchoolEvent::get()
+        $schoolevent = SchoolEvent::orderByDesc('published_on')->orderByDesc('id')->get()
             ->map(function ($event) {
                 return [
+                    'id' => $event->id,
                     'src' => asset($event->slider_img),
                     'title' => $event->title,
                     'date' => Carbon::parse($event->published_on)->format('F d, Y'),
                     'text' => $event->description,
-
                 ];
             });
 

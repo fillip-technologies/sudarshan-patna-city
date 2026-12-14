@@ -9,7 +9,7 @@
       <p class="text-sm text-gray-600 tracking-wider uppercase mb-2">
         OUR ALUMNI AND THEIR EXPERIENCES
       </p>
-      <h1 class="text-4xl md:text-5xl text-[#0045B5]">
+      <h1 class="text-4xl md:text-5xl text-brand">
         See Yourself Here
       </h1>
     </div>

@@ -8,7 +8,7 @@
 --}}
 @section('content')
 @php
-    $ratingColor = ['Excellent' => 'bg-green-500', 'Very Good' => 'bg-emerald-400', 'Good' => 'bg-[#0045B5]', 'Average' => 'bg-yellow-400', 'Poor' => 'bg-red-500'];
+    $ratingColor = ['Excellent' => 'bg-green-500', 'Very Good' => 'bg-emerald-400', 'Good' => 'bg-brand', 'Average' => 'bg-yellow-400', 'Poor' => 'bg-red-500'];
     $texts = fn ($f) => array_filter([
         'Suggestions for Improvement' => $f->suggestions,
         'Additional Comments or Questions' => $f->comments,
@@ -52,13 +52,13 @@
                     </div>
 
                     <div class="mt-3 space-y-1 text-sm">
-                        <a href="mailto:{{ $f->email }}" class="flex items-center gap-2 break-all text-[#0045B5] hover:underline"><i class="fas fa-envelope w-4 text-gray-400"></i>{{ $f->email }}</a>
-                        <a href="tel:{{ $f->phone }}" class="flex items-center gap-2 text-[#0045B5] hover:underline"><i class="fas fa-phone w-4 text-gray-400"></i>{{ $f->phone }}</a>
+                        <a href="mailto:{{ $f->email }}" class="flex items-center gap-2 break-all text-brand hover:underline"><i class="fas fa-envelope w-4 text-gray-400"></i>{{ $f->email }}</a>
+                        <a href="tel:{{ $f->phone }}" class="flex items-center gap-2 text-brand hover:underline"><i class="fas fa-phone w-4 text-gray-400"></i>{{ $f->phone }}</a>
                     </div>
 
                     <div class="mt-3 flex flex-wrap gap-1.5 text-xs">
                         <span class="rounded bg-gray-100 px-2 py-0.5 text-gray-700">{{ $f->you_are }}</span>
-                        <span class="rounded bg-[#0045B5]/10 px-2 py-0.5 text-[#0045B5]">{{ $f->feedback_type }}</span>
+                        <span class="rounded bg-brand/10 px-2 py-0.5 text-brand">{{ $f->feedback_type }}</span>
                         <span class="rounded bg-yellow-100 px-2 py-0.5 text-yellow-800">{{ $f->area }}</span>
                         <span class="rounded px-2 py-0.5 {{ $f->consent_follow_up ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500' }}">Follow-up: {{ $f->consent_follow_up ? 'Yes' : 'No' }}</span>
                     </div>
@@ -98,8 +98,8 @@
                             <td class="px-4 py-3 text-gray-500">{{ $i + 1 }}</td>
                             <td class="px-4 py-3">
                                 <p class="font-semibold text-gray-800">{{ $f->name }}</p>
-                                <a href="mailto:{{ $f->email }}" class="block break-all text-xs text-[#0045B5] hover:underline">{{ $f->email }}</a>
-                                <a href="tel:{{ $f->phone }}" class="block text-xs text-[#0045B5] hover:underline">{{ $f->phone }}</a>
+                                <a href="mailto:{{ $f->email }}" class="block break-all text-xs text-brand hover:underline">{{ $f->email }}</a>
+                                <a href="tel:{{ $f->phone }}" class="block text-xs text-brand hover:underline">{{ $f->phone }}</a>
                             </td>
                             <td class="px-4 py-3">
                                 <span class="rounded px-2 py-0.5 text-xs font-semibold text-white {{ $ratingColor[$f->satisfaction] ?? 'bg-gray-400' }}">{{ $f->satisfaction }}</span>
