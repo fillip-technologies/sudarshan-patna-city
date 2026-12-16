@@ -3,73 +3,79 @@
 @section('title', 'Manage Hero Slider')
 
 @section('content')
-<div class="content-wrapper">
-    <div class="container mx-auto px-6 py-6">
-        <div class="flex flex-wrap justify-between items-center gap-4 mb-4">
-            <div>
-                <h4 class="text-xl font-semibold text-gray-800">Hero Video &amp; Slider Media</h4>
-                <p class="text-sm text-gray-500 mt-1">
-                    When a Hero Video (MP4/WebM) is uploaded here, the homepage hero plays only the video. If no video exists, the homepage displays slider images.
-                </p>
+<div class="mx-auto max-w-7xl space-y-6">
+    <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+            <h2 class="text-2xl font-extrabold tracking-tight text-slate-800">Hero Video &amp; Slider Media</h2>
+            <p class="mt-1 text-sm text-slate-500">
+                When a Hero Video (MP4/WebM) is uploaded here, the homepage hero plays only the video. Otherwise, it displays slider images.
+            </p>
+        </div>
+        <a href="{{ route('admin.slider.create') }}"
+            class="inline-flex items-center gap-2 rounded-xl bg-brand px-5 py-2.5 text-sm font-bold text-white shadow-md shadow-brand/20 transition hover:-translate-y-0.5 hover:bg-yellow-400 hover:text-brand">
+            <i class="fas fa-cloud-arrow-up text-xs"></i>
+            <span>Upload New Media</span>
+        </a>
+    </div>
+
+    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        @forelse ($sliders as $slider)
+            @php
+                $isVideo = (bool) preg_match('/\.(mp4|webm|ogg|mov|m4v)$/i', $slider->slider_img ?? '');
+            @endphp
+            <div class="group flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-brand/10 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-brand/10">
+                <div class="relative aspect-[16/10] overflow-hidden bg-slate-900">
+                    @if ($isVideo)
+                        <video src="{{ asset($slider->slider_img) }}" controls muted loop playsinline preload="metadata"
+                            class="h-full w-full object-cover"></video>
+                        <span class="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-yellow-400 px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-brand shadow">
+                            <i class="fas fa-video text-[9px]"></i> Hero Video
+                        </span>
+                    @else
+                        <img src="{{ asset($slider->slider_img) }}" alt="{{ $slider->title ?: 'Slider Image' }}"
+                            class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
+                        <span class="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-brand px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-white shadow">
+                            <i class="fas fa-image text-[9px]"></i> Slide Image
+                        </span>
+                    @endif
+                </div>
+
+                <div class="flex-1 p-5">
+                    <h3 class="truncate text-base font-bold text-slate-800">
+                        {{ $slider->title ?: ($isVideo ? 'Hero Video' : 'Slider Image') }}
+                    </h3>
+                    @if ($slider->description)
+                        <p class="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-500">
+                            {{ Str::limit($slider->description, 80) }}
+                        </p>
+                    @else
+                        <p class="mt-1.5 text-xs italic text-slate-400">No description added</p>
+                    @endif
+                </div>
+
+                <div class="flex items-center justify-between gap-2 border-t border-slate-100 bg-[#F5F8FD]/50 px-5 py-3">
+                    <a href="{{ route('admin.slider.edit', $slider->id) }}"
+                        class="inline-flex items-center gap-1.5 rounded-lg bg-amber-50 px-3 py-1.5 text-xs font-bold text-amber-700 ring-1 ring-amber-200 transition hover:bg-yellow-400 hover:text-brand">
+                        <i class="fas fa-pen text-[10px]"></i> Edit
+                    </a>
+                    <form action="{{ route('admin.slider.destroy', $slider->id) }}" method="POST">
+                        @csrf @method('DELETE')
+                        <button type="submit" onclick="return confirm('Delete this hero media?')"
+                            class="inline-flex items-center gap-1.5 rounded-lg bg-red-50 px-3 py-1.5 text-xs font-bold text-red-600 ring-1 ring-red-200 transition hover:bg-red-600 hover:text-white">
+                            <i class="fas fa-trash text-[10px]"></i> Delete
+                        </button>
+                    </form>
+                </div>
             </div>
-            <a href="{{ route('admin.slider.create') }}"
-               class="px-4 py-2 bg-brand text-white text-sm rounded-lg hover:bg-brand/90 transition">
-               Upload New
-            </a>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 mt-6">
-            @forelse($sliders as $slider)
-                @php
-                    $isVideo = (bool) preg_match('/\.(mp4|webm|ogg|mov|m4v)$/i', $slider->slider_img ?? '');
-                @endphp
-                <div class="bg-white rounded-xl shadow hover:shadow-lg overflow-hidden transition flex flex-col">
-                    <div class="relative">
-                        @if ($isVideo)
-                            <video src="{{ asset($slider->slider_img) }}" controls muted loop playsinline preload="metadata"
-                                   class="w-full h-44 object-cover bg-black"></video>
-                            <span class="absolute top-2 left-2 rounded-full bg-yellow-400 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-brand shadow">
-                                Hero Video
-                            </span>
-                        @else
-                            <img src="{{ asset($slider->slider_img) }}"
-                                 alt="Slider Image"
-                                 class="w-full h-44 object-cover">
-                            <span class="absolute top-2 left-2 rounded-full bg-brand px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-white shadow">
-                                Slide Image
-                            </span>
-                        @endif
-                    </div>
-
-                    <div class="p-4 flex-1">
-                        <h6 class="font-semibold text-gray-800">{{ $slider->title ?: ($isVideo ? 'Hero Video' : 'Slider Image') }}</h6>
-                        @if ($slider->description)
-                            <p class="text-gray-600 text-sm mt-1">
-                                {{ Str::limit($slider->description, 60) }}
-                            </p>
-                        @endif
-                    </div>
-
-                    <div class="px-4 pb-4 flex justify-between items-center">
-                        <a href="{{ route('admin.slider.edit', $slider->id) }}"
-                           class="px-3 py-1 bg-yellow-500 text-white text-xs rounded hover:bg-yellow-600 transition">
-                           Edit
-                        </a>
-                        <form action="{{ route('admin.slider.destroy', $slider->id) }}" method="POST">
-                            @csrf @method('DELETE')
-                            <button class="px-3 py-1 bg-red-500 text-white text-xs rounded hover:bg-red-600 transition"
-                                    onclick="return confirm('Delete this hero media?')">
-                                Delete
-                            </button>
-                        </form>
-                    </div>
-                </div>
-            @empty
-                <div class="col-span-full rounded-xl bg-white p-8 text-center text-gray-500 shadow">
-                    No hero media uploaded yet. Click <strong>Upload New</strong> to add a hero video or slider image.
-                </div>
-            @endforelse
-        </div>
+        @empty
+            <div class="col-span-full rounded-2xl bg-white p-12 text-center shadow-sm ring-1 ring-brand/10">
+                <span class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-brand/10 text-xl text-brand">
+                    <i class="fas fa-images"></i>
+                </span>
+                <p class="mt-4 text-sm font-semibold text-slate-700">No hero media uploaded yet</p>
+                <p class="mt-1 text-xs text-slate-400">Click <strong>Upload New Media</strong> to add a hero video or slider image.</p>
+            </div>
+        @endforelse
     </div>
 </div>
 @endsection

@@ -6,92 +6,109 @@
 @section('content')
 @php use App\Models\AdmissionRegistration as Reg; @endphp
 
-<div class="mx-auto max-w-7xl">
-    <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+<div class="mx-auto max-w-7xl space-y-6">
+    <div class="flex flex-wrap items-center justify-between gap-4">
         <div>
-            <h1 class="text-2xl font-bold text-gray-800">Online Registrations</h1>
-            <p class="text-sm text-gray-500">{{ $registrations->count() }} {{ Str::plural('registration', $registrations->count()) }}{{ $status ? ' with status "' . $status . '"' : '' }}, newest first</p>
+            <h1 class="text-2xl font-extrabold tracking-tight text-slate-800">Online Registrations</h1>
+            <p class="mt-1 text-sm text-slate-500">
+                {{ $registrations->count() }} {{ Str::plural('registration', $registrations->count()) }}{{ $status ? ' with status "' . $status . '"' : '' }}, newest first
+            </p>
         </div>
         <button type="button" onclick="exportToExcel()" @disabled($registrations->isEmpty())
-            class="inline-flex items-center gap-2 rounded-lg bg-green-600 px-4 py-2 text-sm font-semibold text-white hover:bg-green-700 disabled:cursor-not-allowed disabled:opacity-50">
-            <i class="fas fa-file-excel"></i> Export to Excel
+            class="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-50">
+            <i class="fas fa-file-excel text-xs"></i> Export to Excel
         </button>
     </div>
 
-    @if (session('success'))
-        <div class="mb-4 rounded-lg border border-green-200 bg-green-50 px-4 py-2 text-sm text-green-700">{{ session('success') }}</div>
-    @endif
-
     {{-- Status filter --}}
-    <div class="mb-5 flex flex-wrap gap-2">
+    <div class="flex flex-wrap gap-2">
         <a href="{{ route('admin.registrations.index') }}"
-            class="rounded-full px-4 py-1.5 text-sm font-semibold {{ !$status ? 'bg-brand text-white' : 'bg-white text-gray-600 shadow hover:bg-gray-50' }}">
-            All <span class="ml-1 opacity-70">{{ $counts->sum() }}</span>
+            class="inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold transition {{ !$status ? 'bg-brand text-white shadow-md shadow-brand/20' : 'bg-white text-slate-600 ring-1 ring-brand/10 hover:bg-brand/5 hover:text-brand' }}">
+            <span>All</span>
+            <span class="rounded-full px-2 py-0.5 text-[11px] {{ !$status ? 'bg-yellow-400 text-brand' : 'bg-[#F5F8FD] text-slate-500' }}">{{ $counts->sum() }}</span>
         </a>
         @foreach (Reg::STATUSES as $s)
             <a href="{{ route('admin.registrations.index', ['status' => $s]) }}"
-                class="rounded-full px-4 py-1.5 text-sm font-semibold {{ $status === $s ? 'bg-brand text-white' : 'bg-white text-gray-600 shadow hover:bg-gray-50' }}">
-                {{ $s }} <span class="ml-1 opacity-70">{{ $counts[$s] ?? 0 }}</span>
+                class="inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold transition {{ $status === $s ? 'bg-brand text-white shadow-md shadow-brand/20' : 'bg-white text-slate-600 ring-1 ring-brand/10 hover:bg-brand/5 hover:text-brand' }}">
+                <span>{{ $s }}</span>
+                <span class="rounded-full px-2 py-0.5 text-[11px] {{ $status === $s ? 'bg-yellow-400 text-brand' : 'bg-[#F5F8FD] text-slate-500' }}">{{ $counts[$s] ?? 0 }}</span>
             </a>
         @endforeach
     </div>
 
     @if ($registrations->isEmpty())
-        <div class="rounded-xl bg-white p-10 text-center text-gray-500 shadow">
-            <i class="fas fa-user-plus text-3xl text-gray-300"></i>
-            <p class="mt-3">No registrations yet.</p>
+        <div class="rounded-2xl bg-white p-12 text-center shadow-sm ring-1 ring-brand/10">
+            <span class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-brand/10 text-xl text-brand">
+                <i class="fas fa-user-plus"></i>
+            </span>
+            <p class="mt-4 text-sm font-semibold text-slate-700">No registrations yet</p>
         </div>
     @else
-        <div class="overflow-x-auto rounded-xl bg-white shadow">
-            <table class="w-full min-w-[56rem] text-sm">
-                <thead class="bg-gray-50 text-left text-xs uppercase tracking-wide text-gray-500">
-                    <tr>
-                        <th class="px-4 py-3">Reg. No.</th>
-                        <th class="px-4 py-3">Student</th>
-                        <th class="px-4 py-3">Class / Session</th>
-                        <th class="px-4 py-3">Parent</th>
-                        <th class="px-4 py-3">Status</th>
-                        <th class="px-4 py-3">Date</th>
-                        <th class="px-4 py-3 text-right">Actions</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach ($registrations as $r)
-                        <tr class="border-t align-middle hover:bg-gray-50">
-                            <td class="px-4 py-3 font-mono text-xs font-bold text-brand">{{ $r->registration_no }}</td>
-                            <td class="px-4 py-3">
-                                <div class="flex items-center gap-3">
-                                    @if ($r->photo)
-                                        <img src="{{ asset($r->photo) }}" alt="" class="h-10 w-10 rounded-full object-cover">
-                                    @else
-                                        <span class="flex h-10 w-10 items-center justify-center rounded-full bg-brand/10 text-brand"><i class="fas fa-user"></i></span>
-                                    @endif
-                                    <div>
-                                        <p class="font-semibold text-gray-800">{{ $r->student_name }}</p>
-                                        <p class="text-xs text-gray-500">{{ $r->gender }} · DOB {{ $r->dob?->format('d M Y') }}</p>
-                                    </div>
-                                </div>
-                            </td>
-                            <td class="px-4 py-3"><span class="font-semibold">{{ $r->class }}</span><br><span class="text-xs text-gray-500">{{ $r->session }}</span></td>
-                            <td class="px-4 py-3">
-                                <p class="text-gray-800">{{ $r->father_name }}</p>
-                                <a href="tel:{{ $r->father_mobile }}" class="text-xs text-brand hover:underline">{{ $r->father_mobile }}</a>
-                            </td>
-                            <td class="px-4 py-3"><span class="rounded-full px-2.5 py-1 text-xs font-semibold {{ Reg::STATUS_COLORS[$r->status] ?? 'bg-gray-100 text-gray-600' }}">{{ $r->status }}</span></td>
-                            <td class="px-4 py-3 text-xs text-gray-500">{{ $r->created_at->format('d M Y') }}<br>{{ $r->created_at->format('H:i') }}</td>
-                            <td class="px-4 py-3">
-                                <div class="flex justify-end gap-2">
-                                    <a href="{{ route('admin.registrations.show', $r->id) }}" title="View" class="rounded bg-brand px-3 py-1.5 text-white hover:bg-brand/90"><i class="fas fa-eye"></i></a>
-                                    <form action="{{ route('admin.registrations.destroy', $r->id) }}" method="POST">
-                                        @csrf @method('DELETE')
-                                        <button type="submit" onclick="return confirm('Delete this registration?')" title="Delete" class="rounded bg-red-600 px-3 py-1.5 text-white hover:bg-red-700"><i class="fas fa-trash"></i></button>
-                                    </form>
-                                </div>
-                            </td>
+        <div class="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-brand/10">
+            <div class="overflow-x-auto">
+                <table class="w-full min-w-[56rem] text-sm">
+                    <thead class="bg-[#F5F8FD] text-left text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                        <tr>
+                            <th class="px-5 py-3.5">Reg. No.</th>
+                            <th class="px-5 py-3.5">Student</th>
+                            <th class="px-5 py-3.5">Class / Session</th>
+                            <th class="px-5 py-3.5">Parent</th>
+                            <th class="px-5 py-3.5">Status</th>
+                            <th class="px-5 py-3.5">Date</th>
+                            <th class="px-5 py-3.5 text-right">Actions</th>
                         </tr>
-                    @endforeach
-                </tbody>
-            </table>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        @foreach ($registrations as $r)
+                            <tr class="align-middle transition hover:bg-[#F5F8FD]/60">
+                                <td class="px-5 py-4 font-mono text-xs font-extrabold text-brand">{{ $r->registration_no }}</td>
+                                <td class="px-5 py-4">
+                                    <div class="flex items-center gap-3">
+                                        @if ($r->photo)
+                                            <img src="{{ asset($r->photo) }}" alt="" class="h-10 w-10 rounded-full object-cover ring-2 ring-brand/15">
+                                        @else
+                                            <span class="flex h-10 w-10 items-center justify-center rounded-full bg-brand/10 text-brand"><i class="fas fa-user text-xs"></i></span>
+                                        @endif
+                                        <div>
+                                            <p class="font-bold text-slate-800">{{ $r->student_name }}</p>
+                                            <p class="text-xs text-slate-400">{{ $r->gender }} &middot; DOB {{ $r->dob?->format('d M Y') }}</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-5 py-4">
+                                    <span class="font-semibold text-slate-800">{{ $r->class }}</span><br>
+                                    <span class="text-xs text-slate-400">{{ $r->session }}</span>
+                                </td>
+                                <td class="px-5 py-4">
+                                    <p class="font-medium text-slate-800">{{ $r->father_name }}</p>
+                                    <a href="tel:{{ $r->father_mobile }}" class="text-xs font-semibold text-brand hover:underline">{{ $r->father_mobile }}</a>
+                                </td>
+                                <td class="px-5 py-4">
+                                    <span class="inline-flex rounded-full px-3 py-1 text-[11px] font-bold {{ Reg::STATUS_COLORS[$r->status] ?? 'bg-slate-100 text-slate-600' }}">{{ $r->status }}</span>
+                                </td>
+                                <td class="whitespace-nowrap px-5 py-4 text-xs text-slate-400">
+                                    {{ $r->created_at->format('d M Y') }}<br>{{ $r->created_at->format('H:i') }}
+                                </td>
+                                <td class="px-5 py-4">
+                                    <div class="flex justify-end gap-2">
+                                        <a href="{{ route('admin.registrations.show', $r->id) }}" title="View Details"
+                                            class="inline-flex items-center gap-1.5 rounded-lg bg-brand/10 px-3 py-1.5 text-xs font-bold text-brand transition hover:bg-brand hover:text-white">
+                                            <i class="fas fa-eye text-[10px]"></i> View
+                                        </a>
+                                        <form action="{{ route('admin.registrations.destroy', $r->id) }}" method="POST">
+                                            @csrf @method('DELETE')
+                                            <button type="submit" onclick="return confirm('Delete this registration?')" title="Delete"
+                                                class="inline-flex items-center justify-center rounded-lg bg-red-50 px-3 py-1.5 text-xs font-bold text-red-600 ring-1 ring-red-200 transition hover:bg-red-600 hover:text-white">
+                                                <i class="fas fa-trash text-[10px]"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
         </div>
 
         {{-- Hidden: every field, for the Excel export --}}

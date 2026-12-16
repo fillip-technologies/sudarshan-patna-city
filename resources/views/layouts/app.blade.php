@@ -105,10 +105,11 @@
     --}}
     @php
         $readyPages = array_merge(
-            ['/', '/about-school', '/mission-vision', '/founder-message', '/manager-message', '/principal-message',
+            ['/', '/about-school', '/mission-vision', '/founder-message', '/managing-trustee-message', '/manager-message', '/principal-message',
              '/gallery-view', '/notices', '/events', '/contact', '/feedback', '/careers',
              '/admission-overview', '/admission-enquiry', '/online-registration'],
-            array_values(array_map(fn ($f) => '/' . $f['slug'], array_filter(include resource_path('data/facilities.php'), fn ($f) => empty($f['hidden']))))
+            array_values(array_map(fn ($f) => '/' . $f['slug'], array_filter(include resource_path('data/facilities.php'), fn ($f) => empty($f['hidden'])))),
+            array_map(fn ($a) => '/' . $a['slug'], include resource_path('data/academics.php'))   // Academics pages (2026-12-16)
         );
     @endphp
     <div id="comingSoonToast" role="status" aria-live="polite"

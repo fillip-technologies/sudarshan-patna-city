@@ -3,63 +3,64 @@
 @section('title', 'Change Password')
 
 @section('content')
-<div class="content-wrapper min-h-screen bg-gray-100 py-8">
-    <div class="container mx-auto px-4">
-        <h2 class="text-2xl font-semibold mb-6 text-gray-800">Change Password</h2>
+<div class="mx-auto max-w-2xl">
+    <div class="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-brand/10">
+        <div class="border-b border-slate-100 bg-gradient-to-r from-brand to-brand-dark px-6 py-5 text-white">
+            <h2 class="flex items-center gap-2.5 text-lg font-extrabold">
+                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-yellow-400 text-sm text-brand">
+                    <i class="fas fa-shield-halved"></i>
+                </span>
+                Account Security — Change Password
+            </h2>
+            <p class="mt-1 text-xs text-blue-100/85">Update your administrator login password regularly to keep the portal secure.</p>
+        </div>
 
-        @if(session('status'))
-            <div class="mb-4 p-3 rounded-md bg-green-100 text-green-700">
-                {{ session('status') }}
-            </div>
-        @endif
+        <div class="p-6 sm:p-8">
+            @if (session('status'))
+                <div class="mb-5 flex items-center gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800">
+                    <i class="fas fa-check-circle text-emerald-600"></i>
+                    <span>{{ session('status') }}</span>
+                </div>
+            @endif
 
-        @if($errors->any())
-            <div class="mb-4 p-3 rounded-md bg-red-100 text-red-700">
-                <ul class="list-disc list-inside">
-                    @foreach($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                    @endforeach
-                </ul>
-            </div>
-        @endif
+            <form method="POST" action="{{ route('admin.password.update') }}" class="space-y-5">
+                @csrf
 
-        <form method="POST" action="{{ route('admin.password.update') }}" 
-              class="bg-white p-6 rounded-lg shadow-md space-y-6">
-            @csrf
+                <div>
+                    <label for="current_password" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-600">
+                        Current Password
+                    </label>
+                    <input id="current_password" type="password" name="current_password" required autofocus
+                        class="w-full rounded-xl border border-slate-200 bg-[#F5F8FD]/60 px-4 py-3 text-sm font-medium text-slate-800 transition focus:border-brand focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand/10" />
+                </div>
 
-            <div>
-                <label for="current_password" class="block text-sm font-medium text-gray-700 mb-1">
-                    Current Password
-                </label>
-                <input id="current_password" type="password" name="current_password" required autofocus
-                       class="w-half border-gray-300 rounded-lg shadow-sm focus:ring-brand focus:border-brand" />
-            </div>
+                <div>
+                    <label for="password" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-600">
+                        New Password
+                    </label>
+                    <input id="password" type="password" name="password" required
+                        onkeyup="checkStrength(this.value)"
+                        class="w-full rounded-xl border border-slate-200 bg-[#F5F8FD]/60 px-4 py-3 text-sm font-medium text-slate-800 transition focus:border-brand focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand/10" />
+                    <div id="strengthMessage" class="mt-1.5 text-xs font-bold"></div>
+                </div>
 
-            <div>
-                <label for="password" class="block text-sm font-medium text-gray-700 mb-1">
-                    New Password
-                </label>
-                <input id="password" type="password" name="password" required 
-                       onkeyup="checkStrength(this.value)"
-                       class="w-full border-gray-300 rounded-lg shadow-sm focus:ring-brand focus:border-brand" />
-                <div id="strengthMessage" class="mt-1 text-sm font-semibold"></div>
-            </div>
+                <div>
+                    <label for="password_confirmation" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-600">
+                        Confirm New Password
+                    </label>
+                    <input id="password_confirmation" type="password" name="password_confirmation" required
+                        class="w-full rounded-xl border border-slate-200 bg-[#F5F8FD]/60 px-4 py-3 text-sm font-medium text-slate-800 transition focus:border-brand focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand/10" />
+                </div>
 
-            <div>
-                <label for="password_confirmation" class="block text-sm font-medium text-gray-700 mb-1">
-                    Confirm New Password
-                </label>
-                <input id="password_confirmation" type="password" name="password_confirmation" required
-                       class="w-full border-gray-300 rounded-lg shadow-sm focus:ring-brand focus:border-brand" />
-            </div>
-
-            <div>
-                <button type="submit" 
-                        class="px-4 py-2 bg-brand text-white rounded-lg shadow hover:bg-brand/90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand">
-                    Change Password
-                </button>
-            </div>
-        </form>
+                <div class="pt-2">
+                    <button type="submit"
+                        class="inline-flex items-center gap-2 rounded-xl bg-brand px-6 py-3 text-sm font-bold text-white shadow-md shadow-brand/20 transition hover:bg-yellow-400 hover:text-brand">
+                        <i class="fas fa-key text-xs"></i>
+                        <span>Update Password</span>
+                    </button>
+                </div>
+            </form>
+        </div>
     </div>
 </div>
 
@@ -73,19 +74,19 @@ function checkStrength(password) {
     if (/[0-9]/.test(password)) strength++;
     if (/[^A-Za-z0-9]/.test(password)) strength++;
 
-    strengthMessage.className = "mt-1 text-sm font-semibold";
+    strengthMessage.className = "mt-1.5 text-xs font-bold";
 
     if (strength === 0) {
         strengthMessage.textContent = '';
     } else if (strength <= 2) {
-        strengthMessage.textContent = 'Weak';
+        strengthMessage.textContent = 'Strength: Weak';
         strengthMessage.classList.add("text-red-600");
     } else if (strength === 3) {
-        strengthMessage.textContent = 'Medium';
-        strengthMessage.classList.add("text-yellow-500");
+        strengthMessage.textContent = 'Strength: Medium';
+        strengthMessage.classList.add("text-yellow-600");
     } else {
-        strengthMessage.textContent = 'Strong';
-        strengthMessage.classList.add("text-green-600");
+        strengthMessage.textContent = 'Strength: Strong';
+        strengthMessage.classList.add("text-emerald-600");
     }
 }
 </script>

@@ -37,10 +37,8 @@ class HomeController extends Controller
                 ];
             });
 
-        // Gallery Highlights shows the first 10 photos; entries can hold one photo each, so load enough of them
-        $galleries = Gallery::orderBy('created_at', 'desc')
-            ->take(20)
-            ->get();
+        // Load gallery entries for the homepage Gallery Highlights pagination (4 rows x 4 cols = 16 per page)
+        $galleries = Gallery::orderBy('created_at', 'desc')->get();
 
 
         $alumni = AlumniShow::take(10)->get()->map(function ($alumnus) {

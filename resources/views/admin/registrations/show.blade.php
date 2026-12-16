@@ -17,52 +17,63 @@
     ];
 @endphp
 
-<div class="mx-auto max-w-6xl">
-    <div class="mb-5 flex flex-wrap items-center justify-between gap-3 print:hidden">
-        <a href="{{ route('admin.registrations.index') }}" class="inline-flex items-center gap-2 text-sm font-semibold text-brand hover:underline"><i class="fas fa-arrow-left"></i> All registrations</a>
+<div class="mx-auto max-w-6xl space-y-6">
+    <div class="flex flex-wrap items-center justify-between gap-3 print:hidden">
+        <a href="{{ route('admin.registrations.index') }}"
+            class="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-bold text-brand shadow-sm ring-1 ring-brand/15 transition hover:bg-brand hover:text-white">
+            <i class="fas fa-arrow-left text-[10px]"></i> All Registrations
+        </a>
         <div class="flex gap-2">
-            <button type="button" onclick="window.print()" class="rounded-lg bg-white px-4 py-2 text-sm font-semibold text-gray-700 shadow hover:bg-gray-50"><i class="fas fa-print mr-1"></i> Print</button>
+            <button type="button" onclick="window.print()"
+                class="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2 text-xs font-bold text-slate-700 shadow-sm ring-1 ring-slate-200 transition hover:bg-slate-50">
+                <i class="fas fa-print"></i> Print
+            </button>
             <form action="{{ route('admin.registrations.destroy', $r->id) }}" method="POST">
                 @csrf @method('DELETE')
-                <button type="submit" onclick="return confirm('Delete this registration?')" class="rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-700"><i class="fas fa-trash mr-1"></i> Delete</button>
+                <button type="submit" onclick="return confirm('Delete this registration?')"
+                    class="inline-flex items-center gap-2 rounded-xl bg-red-600 px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-red-700">
+                    <i class="fas fa-trash"></i> Delete
+                </button>
             </form>
         </div>
     </div>
 
-    @if (session('success'))
-        <div class="mb-4 rounded-lg border border-green-200 bg-green-50 px-4 py-2 text-sm text-green-700">{{ session('success') }}</div>
-    @endif
-
-    <div class="grid gap-6 lg:grid-cols-[1fr_20rem]">
-        <div class="overflow-hidden rounded-xl bg-white shadow">
-            <div class="flex items-center gap-4 border-b bg-gray-50 p-5">
+    <div class="grid gap-6 lg:grid-cols-[1fr_21rem]">
+        <div class="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-brand/10">
+            <div class="flex flex-wrap items-center gap-4 border-b border-slate-100 bg-gradient-to-r from-brand to-brand-dark p-6 text-white">
                 @if ($r->photo)
-                    <a href="{{ asset($r->photo) }}" target="_blank"><img src="{{ asset($r->photo) }}" alt="" class="h-20 w-16 rounded-lg object-cover ring-2 ring-white shadow"></a>
+                    <a href="{{ asset($r->photo) }}" target="_blank">
+                        <img src="{{ asset($r->photo) }}" alt="" class="h-20 w-16 rounded-xl object-cover shadow-md ring-2 ring-yellow-400">
+                    </a>
                 @else
-                    <span class="flex h-20 w-16 items-center justify-center rounded-lg bg-brand/10 text-2xl text-brand"><i class="fas fa-user"></i></span>
+                    <span class="flex h-20 w-16 items-center justify-center rounded-xl bg-white/10 text-2xl text-yellow-300 ring-1 ring-white/20">
+                        <i class="fas fa-user"></i>
+                    </span>
                 @endif
-                <div>
-                    <h1 class="text-xl font-bold text-gray-800">{{ $r->student_name }}</h1>
-                    <p class="font-mono text-sm font-bold text-brand">{{ $r->registration_no }}</p>
-                    <p class="text-xs text-gray-500">Submitted {{ $r->created_at->format('d M Y, H:i') }}</p>
+                <div class="min-w-0 flex-1">
+                    <h1 class="text-xl font-extrabold text-white">{{ $r->student_name }}</h1>
+                    <p class="mt-0.5 font-mono text-sm font-bold text-yellow-300">{{ $r->registration_no }}</p>
+                    <p class="mt-0.5 text-xs text-blue-100/80">Submitted {{ $r->created_at->format('d M Y, H:i') }}</p>
                 </div>
-                <span class="ml-auto rounded-full px-3 py-1 text-xs font-semibold {{ Reg::STATUS_COLORS[$r->status] ?? 'bg-gray-100 text-gray-600' }}">{{ $r->status }}</span>
+                <span class="rounded-full px-3.5 py-1 text-xs font-extrabold shadow {{ Reg::STATUS_COLORS[$r->status] ?? 'bg-white text-slate-700' }}">
+                    {{ $r->status }}
+                </span>
             </div>
-            <div class="divide-y">
+            <div class="divide-y divide-slate-100">
                 @foreach ($groups as $title => $fields)
-                    <div class="p-5">
-                        <h2 class="mb-3 text-xs font-bold uppercase tracking-wider text-gray-500">{{ $title }}</h2>
+                    <div class="p-6">
+                        <h2 class="mb-3 text-[11px] font-extrabold uppercase tracking-[0.2em] text-yellow-600">{{ $title }}</h2>
                         <dl class="grid gap-x-6 gap-y-3 sm:grid-cols-2">
                             @foreach ($fields as $label => $value)
                                 <div class="{{ $label === 'Address' ? 'sm:col-span-2' : '' }}">
-                                    <dt class="text-xs text-gray-500">{{ $label }}</dt>
-                                    <dd class="whitespace-pre-line break-words font-medium text-gray-800">
+                                    <dt class="text-xs text-slate-400">{{ $label }}</dt>
+                                    <dd class="mt-0.5 whitespace-pre-line break-words text-sm font-semibold text-slate-800">
                                         @if ($value && str_contains($label, 'Mobile'))
                                             <a href="tel:{{ $value }}" class="text-brand hover:underline">{{ $value }}</a>
                                         @elseif ($value && $label === 'Email')
                                             <a href="mailto:{{ $value }}" class="text-brand hover:underline">{{ $value }}</a>
                                         @else
-                                            {{ $value ?: '-' }}
+                                            {{ $value ?: '—' }}
                                         @endif
                                     </dd>
                                 </div>
@@ -74,20 +85,29 @@
         </div>
 
         {{-- Status + note --}}
-        <form action="{{ route('admin.registrations.update', $r->id) }}" method="POST" class="self-start rounded-xl bg-white p-5 shadow print:hidden">
+        <form action="{{ route('admin.registrations.update', $r->id) }}" method="POST"
+            class="self-start rounded-2xl bg-white p-6 shadow-sm ring-1 ring-brand/10 print:hidden">
             @csrf @method('PUT')
-            <h2 class="font-bold text-gray-800">Update Status</h2>
+            <h2 class="text-base font-extrabold text-slate-800">Update Status</h2>
+            <p class="mt-1 text-xs text-slate-400">Set current admission review status and internal note.</p>
+
             <div class="mt-4 grid grid-cols-2 gap-2">
                 @foreach (Reg::STATUSES as $s)
                     <label class="cursor-pointer">
                         <input type="radio" name="status" value="{{ $s }}" class="peer sr-only" @checked($r->status === $s)>
-                        <span class="block rounded-lg border-2 border-gray-200 py-2 text-center text-sm font-semibold text-gray-600 peer-checked:border-brand peer-checked:bg-brand peer-checked:text-white">{{ $s }}</span>
+                        <span class="block rounded-xl border border-slate-200 bg-[#F5F8FD]/50 py-2.5 text-center text-xs font-bold text-slate-600 transition peer-checked:border-brand peer-checked:bg-brand peer-checked:text-white peer-checked:shadow-sm">{{ $s }}</span>
                     </label>
                 @endforeach
             </div>
-            <label for="admin_note" class="mt-4 block text-xs font-bold uppercase tracking-wider text-gray-500">Internal Note</label>
-            <textarea id="admin_note" name="admin_note" rows="5" maxlength="2000" placeholder="e.g. Called parent, visit on Monday" class="mt-1 w-full rounded-lg border border-gray-300 p-3 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20">{{ old('admin_note', $r->admin_note) }}</textarea>
-            <button type="submit" class="mt-3 w-full rounded-lg bg-brand py-2.5 text-sm font-semibold text-white hover:bg-brand/90">Save</button>
+
+            <label for="admin_note" class="mt-5 block text-xs font-bold uppercase tracking-wider text-slate-500">Internal Note</label>
+            <textarea id="admin_note" name="admin_note" rows="5" maxlength="2000" placeholder="e.g. Called parent, visit on Monday"
+                class="mt-1.5 w-full rounded-xl border border-slate-200 bg-[#F5F8FD]/60 p-3 text-sm font-medium text-slate-800 focus:border-brand focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand/10">{{ old('admin_note', $r->admin_note) }}</textarea>
+
+            <button type="submit"
+                class="mt-4 w-full rounded-xl bg-brand py-3 text-sm font-bold text-white shadow-md shadow-brand/20 transition hover:bg-yellow-400 hover:text-brand">
+                Save Changes
+            </button>
         </form>
     </div>
 </div>

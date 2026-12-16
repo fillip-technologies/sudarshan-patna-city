@@ -41,8 +41,7 @@
     <x-home.notice-board :notices="$vnews" />
     <x-home.mission-vision />
     <x-home.founder-message />
-    {{-- Hidden for now (Trustees). Remove the comment marks to show it again. --}}
-    {{-- <x-home.trustees /> --}}
+    <x-home.trustees />
     {{-- Hidden for now (old "Learning Begins With Us" About section). Remove the comment marks to show it again. --}}
     <x-home.facilities />
     <x-home.insights />

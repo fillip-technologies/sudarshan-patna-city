@@ -10,9 +10,10 @@
     $leader = $all[$key];
     $others = array_filter($all, fn ($k) => $k !== $key, ARRAY_FILTER_USE_KEY);
     $tabIcons = [
-        'founder'   => 'fa-feather-pointed',
-        'manager'   => 'fa-user-tie',
-        'principal' => 'fa-chalkboard-user',
+        'founder'          => 'fa-feather-pointed',
+        'managing-trustee' => 'fa-landmark',
+        'manager'          => 'fa-user-tie',
+        'principal'        => 'fa-chalkboard-user',
     ];
 @endphp
 
@@ -55,7 +56,7 @@
                         <span class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-brand-dark/70 to-transparent"></span>
                         <span class="absolute left-3.5 top-3.5 inline-flex items-center gap-1.5 rounded-full bg-yellow-400 px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-brand shadow-md">
                             <i class="fas {{ $tabIcons[$key] ?? 'fa-user' }} text-[9px]"></i>
-                            {{ ucfirst($key) }}
+                            {{ ucwords(str_replace(['-', '_'], ' ', $key)) }}
                         </span>
                     </div>
 
@@ -124,7 +125,7 @@
                 {{-- Other Leadership Messages --}}
                 <div>
                     <p class="mb-4 text-xs font-extrabold uppercase tracking-[0.2em] text-slate-500">Also Read From Our Leadership</p>
-                    <div class="grid gap-4 sm:grid-cols-2">
+                    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                         @foreach ($others as $otherKey => $other)
                             <a href="{{ url($other['slug']) }}"
                                 class="group flex items-center gap-4 rounded-[1.5rem] bg-white p-4 shadow-md shadow-brand/5 ring-1 ring-brand/10 transition duration-300 hover:-translate-y-1 hover:bg-brand hover:shadow-xl">

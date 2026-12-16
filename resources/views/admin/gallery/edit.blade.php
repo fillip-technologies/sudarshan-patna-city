@@ -3,80 +3,78 @@
 @section('title', 'Edit Gallery')
 
 @section('content')
-<div class="content-wrapper">
-    <div class="container mx-auto px-6 py-6">
-        <h4 class="text-xl font-semibold text-gray-800 mb-6">Edit Gallery</h4>
+<div class="mx-auto max-w-4xl space-y-6">
+    <div class="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-brand/10">
+        <div class="flex items-center justify-between gap-4 border-b border-slate-100 bg-gradient-to-r from-brand to-brand-dark px-6 py-5 text-white">
+            <div>
+                <h2 class="text-lg font-extrabold">Edit Gallery</h2>
+                <p class="mt-0.5 text-xs text-blue-100/85">Update category or add more photos to this album</p>
+            </div>
+            <a href="{{ route('admin.gallery.index') }}"
+                class="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-4 py-2 text-xs font-bold text-white ring-1 ring-white/20 transition hover:bg-yellow-400 hover:text-brand">
+                <i class="fas fa-arrow-left text-[10px]"></i> Back
+            </a>
+        </div>
 
-        <form action="{{ route('admin.gallery.update', $gallery->id) }}" 
-              method="POST" enctype="multipart/form-data" 
-              class="space-y-6 bg-white p-6 rounded-lg shadow">
-            @csrf 
+        <form action="{{ route('admin.gallery.update', $gallery->id) }}" method="POST" enctype="multipart/form-data" class="space-y-5 p-6 sm:p-8">
+            @csrf
             @method('PUT')
 
-            <!-- Title -->
-            <!-- <div>
-                <label class="block text-gray-700 mb-1">Title</label>
-                <input type="text" name="title" value="{{ old('title', $gallery->title) }}" 
-                       class="w-full border rounded-lg p-2 focus:ring focus:ring-brand/30" required>
-            </div> -->
-
-            <!-- Gallery Type -->
             <div>
-                <label class="block text-gray-700 mb-1">Gallery Type</label>
-                <input type="text" name="gallery_type" value="{{ old('gallery_type', $gallery->gallery_type) }}" 
-                       class="w-full border rounded-lg p-2 focus:ring focus:ring-brand/30">
+                <label for="gallery_type" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-600">
+                    Gallery Type / Category
+                </label>
+                <input type="text" id="gallery_type" name="gallery_type" value="{{ old('gallery_type', $gallery->gallery_type) }}"
+                    class="w-full rounded-xl border border-slate-200 bg-[#F5F8FD]/60 px-4 py-2.5 text-sm font-medium text-slate-800 transition focus:border-brand focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand/10">
             </div>
 
-            <!-- Description -->
-            <!-- <div>
-                <label class="block text-gray-700 mb-1">Description</label>
-                <textarea name="description" rows="3" 
-                          class="w-full border rounded-lg p-2 focus:ring focus:ring-brand/30">{{ old('description', $gallery->description) }}</textarea>
-            </div> -->
-
-
-            <!-- Upload New Images -->
             <div>
-                <label class="block text-gray-700 mb-1">Upload New Images</label>
-                <input type="file" name="images[]" multiple 
-                       class="w-full border rounded-lg p-2">
+                <label for="images" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-600">
+                    Upload Additional Images <span class="font-normal normal-case text-slate-400">(optional)</span>
+                </label>
+                <input type="file" id="images" name="images[]" multiple accept="image/*"
+                    class="block w-full rounded-xl border border-slate-200 bg-[#F5F8FD]/60 p-2 text-sm text-slate-700 file:mr-4 file:rounded-lg file:border-0 file:bg-brand file:px-4 file:py-2 file:text-xs file:font-bold file:text-white hover:file:bg-brand-dark">
             </div>
 
-            <!-- Submit -->
-            <div class="flex gap-4">
-                <button type="submit" 
-                        class="px-6 py-2 bg-brand text-white rounded-lg hover:bg-brand/90 transition">
-                    Update
+            <div class="flex flex-wrap items-center gap-3 border-t border-slate-100 pt-5">
+                <button type="submit"
+                    class="inline-flex items-center gap-2 rounded-xl bg-brand px-6 py-2.5 text-sm font-bold text-white shadow-md shadow-brand/20 transition hover:bg-yellow-400 hover:text-brand">
+                    <i class="fas fa-save text-xs"></i> Update Gallery
                 </button>
-                <a href="{{ route('admin.gallery.index') }}" 
-                   class="px-6 py-2 bg-gray-500 text-white rounded-lg hover:bg-gray-600 transition">
+                <a href="{{ route('admin.gallery.index') }}"
+                    class="rounded-xl bg-slate-100 px-5 py-2.5 text-sm font-bold text-slate-600 transition hover:bg-slate-200">
                     Cancel
                 </a>
             </div>
         </form>
+    </div>
 
-        
-            <!-- Existing Images -->
-            <div>
-                <label class="block text-gray-700 mb-2">Current Images</label>
-                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
-                    @foreach($gallery->image_path ?? [] as $index => $img)
-                        <div class="relative group">
-                            <img src="{{ asset($img) }}" 
-                                 class="w-full h-32 object-cover rounded shadow">
-                            <form action="{{ route('admin.gallery.image.delete', [$gallery->id, $index]) }}" 
-                                  method="POST" 
-                                  class="absolute top-1 right-1 hidden group-hover:block">
-                                @csrf @method('DELETE')
-                                <button type="submit" 
-                                        class="bg-red-600 text-white text-xs px-2 py-1 rounded">
-                                    X
-                                </button>
-                            </form>
-                        </div>
-                    @endforeach
+    <div class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-brand/10">
+        <div class="mb-4 flex items-center justify-between">
+            <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-700">Current Images</h3>
+            <span class="rounded-full bg-[#F5F8FD] px-3 py-1 text-xs font-bold text-slate-500">
+                {{ count($gallery->image_path ?? []) }} photos
+            </span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4">
+            @forelse ($gallery->image_path ?? [] as $index => $img)
+                <div class="group relative overflow-hidden rounded-xl bg-slate-100 ring-1 ring-brand/10">
+                    <img src="{{ asset($img) }}" alt="" class="aspect-[4/3] w-full object-cover">
+                    <form action="{{ route('admin.gallery.image.delete', [$gallery->id, $index]) }}" method="POST"
+                        onsubmit="return confirm('Remove this image?')"
+                        class="absolute right-2 top-2">
+                        @csrf @method('DELETE')
+                        <button type="submit" title="Delete image"
+                            class="flex h-7 w-7 items-center justify-center rounded-full bg-red-600/90 text-xs text-white shadow transition hover:bg-red-700">
+                            <i class="fas fa-xmark"></i>
+                        </button>
+                    </form>
                 </div>
-            </div>
+            @empty
+                <p class="col-span-full py-6 text-center text-sm text-slate-400">No images in this gallery yet.</p>
+            @endforelse
+        </div>
     </div>
 </div>
 @endsection

@@ -57,8 +57,8 @@ return [
     ),
 
     'social' => [
-        'facebook' => env('SCHOOL_FACEBOOK', '#'),
-        'instagram' => env('SCHOOL_INSTAGRAM', '#'),
+        'facebook' => env('SCHOOL_FACEBOOK', 'https://www.facebook.com/profile.php?id=61555637186115&sk=about'),
+        'instagram' => env('SCHOOL_INSTAGRAM', 'https://www.instagram.com/sudarshancentral?cnvx=c2x1c25zMjRsZ2dq&utm_source=ig_contact_invite'),
         'youtube' => env('SCHOOL_YOUTUBE', '#'),
         'linkedin' => env('SCHOOL_LINKEDIN', '#'),
     ],

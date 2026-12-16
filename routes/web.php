@@ -17,6 +17,7 @@ Route::get('mission-vision', [HomeController::class, 'missionandvisionPage'])->n
 Route::get('director-message', [HomeController::class, 'directorPage'])->name('director-message');
 Route::get('principal-message', [HomeController::class, 'principalPage'])->name('principal-message');
 Route::view('founder-message', 'pages.about.founder')->name('founder-message'); // view only, content: resources/data/leaders.php
+Route::view('managing-trustee-message', 'pages.about.managing-trustee')->name('managing-trustee-message'); // view only, content: resources/data/leaders.php
 Route::view('manager-message', 'pages.about.manager')->name('manager-message'); // view only (UI redesign), content: resources/data/leaders.php
 Route::get('headmistress-message', [HomeController::class, 'headmistressPage'])->name('headmistress-message');
 Route::get('our-team', [HomeController::class, 'teamsPage'])->name('our-team');
@@ -74,6 +75,12 @@ Route::view('skills-development', 'pages.facilities.skills-development')->name('
 Route::view('classroom-activity', 'pages.facilities.classroom-activity')->name('classroom-activity');
 Route::view('needle-work', 'pages.facilities.needle-work')->name('needle-work');
 Route::view('smart-classes', 'pages.facilities.smart-classes')->name('smart-classes');
+
+// Academics pages (view only, no controller). Content: resources/data/academics.php
+Route::view('activity-calendar', 'pages.academics.activity-calendar')->name('activity-calendar');
+Route::view('education-policy', 'pages.academics.education-policy')->name('education-policy');
+Route::view('educational-excursions', 'pages.academics.educational-excursions')->name('educational-excursions');
+Route::view('fee-structure', 'pages.academics.fee-structure')->name('fee-structure');
 
 // Notices pages (view only, data read in the views from the existing HNews model)
 Route::view('notices', 'pages.notices.index')->name('notices');

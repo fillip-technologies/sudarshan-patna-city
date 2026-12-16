@@ -48,13 +48,41 @@
 @section('content')
     <x-layout.nav page="Gallery" :banner="'/' . $banner" />
 
-    <section class="relative w-full overflow-hidden bg-[#F5F8FD] py-14 md:py-20"
+    <section id="gallery-section" class="relative w-full overflow-hidden bg-[#F5F8FD] py-14 md:py-20"
         x-data="{
             cat: 'All',
+            page: 1,
+            perPage: 16,
             photos: @js($all),
             open: false, i: 0,
             get list() { return this.cat === 'All' ? this.photos : this.photos.filter(p => p.cat === this.cat) },
-            selectCat(name) { this.cat = name; this.i = 0; },
+            get totalPages() { return Math.max(1, Math.ceil(this.list.length / this.perPage)) },
+            get pagedList() {
+                const start = (this.page - 1) * this.perPage;
+                return this.list.slice(start, start + this.perPage).map((p, idx) => ({ ...p, globalIndex: start + idx }));
+            },
+            get pageRangeText() {
+                if (!this.list.length) return '';
+                const start = (this.page - 1) * this.perPage + 1;
+                const end = Math.min(this.page * this.perPage, this.list.length);
+                return `Showing ${start}–${end} of ${this.list.length} photos`;
+            },
+            get visiblePages() {
+                const total = this.totalPages, cur = this.page;
+                if (total <= 7) return Array.from({ length: total }, (_, idx) => idx + 1);
+                const pages = [1];
+                if (cur > 3) pages.push('...');
+                for (let p = Math.max(2, cur - 1); p <= Math.min(total - 1, cur + 1); p++) pages.push(p);
+                if (cur < total - 2) pages.push('...');
+                pages.push(total);
+                return pages;
+            },
+            goToPage(p) {
+                if (typeof p !== 'number' || p < 1 || p > this.totalPages || p === this.page) return;
+                this.page = p;
+                this.$nextTick(() => document.getElementById('gallery-grid')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+            },
+            selectCat(name) { this.cat = name; this.page = 1; this.i = 0; },
             show(n) { this.i = n; this.open = true; document.body.style.overflow = 'hidden' },
             close() { this.open = false; document.body.style.overflow = '' },
             next() { if (this.list.length) this.i = (this.i + 1) % this.list.length },
@@ -101,14 +129,49 @@
                 </div>
 
                 {{-- 4-Column Rectangular Image-Only Cards --}}
-                <div class="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-                    <template x-for="(p, n) in list" :key="p.src">
-                        <button type="button" @click="show(n)" :aria-label="'View ' + p.caption"
+                <div id="gallery-grid" class="mt-10 scroll-mt-28 grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+                    <template x-for="p in pagedList" :key="p.src + '-' + p.globalIndex">
+                        <button type="button" @click="show(p.globalIndex)" :aria-label="'View ' + p.caption"
                             class="group relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-slate-200 shadow-lg shadow-brand/10 ring-1 ring-brand/10 transition duration-500 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-brand/20 focus:outline-none focus-visible:ring-4 focus-visible:ring-yellow-400">
                             <img :src="p.src" :alt="p.caption" loading="lazy" :style="'object-position:' + p.pos"
                                 class="absolute inset-0 h-full w-full object-cover transition duration-700 ease-out group-hover:scale-105">
                         </button>
                     </template>
+                </div>
+
+                {{-- Pagination Bar --}}
+                <div x-show="totalPages > 1" x-cloak
+                    class="mt-10 flex flex-col items-center justify-between gap-4 border-t border-brand/10 pt-8 sm:flex-row">
+                    <p class="text-xs font-semibold text-slate-500 sm:text-sm" x-text="pageRangeText"></p>
+
+                    <nav aria-label="Gallery pagination" class="inline-flex flex-wrap items-center justify-center gap-1.5">
+                        <button type="button" @click="goToPage(page - 1)" :disabled="page <= 1"
+                            :class="page <= 1 ? 'cursor-not-allowed opacity-40' : 'hover:bg-yellow-400 hover:text-brand'"
+                            class="inline-flex h-10 items-center gap-1.5 rounded-full bg-white px-4 text-xs font-bold text-brand shadow-sm ring-1 ring-brand/15 transition">
+                            <i class="fas fa-chevron-left text-[10px]"></i>
+                            <span>Prev</span>
+                        </button>
+
+                        <template x-for="(p, idx) in visiblePages" :key="idx + '-' + p">
+                            <span class="contents">
+                                <span x-show="p === '...'" class="px-2 text-sm font-bold text-slate-400">...</span>
+                                <button x-show="p !== '...'" type="button" @click="goToPage(p)" :aria-label="'Page ' + p"
+                                    :aria-current="page === p ? 'page' : null"
+                                    :class="page === p
+                                        ? 'bg-brand text-white shadow-md shadow-brand/25 ring-brand'
+                                        : 'bg-white text-brand ring-brand/15 hover:bg-yellow-400'"
+                                    class="flex h-10 min-w-[2.5rem] items-center justify-center rounded-full px-3 text-xs font-extrabold ring-1 transition"
+                                    x-text="p"></button>
+                            </span>
+                        </template>
+
+                        <button type="button" @click="goToPage(page + 1)" :disabled="page >= totalPages"
+                            :class="page >= totalPages ? 'cursor-not-allowed opacity-40' : 'hover:bg-yellow-400 hover:text-brand'"
+                            class="inline-flex h-10 items-center gap-1.5 rounded-full bg-white px-4 text-xs font-bold text-brand shadow-sm ring-1 ring-brand/15 transition">
+                            <span>Next</span>
+                            <i class="fas fa-chevron-right text-[10px]"></i>
+                        </button>
+                    </nav>
                 </div>
             @endif
         </div>

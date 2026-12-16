@@ -21,13 +21,21 @@
             @foreach ($leaders as $leader)
                 <article class="group relative flex flex-col overflow-hidden rounded-[2rem] bg-white shadow-lg shadow-brand/10 ring-1 ring-brand/10 transition duration-500 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-brand/20 sm:flex-row">
 
-                    {{-- Blank photo slot (add image later) --}}
-                    <div data-photo-slot
-                        class="relative flex min-h-[15rem] w-full items-center justify-center bg-gradient-to-br from-brand to-brand-dark sm:w-2/5 sm:min-h-[22rem]">
-                        <span class="absolute inset-4 rounded-2xl border-2 border-dashed border-white/25"></span>
-                        <span class="pointer-events-none absolute -right-10 -top-10 h-36 w-36 rounded-full bg-yellow-400/15"></span>
-                        <i class="fas fa-user text-6xl text-white/25"></i>
-                    </div>
+                    @if (!empty($leader['show_photo']) && !empty($leader['photo']))
+                        <div class="relative aspect-square w-full shrink-0 overflow-hidden bg-slate-100 sm:aspect-auto sm:w-2/5 sm:min-h-[22rem]">
+                            <img src="{{ asset($leader['photo']) }}" alt="{{ $leader['name'] }}"
+                                style="object-position: {{ $leader['focus'] ?? '50% 20%' }}"
+                                class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
+                        </div>
+                    @else
+                        {{-- Blank photo slot (add image later) --}}
+                        <div data-photo-slot
+                            class="relative flex min-h-[15rem] w-full items-center justify-center bg-gradient-to-br from-brand to-brand-dark sm:w-2/5 sm:min-h-[22rem]">
+                            <span class="absolute inset-4 rounded-2xl border-2 border-dashed border-white/25"></span>
+                            <span class="pointer-events-none absolute -right-10 -top-10 h-36 w-36 rounded-full bg-yellow-400/15"></span>
+                            <i class="fas fa-user text-6xl text-white/25"></i>
+                        </div>
+                    @endif
 
                     {{-- Content --}}
                     <div class="relative flex flex-1 flex-col justify-center p-7 sm:p-9">
