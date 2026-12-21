@@ -121,7 +121,7 @@
             </div>
 
             {{-- Right: contact tiles + map --}}
-            <div class="flex flex-col gap-4">
+            <div class="flex min-w-0 flex-col gap-4">
                 <div class="grid gap-4 sm:grid-cols-2">
                     <a href="tel:{{ str_replace(' ', '', $phone) }}" class="group flex items-center gap-4 rounded-2xl bg-white/10 p-4 ring-1 ring-white/15 backdrop-blur transition hover:bg-white/20">
                         <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-yellow-400 text-brand"><i class="fas fa-phone"></i></span>
@@ -141,12 +141,17 @@
                     </a>
                 </div>
 
-                <div class="relative min-h-[320px] flex-1 overflow-hidden rounded-[2rem] bg-slate-100 shadow-2xl shadow-black/30 ring-4 ring-white/10">
+                {{-- Live Google map (all screen sizes) --}}
+                <div class="relative isolate h-[340px] w-full overflow-hidden rounded-[2rem] bg-slate-100 shadow-2xl shadow-black/30 ring-4 ring-white/10 sm:h-[380px] lg:h-auto lg:min-h-[320px] lg:flex-1"
+                    style="position:relative;width:100%;min-height:320px;">
                     <iframe src="{{ $mapSrc }}" title="Map: Sudarshan Central School, Patna City"
-                        class="absolute inset-0 h-full w-full" style="border:0" loading="lazy" allowfullscreen=""
+                        width="100%" height="100%"
+                        class="absolute inset-0 block h-full w-full border-0"
+                        style="position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;border:0;display:block;"
+                        allowfullscreen=""
                         referrerpolicy="strict-origin-when-cross-origin"></iframe>
                     <a href="https://www.google.com/maps/search/?api=1&query={{ urlencode($address) }}" target="_blank" rel="noopener"
-                        class="absolute bottom-4 right-4 inline-flex items-center gap-2 rounded-full bg-yellow-400 px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider text-brand shadow-lg transition hover:bg-white">
+                        class="absolute bottom-4 right-4 z-10 inline-flex items-center gap-2 rounded-full bg-yellow-400 px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider text-brand shadow-lg transition hover:bg-white">
                         Get Directions <i class="fas fa-arrow-up-right-from-square"></i>
                     </a>
                 </div>
@@ -157,4 +162,5 @@
     @if ($mine && $errors->any())
         <script>document.addEventListener('DOMContentLoaded', () => document.getElementById('enquiry').scrollIntoView());</script>
     @endif
+
 </section>

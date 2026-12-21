@@ -53,7 +53,7 @@ return [
     'og_image_alt' => env('SCHOOL_OG_IMAGE_ALT', 'sudharsan-city-image/campus-playground.jpg'),
     'map_embed' => env(
         'SCHOOL_MAP_EMBED',
-        'https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3598.0888645701125!2d85.21124137539509!3d25.601963177453257!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMjXCsDM2JzA3LjEiTiA4NcKwMTInNDkuNyJF!5e0!3m2!1sen!2sin!4v1797235493131!5m2!1sen!2sin'
+        'https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3598.0888645701125!2d85.21124137539509!3d25.601963177453257!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMjXCsDM2JzA3LjEiTiA4NcKwMTInNDkuNyJF!5e0!3m2!1sen!2sin!4v1797854576000!5m2!1sen!2sin'
     ),
 
     'social' => [
