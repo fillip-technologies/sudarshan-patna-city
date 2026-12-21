@@ -3,8 +3,8 @@
     1. About: left side content ("Welcome to" heading, motto, the school's own About text, About More + Admission
        Enquiry buttons) | right side single photo.
     2. Facts strip: blue bar with three facts, overlapping the notices band.
-    3. Notice Board: notices from Admin > Notice ($vnews: notice, link, created_at), newest first, as cards in a
-       row that scrolls sideways (swipe, or the arrow buttons). Each opens /notices/{id}; "View All" opens /notices.
+    3. Notice Board: notices from Admin > Notice ($vnews: notice, link, created_at), newest first, in a box that
+       scrolls upward automatically (bottom to top; pauses on hover or with the pause button; updated 2026-12-21). Each opens /notices/{id}; "View All" opens /notices.
     Colours: master brand blue (bg-brand / text-brand, set in layouts/app.blade.php), yellow, white. Master Poppins font.
 --}}
 @props(['notices' => collect()])
@@ -20,8 +20,19 @@
 @endphp
 
 <style>
-    .nb-track { scrollbar-width: none; }
-    .nb-track::-webkit-scrollbar { display: none; }
+    @keyframes nb-scroll-up { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+    .nb-viewport {
+        -webkit-mask-image: linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent);
+        mask-image: linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent);
+    }
+    .nb-ticker { animation: nb-scroll-up var(--nb-speed, 30s) linear infinite; will-change: transform; }
+    .nb-viewport:hover .nb-ticker,
+    .nb-viewport:focus-within .nb-ticker,
+    .nb-viewport.is-paused .nb-ticker { animation-play-state: paused; }
+    @media (prefers-reduced-motion: reduce) {
+        .nb-ticker { animation: none !important; }
+        .nb-viewport { overflow-y: auto; -webkit-mask-image: none; mask-image: none; }
+    }
 </style>
 
 <section id="notice-board" class="w-full bg-white">
@@ -81,102 +92,114 @@
         <div class="grid overflow-hidden rounded-3xl bg-gradient-to-r from-brand to-brand-dark text-white shadow-2xl shadow-brand/30 sm:grid-cols-3">
             @foreach ($facts as [$icon, $value, $label])
                 <div class="flex items-center gap-4 px-8 py-6 {{ $loop->last ? '' : 'border-b border-white/15 sm:border-b-0 sm:border-r' }}">
-                    <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-yellow-400 text-xl text-brand">
+                    <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-yellow-400 text-lg text-brand">
                         <i class="fas {{ $icon }}"></i>
                     </span>
                     <div class="leading-tight">
-                        <p class="text-3xl font-extrabold">{{ $value }}</p>
-                        <p class="mt-1 text-sm text-white/75">{{ $label }}</p>
+                        <p class="text-2xl font-semibold">{{ $value }}</p>
+                        <p class="mt-1 text-[13px] font-light text-white/80">{{ $label }}</p>
                     </div>
                 </div>
             @endforeach
         </div>
     </div>
 
-    {{-- ================= 3. NOTICE BOARD (cards scroll sideways) ================= --}}
-    <div class="bg-brand-light pb-16 pt-28" x-data="{ go(dir) { const t = $refs.track; if (t) t.scrollBy({ left: dir * ((t.firstElementChild ? t.firstElementChild.offsetWidth : 300) + 20), behavior: 'smooth' }) } }">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    {{-- ================= 3. NOTICE BOARD (list scrolls upward) ================= --}}
+    <div class="bg-brand-light/60 pb-20 pt-32" x-data="{ paused: false }">
+        <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
 
-            <div class="flex flex-wrap items-end justify-between gap-4">
-                <div class="flex items-center gap-4">
-                    <span class="flex h-14 w-14 shrink-0 -rotate-6 items-center justify-center rounded-2xl bg-brand text-2xl text-yellow-400 shadow-lg">
-                        <i class="fas fa-bullhorn"></i>
-                    </span>
-                    <div>
-                        <h2 class="text-3xl font-extrabold text-brand md:text-4xl">Notice Board</h2>
-                        <p class="text-sm text-slate-500">Latest announcements from the school</p>
-                    </div>
-                </div>
-
-                <div class="flex items-center gap-3">
-                    @if ($notices->count() > 1)
-                        <button type="button" @click="go(-1)" aria-label="Previous notices"
-                            class="flex h-11 w-11 items-center justify-center rounded-full bg-white text-brand shadow ring-1 ring-brand/10 transition hover:bg-brand hover:text-white">
-                            <i class="fas fa-arrow-left"></i>
-                        </button>
-                        <button type="button" @click="go(1)" aria-label="Next notices"
-                            class="flex h-11 w-11 items-center justify-center rounded-full bg-white text-brand shadow ring-1 ring-brand/10 transition hover:bg-brand hover:text-white">
-                            <i class="fas fa-arrow-right"></i>
-                        </button>
-                    @endif
-                    <a href="{{ url('notices') }}"
-                        class="inline-flex items-center gap-2 rounded-full bg-yellow-400 px-5 py-2.5 text-sm font-bold text-brand shadow transition hover:bg-brand hover:text-white">
-                        View All <i class="fas fa-arrow-right text-xs"></i>
-                    </a>
-                </div>
+            {{-- Heading --}}
+            <div class="text-center">
+                <p class="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.2em] text-yellow-600">
+                    <span class="h-px w-6 bg-yellow-400"></span>
+                    Stay Informed
+                    <span class="h-px w-6 bg-yellow-400"></span>
+                </p>
+                <h2 class="mt-2 text-2xl font-semibold text-brand md:text-3xl">Notice Board</h2>
+                <p class="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-slate-500">
+                    Important announcements, circulars and updates for students and parents.
+                </p>
             </div>
 
             @if ($notices->count())
-                <div x-ref="track" class="nb-track -mx-4 mt-8 flex snap-x snap-mandatory scroll-px-4 gap-5 overflow-x-auto scroll-smooth px-4 pb-6 pt-2">
-                    @foreach ($notices as $notice)
-                        @php
-                            $date = $notice->created_at ? \Illuminate\Support\Carbon::parse($notice->created_at) : null;
-                            $isNew = $date && $date->gt(now()->subDays(7));
-                        @endphp
-                        <a href="{{ url('notices/' . $notice->id) }}"
-                            class="group relative flex w-[78vw] max-w-[20rem] shrink-0 snap-start flex-col overflow-hidden rounded-2xl bg-white p-6 shadow-md ring-1 ring-brand/5 transition duration-300 hover:-translate-y-1.5 hover:shadow-xl sm:w-80">
-                            {{-- yellow line that grows on hover --}}
-                            <span class="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-yellow-400 transition-transform duration-300 group-hover:scale-x-100"></span>
+                @php $scroll = $notices->count() >= 3; @endphp
+                <div class="mt-10 overflow-hidden rounded-2xl bg-white shadow-[0_10px_40px_-12px_rgba(0,50,123,0.18)] ring-1 ring-slate-200/70">
 
-                            <div class="flex items-start justify-between gap-3">
-                                @if ($date)
-                                    <div class="flex items-center gap-3">
-                                        <span class="text-5xl font-extrabold leading-none text-brand">{{ $date->format('d') }}</span>
-                                        <span class="leading-tight">
-                                            <span class="block text-sm font-bold uppercase text-yellow-500">{{ $date->format('M') }}</span>
-                                            <span class="block text-xs text-slate-400">{{ $date->format('Y') }}</span>
-                                        </span>
-                                    </div>
-                                @else
-                                    <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-light text-brand"><i class="fas fa-bell"></i></span>
-                                @endif
-                                @if ($isNew)
-                                    <span class="rounded-full bg-red-500 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white">New</span>
-                                @endif
-                            </div>
-
-                            <p class="mt-5 line-clamp-4 flex-1 text-sm leading-relaxed text-slate-600 group-hover:text-slate-800">
-                                {{ \Illuminate\Support\Str::limit(trim(html_entity_decode(strip_tags(str_replace('<', ' <', $notice->notice)))), 160) }}
-                            </p>
-
-                            <span class="mt-5 flex items-center justify-between border-t border-dashed border-slate-200 pt-4 text-sm font-semibold text-brand">
-                                Read more
-                                <span class="flex h-8 w-8 items-center justify-center rounded-full bg-brand-light transition group-hover:bg-brand group-hover:text-white">
-                                    <i class="fas fa-arrow-right text-xs"></i>
-                                </span>
+                    {{-- Box header --}}
+                    <div class="flex items-center justify-between gap-3 border-b border-slate-100 px-5 py-3.5 sm:px-6">
+                        <span class="flex items-center gap-2.5 text-sm font-medium text-slate-700">
+                            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-brand/5 text-brand">
+                                <i class="fas fa-bullhorn text-xs"></i>
                             </span>
-                        </a>
-                    @endforeach
+                            Latest Notices
+                            <span class="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-normal text-slate-500">{{ $notices->count() }}</span>
+                        </span>
+
+                        <div class="flex items-center gap-2">
+                            @if ($scroll)
+                                <button type="button" @click="paused = !paused" :aria-label="paused ? 'Play notices' : 'Pause notices'"
+                                    :title="paused ? 'Play' : 'Pause'"
+                                    class="flex h-8 w-8 items-center justify-center rounded-full text-slate-500 ring-1 ring-slate-200 transition hover:bg-brand hover:text-white hover:ring-brand">
+                                    <i class="fas text-[10px]" :class="paused ? 'fa-play' : 'fa-pause'"></i>
+                                </button>
+                            @endif
+                            <a href="{{ url('notices') }}"
+                                class="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-brand transition hover:bg-brand/5">
+                                View all <i class="fas fa-arrow-right text-[10px]"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    {{-- Scrolling list --}}
+                    <div class="nb-viewport relative overflow-hidden {{ $scroll ? 'h-[24rem]' : '' }}" :class="{ 'is-paused': paused }">
+                        <div class="{{ $scroll ? 'nb-ticker' : '' }}" style="--nb-speed: {{ max(20, $notices->count() * 5) }}s">
+                            @foreach ($scroll ? [0, 1] : [0] as $copy)
+                                <ul class="divide-y divide-slate-100" @if ($copy) aria-hidden="true" @endif>
+                                    @foreach ($notices as $notice)
+                                        @php
+                                            $date = $notice->created_at ? \Illuminate\Support\Carbon::parse($notice->created_at) : null;
+                                            $isNew = $date && $date->gt(now()->subDays(7));
+                                        @endphp
+                                        <li>
+                                            <a href="{{ url('notices/' . $notice->id) }}" @if ($copy) tabindex="-1" @endif
+                                                class="group flex items-center gap-4 px-5 py-4 transition-colors duration-200 hover:bg-slate-50 sm:px-6">
+                                                @if ($date)
+                                                    <span class="flex w-14 shrink-0 flex-col items-center rounded-xl border border-slate-200 bg-white py-1.5 text-center transition group-hover:border-brand/30">
+                                                        <span class="text-[10px] font-medium uppercase tracking-wide text-yellow-600">{{ $date->format('M') }}</span>
+                                                        <span class="text-lg font-semibold leading-tight text-brand">{{ $date->format('d') }}</span>
+                                                        <span class="text-[10px] text-slate-400">{{ $date->format('Y') }}</span>
+                                                    </span>
+                                                @else
+                                                    <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-slate-200 text-brand"><i class="far fa-bell"></i></span>
+                                                @endif
+
+                                                <span class="min-w-0 flex-1">
+                                                    <span class="line-clamp-2 block text-sm leading-6 text-slate-600 transition-colors group-hover:text-slate-800">
+                                                        @if ($isNew)
+                                                            <span class="mr-1.5 inline-block rounded bg-red-50 px-1.5 py-px align-middle text-[10px] font-medium uppercase tracking-wide text-red-600 ring-1 ring-red-100">New</span>
+                                                        @endif
+                                                        {{ \Illuminate\Support\Str::limit(trim(html_entity_decode(strip_tags(str_replace('<', ' <', $notice->notice)))), 160) }}
+                                                    </span>
+                                                    <span class="mt-1 inline-flex items-center gap-1 text-xs text-slate-400 transition-colors group-hover:text-brand">
+                                                        Read notice <i class="fas fa-arrow-right text-[9px] transition-transform group-hover:translate-x-0.5"></i>
+                                                    </span>
+                                                </span>
+                                            </a>
+                                        </li>
+                                    @endforeach
+                                </ul>
+                            @endforeach
+                        </div>
+                    </div>
                 </div>
             @else
-                <div class="mt-8 flex flex-col items-center gap-4 rounded-2xl border-2 border-dashed border-brand/20 bg-white/60 px-6 py-12 text-center sm:flex-row sm:text-left">
-                    <span class="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-white text-2xl text-brand shadow">
+                <div class="mt-10 flex flex-col items-center gap-3 rounded-2xl border border-dashed border-slate-300 bg-white/70 px-6 py-12 text-center">
+                    <span class="flex h-12 w-12 items-center justify-center rounded-full bg-brand/5 text-lg text-brand">
                         <i class="far fa-bell"></i>
                     </span>
-                    <div>
-                        <p class="text-lg font-semibold text-slate-800">No notices right now</p>
-                        <p class="text-sm text-slate-500">New announcements from the school will appear here.</p>
-                    </div>
+                    <p class="text-base font-medium text-slate-700">No notices right now</p>
+                    <p class="text-sm text-slate-500">New announcements from the school will appear here.</p>
+                    <a href="{{ url('notices') }}" class="mt-1 text-xs font-medium text-brand hover:underline">View past notices</a>
                 </div>
             @endif
         </div>

@@ -136,7 +136,7 @@
                         <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-yellow-400 text-brand"><i class="fas fa-location-dot"></i></span>
                         <span class="min-w-0 text-white">
                             <span class="block text-[11px] font-bold uppercase tracking-wider text-yellow-300">Visit us</span>
-                            <span class="block text-sm font-semibold leading-snug">Guzri Bazar, Patna City, Patna 800008</span>
+                            <span class="block text-sm font-semibold leading-snug">Guzri Bazar, Near Sri Guru Govind Singh Hospital, Patna City, Patna - 800008</span>
                         </span>
                     </a>
                 </div>

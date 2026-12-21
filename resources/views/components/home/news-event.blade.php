@@ -1,7 +1,7 @@
 {{--
     Homepage "Gallery Highlights" section (Sudarshan Central School, Patna City).
-    Redesigned 2026-12-16: 4 rows x 4 columns Rectangular Image Gallery on desktop (4:3 image-only cards),
-    16 photos per page with numbered pagination, and full-size Lightbox viewer.
+    Redesigned 2026-12-21: auto-scrolling gallery - two full-width rows of 4:3 photos moving in opposite
+    directions (pause on hover, caption on hover), with the full-size Lightbox viewer.
     Photos: from Admin > Manage Gallery when it has 8+ images; otherwise curated Patna City photos
     from public/sudharsan-city-image/.
     Master Poppins font, brand blue #00327b / brand-dark / yellow-400 / white.
@@ -66,46 +66,14 @@
 
 <section id="gallery-highlights" class="relative w-full overflow-hidden bg-white py-16 md:py-24"
     x-data="{
-        page: 0,
-        perPage: 16,
         open: false,
         i: 0,
         photos: @js($photos->values()),
-        get totalPages() {
-            return Math.max(1, Math.ceil(this.photos.length / this.perPage));
+        get rowA() {
+            return this.photos.map((p, idx) => ({ ...p, globalIndex: idx })).filter((p, idx) => idx % 2 === 0);
         },
-        get rowPhotos() {
-            const start = this.page * this.perPage;
-            return this.photos.slice(start, start + this.perPage).map((p, idx) => ({
-                ...p,
-                globalIndex: start + idx
-            }));
-        },
-        get pageRangeText() {
-            if (!this.photos.length) return '';
-            const start = this.page * this.perPage + 1;
-            const end = Math.min((this.page + 1) * this.perPage, this.photos.length);
-            return `Showing ${start}–${end} of ${this.photos.length} photos`;
-        },
-        get visiblePages() {
-            const total = this.totalPages, cur = this.page + 1;
-            if (total <= 7) return Array.from({ length: total }, (_, idx) => idx + 1);
-            const pages = [1];
-            if (cur > 3) pages.push('...');
-            for (let p = Math.max(2, cur - 1); p <= Math.min(total - 1, cur + 1); p++) pages.push(p);
-            if (cur < total - 2) pages.push('...');
-            pages.push(total);
-            return pages;
-        },
-        goToPage(p) {
-            if (typeof p !== 'number' || p < 1 || p > this.totalPages) return;
-            this.page = p - 1;
-        },
-        nextPage() {
-            this.page = (this.page + 1) % this.totalPages;
-        },
-        prevPage() {
-            this.page = (this.page - 1 + this.totalPages) % this.totalPages;
+        get rowB() {
+            return this.photos.map((p, idx) => ({ ...p, globalIndex: idx })).filter((p, idx) => idx % 2 === 1);
         },
         show(n) {
             this.i = n;
@@ -126,6 +94,24 @@
     @keydown.escape.window="open && close()"
     @keydown.arrow-right.window="open && next()"
     @keydown.arrow-left.window="open && prev()">
+
+    <style>
+        @keyframes gallery-scroll-left { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+        @keyframes gallery-scroll-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+        #gallery-highlights .gallery-track { display: flex; width: max-content; will-change: transform; }
+        #gallery-highlights .gallery-track.to-left { animation: gallery-scroll-left var(--gallery-speed, 60s) linear infinite; }
+        #gallery-highlights .gallery-track.to-right { animation: gallery-scroll-right var(--gallery-speed, 60s) linear infinite; }
+        #gallery-highlights .gallery-row:hover .gallery-track,
+        #gallery-highlights .gallery-row:focus-within .gallery-track { animation-play-state: paused; }
+        #gallery-highlights .gallery-row {
+            -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+            mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+        }
+        @media (prefers-reduced-motion: reduce) {
+            #gallery-highlights .gallery-track { animation: none !important; }
+            #gallery-highlights .gallery-row { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+        }
+    </style>
 
     {{-- Subtle top tint --}}
     <div class="pointer-events-none absolute inset-x-0 top-0 h-72 bg-gradient-to-b from-[#F5F8FD] to-transparent"></div>
@@ -148,84 +134,38 @@
                 </p>
             </div>
 
-            <div class="flex flex-wrap items-center justify-center gap-3">
-                {{-- Page switcher --}}
-                <template x-if="totalPages > 1">
-                    <div class="inline-flex items-center gap-1.5 rounded-full bg-[#F5F8FD] p-1.5 ring-1 ring-brand/10">
-                        <button type="button" @click="prevPage()" aria-label="Previous page"
-                            class="flex h-9 w-9 items-center justify-center rounded-full bg-white text-brand shadow-sm transition hover:bg-brand hover:text-white">
-                            <i class="fas fa-chevron-left text-xs"></i>
-                        </button>
-                        <div class="flex items-center gap-1 px-2">
-                            <template x-for="p in totalPages" :key="p">
-                                <button type="button" @click="page = p - 1" :aria-label="'Show page ' + p"
-                                    :class="page === p - 1 ? 'w-6 bg-brand' : 'w-2 bg-slate-300 hover:bg-brand/50'"
-                                    class="h-2 rounded-full transition-all duration-300"></button>
+            <a href="{{ url('gallery-view') }}"
+                class="group inline-flex items-center gap-2.5 rounded-full bg-brand px-6 py-3 text-sm font-bold text-white shadow-lg shadow-brand/20 transition duration-300 hover:-translate-y-0.5 hover:bg-yellow-400 hover:text-brand">
+                View Full Gallery
+                <i class="fas fa-arrow-right text-xs transition-transform group-hover:translate-x-0.5"></i>
+            </a>
+        </div>
+    </div>
+
+    {{-- Auto-scrolling gallery: two full-width rows moving in opposite directions (pause on hover) --}}
+    <div class="relative mt-10 space-y-5 md:space-y-6">
+        @foreach (['rowA' => 'to-left', 'rowB' => 'to-right'] as $row => $direction)
+            <div class="gallery-row overflow-hidden py-2" x-show="{{ $row }}.length">
+                <div class="gallery-track {{ $direction }}" :style="'--gallery-speed:' + Math.max(30, {{ $row }}.length * 5) + 's'">
+                    {{-- Rendered twice so the loop is seamless --}}
+                    <template x-for="copy in [0, 1]" :key="copy">
+                        <div class="flex shrink-0 gap-5 pr-5 md:gap-6 md:pr-6" :aria-hidden="copy === 1">
+                            <template x-for="photo in {{ $row }}" :key="copy + '-' + photo.globalIndex">
+                                <button type="button" @click="show(photo.globalIndex)"
+                                    :aria-label="'View ' + photo.caption" :tabindex="copy === 1 ? -1 : 0"
+                                    class="group relative aspect-[4/3] w-64 shrink-0 overflow-hidden rounded-2xl bg-slate-100 shadow-lg shadow-brand/10 ring-1 ring-brand/10 transition duration-500 hover:-translate-y-1 hover:shadow-2xl hover:shadow-brand/20 focus:outline-none focus-visible:ring-4 focus-visible:ring-yellow-400 sm:w-72 lg:w-80">
+                                    <img :src="photo.src" :alt="photo.caption" loading="lazy"
+                                        :style="'object-position:' + (photo.pos || '50% 45%')"
+                                        class="absolute inset-0 h-full w-full object-cover transition duration-700 ease-out group-hover:scale-105">
+                                    <span class="absolute inset-x-0 bottom-0 translate-y-full bg-gradient-to-t from-brand-dark/90 to-transparent px-4 pb-3 pt-8 text-left text-sm font-bold text-white transition duration-300 group-hover:translate-y-0"
+                                        x-text="photo.caption"></span>
+                                </button>
                             </template>
                         </div>
-                        <button type="button" @click="nextPage()" aria-label="Next page"
-                            class="flex h-9 w-9 items-center justify-center rounded-full bg-white text-brand shadow-sm transition hover:bg-brand hover:text-white">
-                            <i class="fas fa-chevron-right text-xs"></i>
-                        </button>
-                    </div>
-                </template>
-
-                <a href="{{ url('gallery-view') }}"
-                    class="group inline-flex items-center gap-2.5 rounded-full bg-brand px-6 py-3 text-sm font-bold text-white shadow-lg shadow-brand/20 transition duration-300 hover:-translate-y-0.5 hover:bg-yellow-400 hover:text-brand">
-                    View Full Gallery
-                    <i class="fas fa-arrow-right text-xs transition-transform group-hover:translate-x-0.5"></i>
-                </a>
+                    </template>
+                </div>
             </div>
-        </div>
-
-        {{-- 2 Rows x 4 Columns of Pure Rectangular Images (no text on cards) --}}
-        <div class="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
-            <template x-for="photo in rowPhotos" :key="photo.globalIndex">
-                <button type="button" @click="show(photo.globalIndex)"
-                    :aria-label="'View ' + photo.caption"
-                    class="group relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-slate-100 shadow-lg shadow-brand/10 ring-1 ring-brand/10 transition duration-500 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-brand/20 focus:outline-none focus-visible:ring-4 focus-visible:ring-yellow-400">
-                    <img :src="photo.src" :alt="photo.caption" loading="lazy"
-                        :style="'object-position:' + (photo.pos || '50% 45%')"
-                        class="absolute inset-0 h-full w-full object-cover transition duration-700 ease-out group-hover:scale-105">
-                </button>
-            </template>
-        </div>
-
-        {{-- Numbered Pagination Bar --}}
-        <div x-show="totalPages > 1" x-cloak
-            class="mt-8 flex flex-col items-center justify-between gap-4 border-t border-brand/10 pt-6 sm:flex-row">
-            <p class="text-xs font-semibold text-slate-500 sm:text-sm" x-text="pageRangeText"></p>
-
-            <nav aria-label="Gallery highlights pagination" class="inline-flex flex-wrap items-center justify-center gap-1.5">
-                <button type="button" @click="page > 0 && (page = page - 1)" :disabled="page <= 0"
-                    :class="page <= 0 ? 'cursor-not-allowed opacity-40' : 'hover:bg-yellow-400 hover:text-brand'"
-                    class="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#F5F8FD] px-4 text-xs font-bold text-brand ring-1 ring-brand/15 transition">
-                    <i class="fas fa-chevron-left text-[10px]"></i>
-                    <span>Prev</span>
-                </button>
-
-                <template x-for="(p, idx) in visiblePages" :key="idx + '-' + p">
-                    <span class="contents">
-                        <span x-show="p === '...'" class="px-2 text-sm font-bold text-slate-400">...</span>
-                        <button x-show="p !== '...'" type="button" @click="goToPage(p)" :aria-label="'Page ' + p"
-                            :aria-current="page + 1 === p ? 'page' : null"
-                            :class="page + 1 === p
-                                ? 'bg-brand text-white shadow-md shadow-brand/25 ring-brand'
-                                : 'bg-white text-brand ring-brand/15 hover:bg-yellow-400'"
-                            class="flex h-9 min-w-[2.25rem] items-center justify-center rounded-full px-3 text-xs font-extrabold ring-1 transition"
-                            x-text="p"></button>
-                    </span>
-                </template>
-
-                <button type="button" @click="page < totalPages - 1 && (page = page + 1)" :disabled="page >= totalPages - 1"
-                    :class="page >= totalPages - 1 ? 'cursor-not-allowed opacity-40' : 'hover:bg-yellow-400 hover:text-brand'"
-                    class="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#F5F8FD] px-4 text-xs font-bold text-brand ring-1 ring-brand/15 transition">
-                    <span>Next</span>
-                    <i class="fas fa-chevron-right text-[10px]"></i>
-                </button>
-            </nav>
-        </div>
-
+        @endforeach
     </div>
 
     {{-- Full-size Lightbox Viewer --}}
