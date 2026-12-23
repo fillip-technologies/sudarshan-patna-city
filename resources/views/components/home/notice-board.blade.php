@@ -17,6 +17,11 @@
         ['fa-award', (now()->year - config('school.established_year')) . '+', 'Years of Service'],
         ['fa-book-open', 'CBSE', 'Curriculum'],
     ];
+    // School colours for the notices, used in turn (blue, gold): [left line + month bar, date box border, button, row background]
+    $noticeColors = [
+        ['bg-brand text-white',      'border-brand/25',   'bg-brand text-white group-hover:bg-yellow-400 group-hover:text-brand', 'from-brand-light/70'],
+        ['bg-yellow-400 text-brand', 'border-yellow-400', 'bg-yellow-400 text-brand group-hover:bg-brand group-hover:text-white', 'from-yellow-50'],
+    ];
 @endphp
 
 <style>
@@ -105,7 +110,7 @@
     </div>
 
     {{-- ================= 3. NOTICE BOARD (list scrolls upward) ================= --}}
-    <div class="bg-brand-light/60 pb-20 pt-32" x-data="{ paused: false }">
+    <div class="border-b border-brand/10 bg-[#F5F8FD] pb-20 pt-32" x-data="{ paused: false }">
         <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
 
             {{-- Heading --}}
@@ -126,25 +131,25 @@
                 <div class="mt-10 overflow-hidden rounded-2xl bg-white shadow-[0_10px_40px_-12px_rgba(0,50,123,0.18)] ring-1 ring-slate-200/70">
 
                     {{-- Box header --}}
-                    <div class="flex items-center justify-between gap-3 border-b border-slate-100 px-5 py-3.5 sm:px-6">
-                        <span class="flex items-center gap-2.5 text-sm font-medium text-slate-700">
-                            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-brand/5 text-brand">
+                    <div class="flex items-center justify-between gap-3 border-b-2 border-yellow-400 bg-gradient-to-r from-brand to-brand-dark px-5 py-3.5 sm:px-6">
+                        <span class="flex items-center gap-2.5 text-sm font-medium text-white">
+                            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-yellow-400 text-brand">
                                 <i class="fas fa-bullhorn text-xs"></i>
                             </span>
                             Latest Notices
-                            <span class="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-normal text-slate-500">{{ $notices->count() }}</span>
+                            <span class="rounded-full bg-white/15 px-2 py-0.5 text-[11px] font-normal text-white">{{ $notices->count() }}</span>
                         </span>
 
                         <div class="flex items-center gap-2">
                             @if ($scroll)
                                 <button type="button" @click="paused = !paused" :aria-label="paused ? 'Play notices' : 'Pause notices'"
                                     :title="paused ? 'Play' : 'Pause'"
-                                    class="flex h-8 w-8 items-center justify-center rounded-full text-slate-500 ring-1 ring-slate-200 transition hover:bg-brand hover:text-white hover:ring-brand">
+                                    class="flex h-8 w-8 items-center justify-center rounded-full text-white ring-1 ring-white/40 transition hover:bg-yellow-400 hover:text-brand hover:ring-yellow-400">
                                     <i class="fas text-[10px]" :class="paused ? 'fa-play' : 'fa-pause'"></i>
                                 </button>
                             @endif
                             <a href="{{ url('notices') }}"
-                                class="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-brand transition hover:bg-brand/5">
+                                class="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-yellow-300 transition hover:bg-white/10">
                                 View all <i class="fas fa-arrow-right text-[10px]"></i>
                             </a>
                         </div>
@@ -154,35 +159,44 @@
                     <div class="nb-viewport relative overflow-hidden {{ $scroll ? 'h-[24rem]' : '' }}" :class="{ 'is-paused': paused }">
                         <div class="{{ $scroll ? 'nb-ticker' : '' }}" style="--nb-speed: {{ max(20, $notices->count() * 5) }}s">
                             @foreach ($scroll ? [0, 1] : [0] as $copy)
-                                <ul class="divide-y divide-slate-100" @if ($copy) aria-hidden="true" @endif>
+                                <ul class="divide-y divide-slate-200/70 border-b border-slate-200/70" @if ($copy) aria-hidden="true" @endif>
                                     @foreach ($notices as $notice)
                                         @php
+                                            [$bar, $box, $button, $rowBg] = $noticeColors[$loop->index % count($noticeColors)];
+                                            $text = trim(html_entity_decode(strip_tags(str_replace('<', ' <', $notice->notice))));
                                             $date = $notice->created_at ? \Illuminate\Support\Carbon::parse($notice->created_at) : null;
                                             $isNew = $date && $date->gt(now()->subDays(7));
                                         @endphp
                                         <li>
                                             <a href="{{ url('notices/' . $notice->id) }}" @if ($copy) tabindex="-1" @endif
-                                                class="group flex items-center gap-4 px-5 py-4 transition-colors duration-200 hover:bg-slate-50 sm:px-6">
+                                                class="group relative flex items-center gap-4 bg-gradient-to-r {{ $rowBg }} to-white px-5 py-4 transition-colors duration-200 hover:to-brand-light/60 sm:gap-5 sm:px-6">
+                                                <span class="absolute inset-y-0 left-0 w-1 {{ $bar }}" aria-hidden="true"></span>
+
+                                                {{-- Calendar-style date --}}
                                                 @if ($date)
-                                                    <span class="flex w-14 shrink-0 flex-col items-center rounded-xl border border-slate-200 bg-white py-1.5 text-center transition group-hover:border-brand/30">
-                                                        <span class="text-[10px] font-medium uppercase tracking-wide text-yellow-600">{{ $date->format('M') }}</span>
-                                                        <span class="text-lg font-semibold leading-tight text-brand">{{ $date->format('d') }}</span>
-                                                        <span class="text-[10px] text-slate-400">{{ $date->format('Y') }}</span>
+                                                    <span class="block w-14 shrink-0 overflow-hidden rounded-xl border {{ $box }} bg-white text-center shadow-sm sm:w-16">
+                                                        <span class="block py-1 text-[10px] font-bold uppercase tracking-wider {{ $bar }}">{{ $date->format('M') }}</span>
+                                                        <span class="block pt-1 text-xl font-bold leading-tight text-brand">{{ $date->format('d') }}</span>
+                                                        <span class="block pb-1 text-[10px] text-slate-500">{{ $date->format('Y') }}</span>
                                                     </span>
                                                 @else
-                                                    <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-slate-200 text-brand"><i class="far fa-bell"></i></span>
+                                                    <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl shadow-sm sm:w-16 {{ $bar }}"><i class="far fa-bell"></i></span>
                                                 @endif
 
                                                 <span class="min-w-0 flex-1">
-                                                    <span class="line-clamp-2 block text-sm leading-6 text-slate-600 transition-colors group-hover:text-slate-800">
-                                                        @if ($isNew)
-                                                            <span class="mr-1.5 inline-block rounded bg-red-50 px-1.5 py-px align-middle text-[10px] font-medium uppercase tracking-wide text-red-600 ring-1 ring-red-100">New</span>
-                                                        @endif
-                                                        {{ \Illuminate\Support\Str::limit(trim(html_entity_decode(strip_tags(str_replace('<', ' <', $notice->notice)))), 160) }}
+                                                    @if ($isNew)
+                                                        <span class="mb-1 inline-block rounded-full bg-red-600 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">New</span>
+                                                    @endif
+                                                    <span class="line-clamp-2 text-[15px] font-semibold leading-6 text-slate-800 transition-colors group-hover:text-brand sm:text-base">
+                                                        {{ \Illuminate\Support\Str::limit($text, 160) }}
                                                     </span>
-                                                    <span class="mt-1 inline-flex items-center gap-1 text-xs text-slate-400 transition-colors group-hover:text-brand">
-                                                        Read notice <i class="fas fa-arrow-right text-[9px] transition-transform group-hover:translate-x-0.5"></i>
+                                                    <span class="mt-0.5 inline-flex items-center gap-1 text-xs font-medium text-brand sm:hidden">
+                                                        Read notice <i class="fas fa-arrow-right text-[9px]"></i>
                                                     </span>
+                                                </span>
+
+                                                <span class="hidden shrink-0 items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold shadow-sm transition sm:inline-flex {{ $button }}">
+                                                    Read notice <i class="fas fa-arrow-right text-[10px] transition-transform group-hover:translate-x-0.5"></i>
                                                 </span>
                                             </a>
                                         </li>

@@ -10,7 +10,7 @@
 
     <a href="{{ route('admin.slider.index') }}" class="sidebar-link flex items-center">
         <span class="nav-icon"><i class="fas fa-images"></i></span>
-        <span>Manage Slider</span>
+        <span>Manage Hero Video</span>
     </a>
 
     <a href="{{ route('admin.notice.index') }}" class="sidebar-link flex items-center">

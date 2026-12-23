@@ -79,8 +79,8 @@ return [
         'title' => 'Library',
         'tagline' => 'Library & Reading Activities for Lifelong Learning',
         'icon' => 'fa-book-open',
-        'home' => 'facilities/library-1.jpg',
-        'page' => 'facilities/library.jpg',
+        'home' => 'facilities/library-students.jpg',
+        'page' => 'facilities/library-students-wide.jpg',
         'summary' => 'Reading activities and dedicated learning resources that inspire curiosity and imagination.',
         'blocks' => [
             ['lead', 'Library and reading activities at Sudarshan Central School help students build strong language skills, curiosity and a lifelong love for learning beyond textbooks.'],

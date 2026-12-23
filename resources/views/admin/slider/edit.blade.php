@@ -1,6 +1,6 @@
 @extends('admin.include.layout')
 
-@section('title', 'Edit Hero Media')
+@section('title', 'Edit Hero Video')
 
 @section('content')
 @php
@@ -10,8 +10,8 @@
     <div class="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-brand/10">
         <div class="flex items-center justify-between gap-4 border-b border-slate-100 bg-gradient-to-r from-brand to-brand-dark px-6 py-5 text-white">
             <div>
-                <h2 class="text-lg font-extrabold">Edit Hero Media</h2>
-                <p class="mt-0.5 text-xs text-blue-100/85">Update title, caption, or replace the current file</p>
+                <h2 class="text-lg font-extrabold">Edit Hero Video</h2>
+                <p class="mt-0.5 text-xs text-blue-100/85">Update title, caption, or replace the current video</p>
             </div>
             <a href="{{ route('admin.slider.index') }}"
                 class="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-4 py-2 text-xs font-bold text-white ring-1 ring-white/20 transition hover:bg-yellow-400 hover:text-brand">
@@ -38,9 +38,9 @@
 
             <div>
                 <label for="slider_img" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-600">
-                    Replace Video or Image <span class="font-normal normal-case text-slate-400">(optional — max 50 MB)</span>
+                    Upload New Video <span class="font-normal normal-case text-slate-400">(optional, max {{ ini_get('upload_max_filesize') }}B)</span>
                 </label>
-                <input type="file" name="slider_img" id="slider_img" accept="video/mp4,video/webm,video/ogg,video/quicktime,image/*"
+                <input type="file" name="slider_img" id="slider_img" accept="video/mp4,video/webm,video/ogg,video/quicktime"
                     class="block w-full rounded-xl border border-slate-200 bg-[#F5F8FD]/60 p-2 text-sm text-slate-700 file:mr-4 file:rounded-lg file:border-0 file:bg-brand file:px-4 file:py-2 file:text-xs file:font-bold file:text-white hover:file:bg-brand-dark">
             </div>
 
@@ -63,7 +63,7 @@
             <div class="flex flex-wrap items-center gap-3 border-t border-slate-100 pt-5">
                 <button type="submit"
                     class="inline-flex items-center gap-2 rounded-xl bg-brand px-6 py-2.5 text-sm font-bold text-white shadow-md shadow-brand/20 transition hover:bg-yellow-400 hover:text-brand">
-                    <i class="fas fa-save text-xs"></i> Update Media
+                    <i class="fas fa-save text-xs"></i> Update Video
                 </button>
                 <a href="{{ route('admin.slider.index') }}"
                     class="rounded-xl bg-slate-100 px-5 py-2.5 text-sm font-bold text-slate-600 transition hover:bg-slate-200">

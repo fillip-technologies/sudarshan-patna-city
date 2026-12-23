@@ -1,27 +1,27 @@
 @extends('admin.include.layout')
 
-@section('title', 'Manage Hero Slider')
+@section('title', 'Manage Hero Video')
 
 @section('content')
 <div class="mx-auto max-w-7xl space-y-6">
     <div class="flex flex-wrap items-center justify-between gap-4">
         <div>
-            <h2 class="text-2xl font-extrabold tracking-tight text-slate-800">Homepage Hero Slider</h2>
+            <h2 class="text-2xl font-extrabold tracking-tight text-slate-800">Homepage Hero Video</h2>
             <p class="mt-1 text-sm text-slate-500">
-                These photos slide on the homepage, in this order (5 to 6 photos is best). A hero video plays only when there are no slider photos.
+                The homepage hero shows video only. The newest video here is the one that plays. Old slider photos are not shown.
             </p>
         </div>
         <a href="{{ route('admin.slider.create') }}"
             class="inline-flex items-center gap-2 rounded-xl bg-brand px-5 py-2.5 text-sm font-bold text-white shadow-md shadow-brand/20 transition hover:-translate-y-0.5 hover:bg-yellow-400 hover:text-brand">
             <i class="fas fa-cloud-arrow-up text-xs"></i>
-            <span>Upload New Media</span>
+            <span>Upload New Video</span>
         </a>
     </div>
 
     @php
         $isVideoFile = fn ($s) => (bool) preg_match('/\.(mp4|webm|ogg|mov|m4v)$/i', $s->slider_img ?? '');
-        $photoCount = $sliders->reject($isVideoFile)->count();
-        $slideNo = 0;
+        $playingId = $sliders->last(fn ($s) => $isVideoFile($s) && is_file(public_path($s->slider_img)))?->id;
+        $videoPlays = $playingId || is_file(public_path('video/hero-video.mp4'));
     @endphp
     <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         @forelse ($sliders as $slider)
@@ -34,13 +34,13 @@
                         <video src="{{ asset($slider->slider_img) }}" controls muted loop playsinline preload="metadata"
                             class="h-full w-full object-cover"></video>
                         <span class="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-yellow-400 px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-brand shadow">
-                            <i class="fas fa-video text-[9px]"></i> Hero Video{{ $photoCount ? ' (not showing)' : '' }}
+                            <i class="fas fa-video text-[9px]"></i> Hero Video{{ $slider->id === $playingId ? ' (playing)' : ' (not showing)' }}
                         </span>
                     @else
                         <img src="{{ asset($slider->slider_img) }}" alt="{{ $slider->title ?: 'Slider Image' }}"
                             class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
                         <span class="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-brand px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-white shadow">
-                            <i class="fas fa-image text-[9px]"></i> Slide {{ ++$slideNo }}
+                            <i class="fas fa-image text-[9px]"></i> Photo{{ $videoPlays ? ' (not showing)' : '' }}
                         </span>
                     @endif
                 </div>
@@ -75,10 +75,10 @@
         @empty
             <div class="col-span-full rounded-2xl bg-white p-12 text-center shadow-sm ring-1 ring-brand/10">
                 <span class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-brand/10 text-xl text-brand">
-                    <i class="fas fa-images"></i>
+                    <i class="fas fa-video"></i>
                 </span>
-                <p class="mt-4 text-sm font-semibold text-slate-700">No hero media uploaded yet</p>
-                <p class="mt-1 text-xs text-slate-400">Click <strong>Upload New Media</strong> to add a hero video or slider image.</p>
+                <p class="mt-4 text-sm font-semibold text-slate-700">No hero video uploaded yet</p>
+                <p class="mt-1 text-xs text-slate-400">Click <strong>Upload New Video</strong> to add one.</p>
             </div>
         @endforelse
     </div>

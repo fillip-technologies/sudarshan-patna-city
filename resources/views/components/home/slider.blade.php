@@ -8,21 +8,19 @@
     }
 </style>
 
-<!-- Hero Section: photo slides from Admin > Manage Slider; the hero video plays only when there are no slide photos -->
+<!-- Hero Section: video only (newest video in Admin > Hero Video, else public/video/hero-video.mp4); photos show only if there is no video at all -->
 @props(['sliders'])
 @php
     $isVideoPath = fn (?string $p) => $p && preg_match('/\.(mp4|webm|ogg|mov|m4v)$/i', $p);
 
-    // 1) Slide photos from Admin > Manage Slider come first
-    $imageSliders = collect($sliders)->filter(fn ($s) => !$isVideoPath($s->slider_img) && is_file(public_path($s->slider_img)))->values();
-
-    // 2) No slide photos: play the admin video, else public/video/hero-video.mp4
-    $adminVideo = collect($sliders)->first(fn ($s) => $isVideoPath($s->slider_img) && is_file(public_path($s->slider_img)));
-    $heroVideo = $imageSliders->count() ? null : ($adminVideo
+    // 1) Newest video from Admin > Hero Video; fallback to public/video/hero-video.mp4
+    $adminVideo = collect($sliders)->last(fn ($s) => $isVideoPath($s->slider_img) && is_file(public_path($s->slider_img)));
+    $heroVideo = $adminVideo
         ? asset($adminVideo->slider_img)
-        : (is_file(public_path('video/hero-video.mp4')) ? asset('video/hero-video.mp4') : null));
+        : (is_file(public_path('video/hero-video.mp4')) ? asset('video/hero-video.mp4') : null);
 
-    // 3) Slides to show (built-in photos if there are neither slides nor a video)
+    // 2) Photo slides (only used when there is no hero video)
+    $imageSliders = collect($sliders)->filter(fn ($s) => !$isVideoPath($s->slider_img) && is_file(public_path($s->slider_img)))->values();
     $heroSlides = $imageSliders->count()
         ? $imageSliders->map(fn ($s) => ['image' => asset($s->slider_img), 'heading' => $s->title, 'subheading' => $s->description])
         : collect([
@@ -94,7 +92,7 @@
             <i class="fas" :class="videoPaused ? 'fa-play' : 'fa-pause'"></i>
         </button>
     @else
-        {{-- Photo carousel --}}
+        {{-- Photo carousel fallback (only when no hero video exists) --}}
         <template x-for="(slide, index) in slides" :key="index">
             <div x-show="activeSlide === index" x-transition:enter="transition-opacity duration-1000"
                 x-transition:enter-start="opacity-60" x-transition:enter-end="opacity-100"
