@@ -23,6 +23,11 @@
         <span>Manage Events</span>
     </a>
 
+    <a href="{{ route('admin.media-coverage.index') }}" class="sidebar-link flex items-center">
+        <span class="nav-icon"><i class="fas fa-newspaper"></i></span>
+        <span>Media Coverage</span>
+    </a>
+
     {{-- Hidden for now (2026-12-11): Alumni Show. Pages still exist.
     <a href="{{ route('admin.alumni.index') }}" class="sidebar-link flex items-center">
         <span class="nav-icon"><i class="fas fa-user-graduate"></i></span>

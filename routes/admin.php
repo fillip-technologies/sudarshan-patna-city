@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\LoginController;
 use App\Http\Controllers\Admin\SliderController;
 use App\Http\Controllers\Admin\NoticeController;
 use App\Http\Controllers\Admin\EventController;
+use App\Http\Controllers\Admin\MediaCoverageController;
 use App\Http\Controllers\Admin\AlumniController;
 use App\Http\Controllers\Admin\GalleryController;
 use App\Http\Controllers\Admin\PublicationController;
@@ -35,6 +36,8 @@ Route::middleware(['admin.auth'])->group(function () {
                 'careers'   => $count(\App\Models\Career::class),
             ],
             'openJobs'   => \App\Models\CareerOpening::where('is_active', true)->count(),
+            'mediaCount' => \App\Models\MediaCoverage::count(),
+            'latestMedia' => \App\Models\MediaCoverage::latest('id')->take(4)->get(),
             'enquiries'  => \App\Models\Enenquirie::latest()->take(5)->get(),
             'feedbacks'  => \App\Models\Feedback::latest()->take(5)->get(),
             'careers'    => \App\Models\Career::latest()->take(5)->get(),
@@ -51,6 +54,7 @@ Route::middleware(['admin.auth'])->group(function () {
     Route::resource('slider', SliderController::class);
     Route::resource('notice', NoticeController::class);
     Route::resource('event', EventController::class);
+    Route::resource('media-coverage', MediaCoverageController::class)->parameters(['media-coverage' => 'media'])->except(['show']); // newspaper clippings on the homepage
     Route::resource('alumni', AlumniController::class);
     Route::delete('gallery/{gallery}/image/{index}', [GalleryController::class, 'deleteImage'])
         ->name('gallery.image.delete');

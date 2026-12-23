@@ -16,8 +16,10 @@
     $quickLinks = [
         ['Add Notice', route('admin.notice.create'), 'fa-bullhorn'],
         ['Add Event', route('admin.event.create'), 'fa-calendar-plus'],
+        ['Add Media Coverage', route('admin.media-coverage.create'), 'fa-newspaper'],
         ['Add Gallery', route('admin.gallery.create'), 'fa-images'],
         ['Registrations', route('admin.registrations.index'), 'fa-user-plus'],
+        ['Hero Video', route('admin.slider.index'), 'fa-video'],
     ];
     $ratingOrder = \App\Models\Feedback::SATISFACTION;
     $ratingTotal = max(1, $ratings->sum());
@@ -56,7 +58,7 @@
             </div>
         </div>
 
-        <div class="grid grid-cols-2 gap-3">
+        <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3">
             @foreach ($quickLinks as [$label, $href, $icon])
                 <a href="{{ $href }}"
                     class="group flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-4 transition hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-lg hover:shadow-brand/10">
@@ -117,6 +119,34 @@
                 </span>
             </div>
         </a>
+    </div>
+
+    {{-- Media Coverage --}}
+    <div class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white">
+        <div class="flex items-center justify-between border-b border-slate-100 px-6 py-4">
+            <h2 class="flex items-center gap-2.5 text-[15px] font-bold text-slate-900">
+                <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-brand/10 text-xs text-brand"><i class="fas fa-newspaper"></i></span>
+                Media Coverage
+                <span class="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-500">{{ $mediaCount }}</span>
+            </h2>
+            <a href="{{ route('admin.media-coverage.index') }}"
+                class="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:border-brand hover:text-brand">Manage</a>
+        </div>
+        @if ($latestMedia->isEmpty())
+            <p class="px-6 py-8 text-center text-sm text-slate-400">No newspaper clippings yet.</p>
+        @else
+            <div class="grid gap-4 p-5 sm:grid-cols-2 xl:grid-cols-4">
+                @foreach ($latestMedia as $m)
+                    <a href="{{ route('admin.media-coverage.edit', $m) }}" class="flex items-center gap-3 rounded-xl border border-slate-100 p-2.5 transition hover:border-brand/40">
+                        <img src="{{ asset($m->image) }}" alt="" class="h-14 w-16 shrink-0 rounded-lg bg-slate-100 object-cover object-top">
+                        <span class="min-w-0">
+                            <span class="line-clamp-2 text-[13px] font-semibold leading-snug text-slate-800">{{ $m->title }}</span>
+                            @if ($m->newspaper)<span class="mt-0.5 block truncate text-xs text-slate-500">{{ $m->newspaper }}</span>@endif
+                        </span>
+                    </a>
+                @endforeach
+            </div>
+        @endif
     </div>
 
     {{-- Tables & Analytics Grid --}}

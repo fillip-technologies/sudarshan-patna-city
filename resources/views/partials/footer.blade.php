@@ -31,7 +31,6 @@
     $social = [
         [config('school.social.facebook', '#'), 'fab fa-facebook-f', 'Facebook'],
         [config('school.social.instagram', '#'), 'fab fa-instagram', 'Instagram'],
-        [config('school.social.youtube', '#'), 'fab fa-youtube', 'YouTube'],
         [config('school.social.linkedin', '#'), 'fab fa-linkedin-in', 'LinkedIn'],
     ];
 @endphp

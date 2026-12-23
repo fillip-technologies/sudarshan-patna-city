@@ -90,6 +90,10 @@ Route::view('notices/{id}', 'pages.notices.show')->whereNumber('id')->name('noti
 Route::view('events', 'pages.events.index')->name('events');
 Route::view('events/{id}', 'pages.events.show')->whereNumber('id')->name('events.show');
 
+// Media Coverage pages: newspaper clippings (Admin > Media Coverage)
+Route::view('media-coverage', 'pages.media-coverage.index')->name('media-coverage');
+Route::view('media-coverage/{id}', 'pages.media-coverage.show')->whereNumber('id')->name('media-coverage.show');
+
 // Feedback form (public) - admin list is in routes/admin.php
 Route::get('feedback', [FeedbackController::class, 'create'])->name('feedback');
 Route::post('feedback', [FeedbackController::class, 'store'])->name('feedback.store');

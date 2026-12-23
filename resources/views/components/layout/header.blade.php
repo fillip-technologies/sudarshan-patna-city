@@ -37,6 +37,7 @@
         ['label' => 'News & Events', 'items' => [
             ['Notices', '/notices', 'fa-bullhorn'],
             ['Recent Events', '/events', 'fa-calendar-days'],
+            ['Media Coverage', '/media-coverage', 'fa-newspaper'],
         ]],
         ['label' => 'Image Gallery', 'href' => '/gallery-view'],
         ['label' => 'Admission', 'align' => 'right', 'items' => [
@@ -49,7 +50,6 @@
     $social = [
         [config('school.social.facebook', '#'), 'fab fa-facebook-f', 'Facebook'],
         [config('school.social.instagram', '#'), 'fab fa-instagram', 'Instagram'],
-        [config('school.social.youtube', '#'), 'fab fa-youtube', 'YouTube'],
         [config('school.social.linkedin', '#'), 'fab fa-linkedin-in', 'LinkedIn'],
     ];
 

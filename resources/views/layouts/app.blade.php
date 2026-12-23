@@ -105,7 +105,7 @@
     @php
         $readyPages = array_merge(
             ['/', '/about-school', '/mission-vision', '/founder-message', '/managing-trustee-message', '/manager-message', '/principal-message',
-             '/gallery-view', '/notices', '/events', '/contact', '/feedback', '/careers',
+             '/gallery-view', '/notices', '/events', '/media-coverage', '/contact', '/feedback', '/careers',
              '/admission-overview', '/admission-enquiry', '/online-registration'],
             array_values(array_map(fn ($f) => '/' . $f['slug'], array_filter(include resource_path('data/facilities.php'), fn ($f) => empty($f['hidden'])))),
             array_map(fn ($a) => '/' . $a['slug'], include resource_path('data/academics.php'))   // Academics pages (2026-12-16)
@@ -142,6 +142,7 @@
                 if (/\.[a-z0-9]{2,5}$/i.test(path)) return false;              // files: PDF, images
                 if (path.startsWith('/notices/')) return false;                 // single notice pages
                 if (path.startsWith('/events/')) return false;                  // single event pages
+                if (path.startsWith('/media-coverage/')) return false;          // single news pages
                 if (path.startsWith('/admin') || path.startsWith('/list/')) return false;
                 return !ready.includes(path);
             }

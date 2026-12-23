@@ -16,6 +16,7 @@ class DatabaseSeeder extends Seeder
             AdminSeeder::class,
             SliderSeeder::class,
             EventSeeder::class,
+            MediaCoverageSeeder::class,
             GallerySeeder::class,
         ]);
     }

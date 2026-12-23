@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Achiever;
 use App\Models\Slider;
 use App\Models\HNews;
-use App\Models\SchoolEvent;
+use App\Models\MediaCoverage;
 use App\Models\Gallery;
 use App\Models\AlumniShow;
 use App\Models\Result;
@@ -26,16 +26,7 @@ class HomeController extends Controller
         $hnews = HNews::where('type', 'h')->get();
         $vnews = HNews::where('type', 'v')->get();
         // dd($vnews);
-        $schoolevent = SchoolEvent::orderByDesc('published_on')->orderByDesc('id')->get()
-            ->map(function ($event) {
-                return [
-                    'id' => $event->id,
-                    'src' => asset($event->slider_img),
-                    'title' => $event->title,
-                    'date' => Carbon::parse($event->published_on)->format('F d, Y'),
-                    'text' => $event->description,
-                ];
-            });
+        $mediaCoverage = MediaCoverage::latest('id')->get();
 
         // Load gallery entries for the homepage Gallery Highlights pagination (4 rows x 4 cols = 16 per page)
         $galleries = Gallery::orderBy('created_at', 'desc')->get();
@@ -51,7 +42,7 @@ class HomeController extends Controller
         });
 
 
-        return view('pages.home', compact('sliders', 'hnews', 'vnews', 'schoolevent', 'galleries', 'alumni'));
+        return view('pages.home', compact('sliders', 'hnews', 'vnews', 'mediaCoverage', 'galleries', 'alumni'));
     }
 
     public function contactPage()

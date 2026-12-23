@@ -32,6 +32,7 @@
         ['News & Events', 'fa-newspaper', [
             ['Notices', '/notices'],
             ['Recent Events', '/events'],
+            ['Media Coverage', '/media-coverage'],
         ]],
         ['Image Gallery', 'fa-images', '/gallery-view'],
         ['Admission', 'fa-user-plus', [

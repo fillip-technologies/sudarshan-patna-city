@@ -57,7 +57,8 @@
     {{-- Hidden on request (2026-12-10): alumni section "See Yourself Here" (empty). Remove the comment to show again. --}}
     {{-- <x-home.students-testimonials :alumni="$alumni" /> --}}
     {{-- <x-home.germany /> --}}
-    <x-home.recent-activities :events="$schoolevent" />
+    {{-- "Recent Activities" was replaced by Media Coverage (2026-12-23). Events are still on /events. --}}
+    <x-home.media-coverage :items="$mediaCoverage" />
     <x-home.news-event :galleries="$galleries" />
 
     {{-- Get in Touch: enquiry form (Admin > Enquiry Forms) + map. Same component as the Contact page. --}}
