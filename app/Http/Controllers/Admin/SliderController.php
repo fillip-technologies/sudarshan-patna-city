@@ -15,7 +15,7 @@ class SliderController extends Controller
 
     public function index()
     {
-        $sliders = Slider::all();
+        $sliders = Slider::orderBy('id')->get();
         return view('admin.slider.index', compact('sliders'));
     }
 
@@ -36,20 +36,22 @@ class SliderController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'slider_img'  => ['required', 'file', 'mimes:mp4,webm,ogg,mov,m4v,jpg,jpeg,png,webp', 'max:51200'],
+            'slider_img'   => ['required', 'array', 'max:6'],
+            'slider_img.*' => ['file', 'mimes:mp4,webm,ogg,mov,m4v,jpg,jpeg,png,webp', 'max:51200'],
             'title'       => 'nullable|string|max:255',
             'description' => 'nullable|string',
         ]);
 
-        if ($request->hasFile('slider_img')) {
+        $files = $request->file('slider_img');
+        foreach ($files as $file) {
             Slider::create([
-                'slider_img'  => $this->saveMedia($request->file('slider_img')),
+                'slider_img'  => $this->saveMedia($file),
                 'title'       => $request->input('title') ?: 'Hero Media',
                 'description' => $request->input('description') ?: '',
             ]);
         }
 
-        return redirect()->route('admin.slider.index')->with('success', 'Hero media uploaded successfully.');
+        return redirect()->route('admin.slider.index')->with('success', count($files) . ' file(s) uploaded successfully.');
     }
 
     public function edit($id)
@@ -91,7 +93,7 @@ class SliderController extends Controller
     private function saveMedia(UploadedFile $file): string
     {
         $ext = strtolower($file->getClientOriginalExtension());
-        $safeName = time() . '_' . preg_replace('/[^A-Za-z0-9._-]/', '_', $file->getClientOriginalName());
+        $safeName = uniqid() . '_' . preg_replace('/[^A-Za-z0-9._-]/', '_', $file->getClientOriginalName());
 
         if (in_array($ext, self::VIDEO_EXTENSIONS, true)) {
             File::ensureDirectoryExists(public_path('video'));

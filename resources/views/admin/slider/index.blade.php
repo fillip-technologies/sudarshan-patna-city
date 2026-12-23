@@ -6,9 +6,9 @@
 <div class="mx-auto max-w-7xl space-y-6">
     <div class="flex flex-wrap items-center justify-between gap-4">
         <div>
-            <h2 class="text-2xl font-extrabold tracking-tight text-slate-800">Hero Video &amp; Slider Media</h2>
+            <h2 class="text-2xl font-extrabold tracking-tight text-slate-800">Homepage Hero Slider</h2>
             <p class="mt-1 text-sm text-slate-500">
-                When a Hero Video (MP4/WebM) is uploaded here, the homepage hero plays only the video. Otherwise, it displays slider images.
+                These photos slide on the homepage, in this order (5 to 6 photos is best). A hero video plays only when there are no slider photos.
             </p>
         </div>
         <a href="{{ route('admin.slider.create') }}"
@@ -18,10 +18,15 @@
         </a>
     </div>
 
+    @php
+        $isVideoFile = fn ($s) => (bool) preg_match('/\.(mp4|webm|ogg|mov|m4v)$/i', $s->slider_img ?? '');
+        $photoCount = $sliders->reject($isVideoFile)->count();
+        $slideNo = 0;
+    @endphp
     <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         @forelse ($sliders as $slider)
             @php
-                $isVideo = (bool) preg_match('/\.(mp4|webm|ogg|mov|m4v)$/i', $slider->slider_img ?? '');
+                $isVideo = $isVideoFile($slider);
             @endphp
             <div class="group flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-brand/10 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-brand/10">
                 <div class="relative aspect-[16/10] overflow-hidden bg-slate-900">
@@ -29,13 +34,13 @@
                         <video src="{{ asset($slider->slider_img) }}" controls muted loop playsinline preload="metadata"
                             class="h-full w-full object-cover"></video>
                         <span class="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-yellow-400 px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-brand shadow">
-                            <i class="fas fa-video text-[9px]"></i> Hero Video
+                            <i class="fas fa-video text-[9px]"></i> Hero Video{{ $photoCount ? ' (not showing)' : '' }}
                         </span>
                     @else
                         <img src="{{ asset($slider->slider_img) }}" alt="{{ $slider->title ?: 'Slider Image' }}"
                             class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
                         <span class="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-brand px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-white shadow">
-                            <i class="fas fa-image text-[9px]"></i> Slide Image
+                            <i class="fas fa-image text-[9px]"></i> Slide {{ ++$slideNo }}
                         </span>
                     @endif
                 </div>

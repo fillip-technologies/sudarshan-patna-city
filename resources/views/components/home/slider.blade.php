@@ -8,19 +8,21 @@
     }
 </style>
 
-<!-- Hero Section: Video-only when a hero video is configured (Admin > Slider or public/video/hero-video.mp4); otherwise photo slides -->
+<!-- Hero Section: photo slides from Admin > Manage Slider; the hero video plays only when there are no slide photos -->
 @props(['sliders'])
 @php
     $isVideoPath = fn (?string $p) => $p && preg_match('/\.(mp4|webm|ogg|mov|m4v)$/i', $p);
 
-    // 1) Prefer an uploaded video from Admin > Manage Slider; fallback to public/video/hero-video.mp4
-    $adminVideo = collect($sliders)->first(fn ($s) => $isVideoPath($s->slider_img) && is_file(public_path($s->slider_img)));
-    $heroVideo = $adminVideo
-        ? asset($adminVideo->slider_img)
-        : (is_file(public_path('video/hero-video.mp4')) ? asset('video/hero-video.mp4') : null);
-
-    // 2) Image slides (only used when there is no hero video)
+    // 1) Slide photos from Admin > Manage Slider come first
     $imageSliders = collect($sliders)->filter(fn ($s) => !$isVideoPath($s->slider_img) && is_file(public_path($s->slider_img)))->values();
+
+    // 2) No slide photos: play the admin video, else public/video/hero-video.mp4
+    $adminVideo = collect($sliders)->first(fn ($s) => $isVideoPath($s->slider_img) && is_file(public_path($s->slider_img)));
+    $heroVideo = $imageSliders->count() ? null : ($adminVideo
+        ? asset($adminVideo->slider_img)
+        : (is_file(public_path('video/hero-video.mp4')) ? asset('video/hero-video.mp4') : null));
+
+    // 3) Slides to show (built-in photos if there are neither slides nor a video)
     $heroSlides = $imageSliders->count()
         ? $imageSliders->map(fn ($s) => ['image' => asset($s->slider_img), 'heading' => $s->title, 'subheading' => $s->description])
         : collect([
@@ -49,11 +51,17 @@
             this.videoPaused = v.paused;
         },
 
+        timer: null,
         startCarousel() {
-            if (!this.slides.length) return;
-            setInterval(() => {
+            clearInterval(this.timer);
+            if (this.slides.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            this.timer = setInterval(() => {
                 this.activeSlide = (this.activeSlide + 1) % this.slides.length;
             }, 5000);
+        },
+        goTo(i) {
+            this.activeSlide = (i + this.slides.length) % this.slides.length;
+            this.startCarousel(); // restart the 5 seconds
         },
 
         fitHeight() {
@@ -86,7 +94,7 @@
             <i class="fas" :class="videoPaused ? 'fa-play' : 'fa-pause'"></i>
         </button>
     @else
-        {{-- Photo Carousel fallback (only when no hero video exists) --}}
+        {{-- Photo carousel --}}
         <template x-for="(slide, index) in slides" :key="index">
             <div x-show="activeSlide === index" x-transition:enter="transition-opacity duration-1000"
                 x-transition:enter-start="opacity-60" x-transition:enter-end="opacity-100"
@@ -95,9 +103,20 @@
             </div>
         </template>
 
+        @if ($heroSlides->count() > 1)
+            <button type="button" @click="goTo(activeSlide - 1)" aria-label="Previous slide"
+                class="absolute left-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/40 text-white ring-1 ring-white/40 transition hover:bg-yellow-400 hover:text-brand md:left-6">
+                <i class="fas fa-chevron-left" aria-hidden="true"></i>
+            </button>
+            <button type="button" @click="goTo(activeSlide + 1)" aria-label="Next slide"
+                class="absolute right-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/40 text-white ring-1 ring-white/40 transition hover:bg-yellow-400 hover:text-brand md:right-6">
+                <i class="fas fa-chevron-right" aria-hidden="true"></i>
+            </button>
+        @endif
+
         <div class="absolute bottom-16 left-1/2 transform -translate-x-1/2 z-10 md:flex space-x-3 hidden">
             <template x-for="(slide, index) in slides" :key="index">
-                <button @click="activeSlide = index" :class="activeSlide === index ? 'bg-white' : 'bg-white/50'"
+                <button type="button" @click="goTo(index)" :aria-label="'Show slide ' + (index + 1)" :class="activeSlide === index ? 'bg-white' : 'bg-white/50'"
                     class="w-3 h-3 rounded-full transition-all duration-300"></button>
             </template>
         </div>

@@ -61,8 +61,8 @@
                         <div class="relative">
                             <select name="class" id="classSelect" class="{{ $field }} appearance-none">
                                 <option value="" disabled {{ old('class') ? '' : 'selected' }}>Select Class*</option>
-                                @foreach (['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'] as $cls)
-                                    <option value="{{ $cls }}" {{ old('class') == $cls ? 'selected' : '' }}>Class {{ $cls }}</option>
+                                @foreach (['Pre-Nursery', 'Nursery', 'LKG', 'UKG', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'] as $cls)
+                                    <option value="{{ $cls }}" {{ old('class') == $cls ? 'selected' : '' }}>{{ in_array($cls, ['Pre-Nursery', 'Nursery', 'LKG', 'UKG']) ? $cls : 'Class ' . $cls }}</option>
                                 @endforeach
                             </select>
                             <i class="fas fa-chevron-down {{ $ico }} pointer-events-none"></i>

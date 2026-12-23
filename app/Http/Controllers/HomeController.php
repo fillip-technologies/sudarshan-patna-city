@@ -22,7 +22,7 @@ class HomeController extends Controller
 {
     public function homePage()
     {
-        $sliders = Slider::all();
+        $sliders = Slider::orderBy('id')->get();
         $hnews = HNews::where('type', 'h')->get();
         $vnews = HNews::where('type', 'v')->get();
         // dd($vnews);

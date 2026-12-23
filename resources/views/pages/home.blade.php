@@ -51,6 +51,7 @@
     {{-- Hidden on request (2026-12-10): famous quotes strip (Malcolm X, Aristotle...). Remove the comment to show again. --}}
     {{-- <x-home.quote /> --}}
     <x-home.authority />
+    <x-home.awards />
     {{-- Hidden on request (2026-12-10): "O'Quinn Schools" events slider (empty images), "Global Learning With Germany" and the partner logos strip (Goethe, Torrins...). Remove the comment to show again. --}}
     {{-- <x-home.highlights :schoolevent="$schoolevent" /> --}}
     {{-- Hidden on request (2026-12-10): alumni section "See Yourself Here" (empty). Remove the comment to show again. --}}

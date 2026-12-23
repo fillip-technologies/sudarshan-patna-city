@@ -45,6 +45,7 @@ return [
 
     'phones' => $phones,
     'phone' => $phones[0],
+    'whatsapp' => env('SCHOOL_WHATSAPP') ?: $phones[0], // with country code, e.g. +91 9204759418
     'email' => $email,
     'enquiry_mail_to' => env('SCHOOL_ENQUIRY_EMAIL', $email),
 

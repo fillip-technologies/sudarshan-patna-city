@@ -87,10 +87,9 @@
 
 
 
-    {{-- WhatsApp icon: number removed for now (it was a placeholder). To make it work, set
-         href="https://wa.me/91XXXXXXXXXX" target="_blank" rel="noopener" and remove onclick. --}}
+    {{-- WhatsApp icon: uses SCHOOL_WHATSAPP from .env if set, otherwise the main school phone (config/school.php). --}}
     <div id="whatsappBtn" class="fixed bottom-6 left-6 z-50 hidden">
-        <a href="#" onclick="return false;" aria-label="WhatsApp"
+        <a href="https://wa.me/{{ preg_replace('/\D/', '', config('school.whatsapp')) }}" target="_blank" rel="noopener" aria-label="WhatsApp"
             class="text-green-600 text-4xl hover:text-6xl transition-all duration-300 ease-in-out">
             <i class="fab fa-whatsapp"></i>
         </a>

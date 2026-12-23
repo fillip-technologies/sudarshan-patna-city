@@ -7,8 +7,8 @@
     <div class="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-brand/10">
         <div class="flex items-center justify-between gap-4 border-b border-slate-100 bg-gradient-to-r from-brand to-brand-dark px-6 py-5 text-white">
             <div>
-                <h2 class="text-lg font-extrabold">Upload Hero Video or Slider Image</h2>
-                <p class="mt-0.5 text-xs text-blue-100/85">Supported: MP4, WebM, JPG, PNG, WEBP (max 50 MB)</p>
+                <h2 class="text-lg font-extrabold">Upload Slider Photos or Hero Video</h2>
+                <p class="mt-0.5 text-xs text-blue-100/85">Supported: JPG, PNG, WEBP, MP4, WebM (max {{ ini_get('post_max_size') }}B in total per upload)</p>
             </div>
             <a href="{{ route('admin.slider.index') }}"
                 class="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-4 py-2 text-xs font-bold text-white ring-1 ring-white/20 transition hover:bg-yellow-400 hover:text-brand">
@@ -21,10 +21,11 @@
 
             <div>
                 <label for="slider_img" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-600">
-                    Hero Video or Slider Image <span class="text-red-500">*</span>
+                    Slider Photos or Hero Video <span class="text-red-500">*</span>
                 </label>
-                <input type="file" name="slider_img" id="slider_img" accept="video/mp4,video/webm,video/ogg,video/quicktime,image/*" required
+                <input type="file" name="slider_img[]" id="slider_img" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm,video/ogg,video/quicktime" multiple required
                     class="block w-full rounded-xl border border-slate-200 bg-[#F5F8FD]/60 p-2 text-sm text-slate-700 file:mr-4 file:rounded-lg file:border-0 file:bg-brand file:px-4 file:py-2 file:text-xs file:font-bold file:text-white hover:file:bg-brand-dark">
+                <p class="mt-1.5 text-xs text-slate-500">You can choose up to 6 photos at once (hold Ctrl to select several). Wide photos look best, about 1920 x 800.</p>
             </div>
 
             <div>
