@@ -8,8 +8,9 @@
 | Used by the Academics pages (resources/views/pages/academics/*), the
 | Academics sidebar, and the header / phone menus.
 |
-| No dates, fee amounts or excursion destinations have been received from the
-| school yet, so none are shown. Add them here when the school sends them.
+| No dates or excursion destinations have been received from the school yet,
+| so none are shown. Add them here when the school sends them.
+| Fee amounts: school's fee list for session 2027-28, added 2026-12-24.
 |
 | Each page:
 |   slug     URL of its page (/slug)
@@ -145,16 +146,36 @@ return [
         'tagline' => 'Clear, Simple Fee Information for Parents',
         'icon' => 'fa-receipt',
         'page' => 'sudharsan-city-image/school-assembly-group.jpg',
-        'summary' => 'Fee information for admission at Sudarshan Central School, Patna City. Contact the school office for the current fee details for your child\'s class.',
+        'summary' => 'Class-wise fee structure of Sudarshan Central School, Patna City, for session 2027-28: admission, registration, tuition, term and exam fees.',
         'blocks' => [
-            ['lead', 'Sudarshan Central School, Patna City, is committed to providing quality education for every child. The fee for each class is shared directly by the school office.'],
-            ['p', 'Fees depend on the class your child is joining. To get the current fee details for the session, please contact the school office or send an admission enquiry, and our team will guide you.'],
+            ['lead', 'Sudarshan Central School, Patna City, is committed to providing quality education for every child. The class-wise fee for session 2027-28 is given below.'],
 
-            ['contact', 'Ask for Fee Details', 'Call or email the school office, or visit us at Guzri Bazar, Patna City.'],
+            ['h', 'Fee Structure: Session 2027-28'],
+            // Amounts in rupees; null = blank in the school's list (shown as a dash)
+            ['fees',
+                ['Class', 'Admission', 'Registration', 'Magazine & I-Card', 'Tuition Fee', 'Term', 'Exam'],
+                [
+                    ['PG', null, 1100, 300, 1300, null, 1500],
+                    ['Nursery', 5000, 1100, 300, 1400, null, 1500],
+                    ['LKG', 5000, 1100, 300, 1450, 3000, 1500],
+                    ['UKG', 5000, 1100, 300, 1450, 3000, 1500],
+                    ['I', 5000, 1100, 300, 1550, 3500, 1500],
+                    ['II', 8000, 1100, 600, 1650, 3500, 1500],
+                    ['III', 8000, 1100, 600, 1700, 3500, 1500],
+                    ['IV', 9000, 1100, 600, 1750, 4000, 1500],
+                    ['V', 9000, 1100, 600, 1800, 4500, 1500],
+                    ['VI', 9500, 1100, 600, 1850, 4500, 1500],
+                    ['VII', 11000, 1100, 600, 1950, 4500, 1500],
+                    ['VIII', 12000, 1100, 600, 2150, 4500, 1500],
+                ],
+            ],
+            ['note', 'All amounts are in Indian Rupees (₹). For any question about the fee for your child\'s class, please contact the school office.'],
+
+            ['contact', 'Questions About Fees?', 'Call or email the school office, or visit us at Guzri Bazar, Patna City.'],
 
             ['h', 'Helpful Information for Parents'],
             ['list', [
-                'Fee details are given class-wise by the school office.',
+                'Fees depend on the class your child is joining.',
                 'Please keep the fee receipt for every payment you make.',
                 'Pay fees on time so your child\'s studies continue without interruption.',
                 'For any question about fees, contact the school office.',

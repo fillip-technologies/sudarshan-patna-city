@@ -2,7 +2,7 @@
     One Academics page (Activity Calendar, Education Policy, Educational Excursions, Fee Structure).
     Added 2026-12-16. Content and photos come from resources/data/academics.php, looked up by slug.
     Same design as the facility pages (components/facilities/detail.blade.php), with an Academics sidebar
-    and extra block types: timeline, note, links, contact.
+    and extra block types: timeline, fees, note, links, contact.
 --}}
 @props(['slug'])
 
@@ -130,6 +130,34 @@
                                 </li>
                             @endforeach
                         </ol>
+                        @break
+
+                    {{-- Fee table: [column headings, rows]; first column is the class, null shows a dash --}}
+                    @case('fees')
+                        <div class="overflow-x-auto rounded-2xl ring-1 ring-brand/10">
+                            <table class="w-full whitespace-nowrap text-sm">
+                                <thead class="bg-brand text-white">
+                                    <tr>
+                                        @foreach ($b[1] as $head)
+                                            <th scope="col" class="px-3 py-3 font-semibold {{ $loop->first ? 'text-left' : 'text-right' }}">{{ $head }}</th>
+                                        @endforeach
+                                    </tr>
+                                </thead>
+                                <tbody class="text-slate-700">
+                                    @foreach ($b[2] as $row)
+                                        <tr class="{{ $loop->even ? 'bg-[#F5F8FD]' : 'bg-white' }}">
+                                            @foreach ($row as $cell)
+                                                @if ($loop->first)
+                                                    <th scope="row" class="px-3 py-3 text-left font-semibold text-brand">{{ $cell }}</th>
+                                                @else
+                                                    <td class="px-3 py-3 text-right">{{ $cell === null ? '–' : '₹' . number_format($cell) }}</td>
+                                                @endif
+                                            @endforeach
+                                        </tr>
+                                    @endforeach
+                                </tbody>
+                            </table>
+                        </div>
                         @break
 
                     @case('note')
